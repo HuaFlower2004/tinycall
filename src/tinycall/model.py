@@ -10,6 +10,7 @@ from typing import Any
 import torch
 from safetensors.torch import load_file, save_file
 from torch import nn
+from torch.nn import functional
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 BASE = "Qwen/Qwen3-0.6B"
@@ -66,29 +67,35 @@ def load_base(name: str, device: torch.device, revision: str | None = None) -> t
     return model.to(device).eval().requires_grad_(False), tokenizer
 
 
-# LoRA (Hu et al., 2021): W stays as it is, and a product of two thin matrices is added to it.
-
-
 class LoRA(nn.Module):
+    """A frozen layer with a trained change (Hu et al., 2021): the product of two thin matrices.
+
+    The thin matrices have full precision, because half precision would round away the small steps
+    of the optimizer. The change is added to the weights before they are used, during training as
+    well. So the finished model, where it has been added for good, computes exactly the same.
+    """
+
     def __init__(self, base: nn.Linear, rank: int, alpha: int) -> None:
         super().__init__()
         self.base = base
         self.scale = alpha / rank
-        self.down = nn.Linear(base.in_features, rank, bias=False, device=base.weight.device)
-        self.up = nn.Linear(rank, base.out_features, bias=False, device=base.weight.device)
-        nn.init.kaiming_uniform_(self.down.weight, a=5**0.5)
-        nn.init.zeros_(self.up.weight)  # so that training starts from the unchanged model
+        device = base.weight.device
+        self.down = nn.Parameter(torch.empty(rank, base.in_features, device=device))
+        nn.init.kaiming_uniform_(self.down, a=5**0.5)
+        # Zeros, so that training starts from the unchanged model.
+        self.up = nn.Parameter(torch.zeros(base.out_features, rank, device=device))
+
+    def weight(self) -> torch.Tensor:
+        up, down = self.up.to(self.base.weight.dtype), self.down.to(self.base.weight.dtype)
+        return torch.addmm(self.base.weight, up, down, alpha=self.scale)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        # The base computes in half precision. The small matrices need full precision to learn.
-        change = self.up(self.down(x.to(self.down.weight.dtype))) * self.scale
-        return self.base(x) + change.to(x.dtype)
+        return functional.linear(x, self.weight(), self.base.bias)
 
     def merged(self) -> nn.Linear:
         """An ordinary layer again, as fast as before training."""
         with torch.no_grad():
-            change = (self.up.weight @ self.down.weight) * self.scale
-            self.base.weight += change.to(self.base.weight.dtype)
+            self.base.weight.copy_(self.weight())
         return self.base
 
 
@@ -123,7 +130,7 @@ def save_lora(model: nn.Module, folder: Path, base: str, rank: int, alpha: int) 
     for name, layer in lora_layers(model).items():
         for part, matrix in (("lora_A", layer.down), ("lora_B", layer.up)):
             key = f"base_model.model.{name}.{part}.weight"
-            weights[key] = matrix.weight.detach().to("cpu", torch.float32).contiguous()
+            weights[key] = matrix.detach().to("cpu", torch.float32).contiguous()
     save_file(weights, folder / "adapter_model.safetensors", metadata={"format": "pt"})
     config = {
         "peft_type": "LORA",
@@ -150,6 +157,6 @@ def load_lora(model: nn.Module, folder: Path) -> None:
         raise ValueError(f"the adapter in {folder} does not fit the model it was trained for")
     with torch.no_grad():
         for name, layer in layers.items():
-            layer.down.weight.copy_(weights[f"base_model.model.{name}.lora_A.weight"])
-            layer.up.weight.copy_(weights[f"base_model.model.{name}.lora_B.weight"])
+            layer.down.copy_(weights[f"base_model.model.{name}.lora_A.weight"])
+            layer.up.copy_(weights[f"base_model.model.{name}.lora_B.weight"])
     merge_lora(model)

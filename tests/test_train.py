@@ -11,7 +11,7 @@ from tinycall import load
 from tinycall.caller import Caller
 from tinycall.calls import Call, read, write
 from tinycall.data import Row, wording
-from tinycall.decode import Runner, decode, decode_freely
+from tinycall.decode import Runner, choose, choose_freely, decode
 from tinycall.evaluate import score
 from tinycall.grammar import Grammar
 from tinycall.model import Prompt, add_lora, lora_layers, merge_lora
@@ -103,12 +103,12 @@ def test_a_merged_adapter_computes_the_same(tokenizer):
     add_lora(model, 4, 8)
     assert torch.equal(model(ids).logits, before), "an untrained adapter must not change anything"
     for layer in lora_layers(model).values():
-        torch.nn.init.normal_(layer.up.weight, std=0.02)
+        torch.nn.init.normal_(layer.up, std=0.02)
     changed = model(ids).logits
     merge_lora(model)
     assert not lora_layers(model)
     assert not torch.allclose(changed, before, atol=1e-3)
-    assert torch.allclose(model(ids).logits, changed, atol=1e-4)
+    assert torch.equal(model(ids).logits, changed)
 
 
 def test_only_the_answer_is_in_the_loss_and_padding_does_not_matter(tokenizer):
@@ -146,8 +146,8 @@ def test_skipping_forced_tokens_changes_nothing_but_the_work(caller):
     slow_work = fast_work = 0
     for row in make_rows():
         prompt, state = caller.prompt(row.request), caller.grammar.start(row.request)
-        fast = decode(Runner(caller._run.model), prompt, state)
-        slow = decode(Runner(caller._run.model), prompt, state, jump=False)
+        fast = decode(Runner(caller._run.model), choose(prompt, state))
+        slow = decode(Runner(caller._run.model), choose(prompt, state, jump=False))
         assert write(fast.calls) == write(slow.calls)
         assert fast.confidence == pytest.approx(slow.confidence, rel=1e-3)
         fast_work, slow_work = fast_work + fast.passes, slow_work + slow.passes
@@ -183,13 +183,14 @@ def test_confidence_is_the_share_of_the_answer_among_all_valid_ones(tokenizer):
     everything = walk(rules.start("play some Bach"), prompt, 1.0)
     assert sum(everything.values()) == pytest.approx(1)
     assert len(everything) == 1 + 3 * 3 + 7  # nothing; rooms and states; runs of words; the dots
-    answer = decode(Runner(model), prompt, rules.start("play some Bach"))
+    answer = decode(Runner(model), choose(prompt, rules.start("play some Bach")))
     assert everything[write(answer.calls)] == pytest.approx(answer.confidence, rel=1e-3)
 
 
 def test_free_decoding_stops(tokenizer):
     model = make_model(tokenizer)
-    tokens, read_tokens = decode_freely(Runner(model), [5, 6, 7], tokenizer.eos_token_id, longest=9)
+    questions = choose_freely([5, 6, 7], tokenizer.eos_token_id, longest=9)
+    tokens, read_tokens = decode(Runner(model), questions)
     assert len(tokens) <= 9
     assert read_tokens == 3 + len(tokens)
 

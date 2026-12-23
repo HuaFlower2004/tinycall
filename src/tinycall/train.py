@@ -27,6 +27,7 @@ from tinycall.model import BASE, Prompt, add_lora, load_base, lora_layers, pick_
 from tinycall.schema import Function, ListOf, Text
 
 IGNORE = -100  # the label of tokens that are not part of the loss
+MOST_TOKENS = 1024  # in one batch; this bounds the memory
 FEWEST_DEV = 20  # with fewer held-out sentences the best epoch is a matter of luck
 
 
@@ -36,7 +37,7 @@ class Settings:
     epochs: int = 8  # at most; training stops when the held-out loss stops falling
     patience: int = 2  # epochs without progress before it stops
     learning_rate: float = 5e-4
-    batch: int = 16
+    batch: int = 32
     rank: int = 16
     alpha: int = 32
     dev_share: float = 0.1
@@ -48,6 +49,9 @@ class Settings:
 class Example:
     prompt: list[int]
     answer: list[int]
+
+    def __len__(self) -> int:
+        return len(self.prompt) + len(self.answer)
 
 
 def make_example(row: Row, prompt: Prompt, grammar: Grammar) -> Example:
@@ -63,13 +67,12 @@ def make_batch(examples: Sequence[Example], pad: int, device: torch.device) -> t
 
     Attention only looks to the left, so the padding cannot disturb anything and needs no mask.
     """
-    longest = max(len(e.prompt) + len(e.answer) for e in examples)
+    longest = max(map(len, examples))
     ids = torch.full((len(examples), longest), pad)
     labels = torch.full((len(examples), longest), IGNORE)
     for row, e in enumerate(examples):
-        end = len(e.prompt) + len(e.answer)
-        ids[row, :end] = torch.tensor(e.prompt + e.answer)
-        labels[row, len(e.prompt) : end] = torch.tensor(e.answer)
+        ids[row, : len(e)] = torch.tensor(e.prompt + e.answer)
+        labels[row, len(e.prompt) : len(e)] = torch.tensor(e.answer)
     return ids.to(device), labels.to(device)
 
 
@@ -177,30 +180,25 @@ def train(
     pad = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else grammar.end
 
     add_lora(model, settings.rank, settings.alpha)
-    weights = [
-        w for layer in lora_layers(model).values() for w in (layer.down.weight, layer.up.weight)
-    ]
-    for weight in weights:
-        weight.requires_grad_(True)
-    optimizer = torch.optim.AdamW(weights, lr=settings.learning_rate, weight_decay=0.0)
-    steps = settings.epochs * math.ceil(len(training) / settings.batch)
-    schedule = torch.optim.lr_scheduler.LambdaLR(
-        optimizer, lambda step: min((step + 1) / (0.05 * steps + 1), 1 - 0.9 * step / steps)
-    )
+    weights = [matrix for layer in lora_layers(model).values() for matrix in (layer.down, layer.up)]
+    optimizer = torch.optim.AdamW(weights, weight_decay=0.0)
     report(f"{len(training)} sentences to learn from, {len(dev)} to decide when to stop")
 
     best, history = math.inf, []
     for epoch in range(1, settings.epochs + 1):
         examples = [make_example(swapper(row, settings.swap), prompt, grammar) for row in training]
+        batches = make_batches(examples, settings.batch, rng)
         total = count = 0.0
-        for batch in _batches(examples, settings.batch, rng):
+        for number, batch in enumerate(batches, 1):
+            done = (epoch - 1 + number / len(batches)) / settings.epochs
+            for group in optimizer.param_groups:
+                group["lr"] = settings.learning_rate * pace(done)
             ids, labels = make_batch(batch, pad, model.device)
             loss = answer_loss(model, ids, labels)
             tokens = int((labels != IGNORE).sum())
             (loss / tokens).backward()
             torch.nn.utils.clip_grad_norm_(weights, 1.0)
             optimizer.step()
-            schedule.step()
             optimizer.zero_grad()
             total, count = total + loss.item(), count + tokens
         seconds = time.perf_counter() - started
@@ -244,12 +242,22 @@ def train(
     return info
 
 
-def _batches(examples: Sequence[Example], size: int, rng: random.Random) -> list[list[Example]]:
+def make_batches(examples: Sequence[Example], size: int, rng: random.Random) -> list[list[Example]]:
     """Random batches of examples of similar length, so that there is little to pad."""
-    order = sorted(examples, key=lambda e: len(e.prompt) + len(e.answer) + rng.uniform(0, 8))
-    batches = [order[start : start + size] for start in range(0, len(order), size)]
+    batches: list[list[Example]] = [[]]
+    for example in sorted(examples, key=lambda e: len(e) + rng.uniform(0, 8)):
+        larger = [*batches[-1], example]
+        if len(larger) <= size and len(larger) * max(map(len, larger)) <= MOST_TOKENS:
+            batches[-1] = larger
+        else:
+            batches.append([example])
     rng.shuffle(batches)
     return batches
+
+
+def pace(done: float) -> float:
+    """The learning rate over the training: up during the first 5 %, then slowly down."""
+    return min(done / 0.05, 1 - 0.9 * done)
 
 
 @torch.no_grad()

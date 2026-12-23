@@ -11,7 +11,7 @@ from typing import Any
 
 from tinycall.calls import NO_CALL, Call, connect
 from tinycall.data import clean
-from tinycall.decode import Runner, decode
+from tinycall.decode import Runner, choose, decode
 from tinycall.grammar import Grammar
 from tinycall.model import Prompt, load_base, load_lora, pick_device
 from tinycall.schema import Function, SchemaError, from_json, from_python, load_functions
@@ -73,7 +73,7 @@ class Caller:
             raise ValueError(f"a request can have {LONGEST_REQUEST} characters, not {len(request)}")
         with self._lock:
             state = self.grammar.start(request, must_call, only)
-            found = decode(self._run, self.prompt(request), state)
+            found = decode(self._run, choose(self.prompt(request), state))
         calls, sure = found.calls, found.confidence >= self.min_confidence
         if not sure and self.fallback and (other := self.fallback(request)) is not None:
             calls, sure = other, True

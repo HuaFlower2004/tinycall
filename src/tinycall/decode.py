@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Generator, Sequence
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, TypeVar
 
 import torch
 from transformers import DynamicCache
 
 from tinycall.calls import Call
 from tinycall.grammar import Done, State
+
+Result = TypeVar("Result")
 
 
 @dataclass(frozen=True)
@@ -45,37 +47,50 @@ class Runner:
         return output.logits[0, -1].float()
 
 
-def decode(run: Runner, prompt: Sequence[int], state: State, jump: bool = True) -> Decoded:
-    """Follow the automaton and ask the model wherever there is more than one way.
+def choose(
+    prompt: Sequence[int], state: State, jump: bool = True
+) -> Generator[list[int], torch.Tensor, Decoded]:
+    """Follow the automaton, and ask wherever there is more than one way.
 
-    Tokens without an alternative are added without running the model for them. They go through it
-    together with the next question. `jump=False` asks for every token, to measure the difference.
+    This yields all tokens so far and wants to be sent the scores for the next one. Tokens without
+    an alternative are added without a question, so the model reads them together with the next
+    question. `jump=False` asks for every token, to measure the difference.
     """
     tokens = list(prompt)
-    confidence, passes = 1.0, 0
+    confidence, passes, read = 1.0, 0, 0
     while not isinstance(state, Done):
         edges = state()
         if len(edges) == 1 and jump:
             ((token, state),) = edges.items()
         else:
+            passes, read = passes + 1, len(tokens)
             choices = list(edges)
-            odds = run(tokens)[choices].softmax(-1)
-            passes += 1
+            odds = (yield tokens)[choices].softmax(-1)
             best = int(odds.argmax())
             confidence *= float(odds[best])
             token, state = choices[best], edges[choices[best]]
         tokens.append(token)
-    return Decoded(state.calls, confidence, passes, len(run.seen))
+    return Decoded(state.calls, confidence, passes, read)
 
 
-def decode_freely(
-    run: Runner, prompt: Sequence[int], end: int, longest: int = 256
-) -> tuple[list[int], int]:
+def choose_freely(
+    prompt: Sequence[int], end: int, longest: int = 256
+) -> Generator[list[int], torch.Tensor, tuple[list[int], int]]:
     """What the model writes if nobody helps it: always the most likely token."""
     tokens = list(prompt)
     while len(tokens) < len(prompt) + longest:
-        token = int(run(tokens).argmax())
+        token = int((yield tokens).argmax())
         if token == end:
             break
         tokens.append(token)
     return tokens[len(prompt) :], len(tokens)
+
+
+def decode(run: Runner, questions: Generator[list[int], torch.Tensor, Result]) -> Result:
+    """Let the model answer the questions of `choose` or `choose_freely`."""
+    try:
+        tokens = next(questions)
+        while True:
+            tokens = questions.send(run(tokens))
+    except StopIteration as end:
+        return end.value
