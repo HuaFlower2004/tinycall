@@ -23,7 +23,7 @@ import json
 import math
 import re
 import unicodedata
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Collection, Iterator, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from functools import cached_property
@@ -163,9 +163,12 @@ class Grammar:
             ids = tokenizer(listed, add_special_tokens=False)["input_ids"]
             self._cache.update(zip(listed, map(tuple, ids), strict=True))
 
-    def start(self, request: str, must_call: bool = False) -> State:
+    def start(
+        self, request: str, must_call: bool = False, only: Collection[str] | None = None
+    ) -> State:
         """The end right away, which means no call, or up to `max_calls` calls."""
-        call = self._call(_Source(request, self), [])
+        functions = [f for f in self.functions if only is None or f.name in only]
+        call = self._call(_Source(request, functions, self), [])
         return call if must_call else either(lambda: {self.end: Done([])}, call)
 
     def write(self, answer: Sequence[Call]) -> list[int]:
@@ -215,7 +218,7 @@ class Grammar:
         lead = self.tokens((self.syntax.between if done else "") + self.syntax.before)
         starts = [
             spell(lead + self.tokens(f.name), self._arguments(source, done, f, 0, {}, ""))
-            for f in self.functions
+            for f in source.functions
         ]
         return either(*starts)
 
@@ -406,10 +409,11 @@ def _quotes(kind: Type) -> tuple[str, str]:
 
 
 class _Source:
-    """A request and all the pieces that can be copied out of it."""
+    """A request, the functions that may answer it, and the pieces that can be copied from it."""
 
-    def __init__(self, text: str, grammar: Grammar) -> None:
+    def __init__(self, text: str, functions: list[Function], grammar: Grammar) -> None:
         self.text = text
+        self.functions = functions
         self._grammar = grammar
 
     @cached_property
