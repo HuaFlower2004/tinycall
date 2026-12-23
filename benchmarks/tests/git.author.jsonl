@@ -1,0 +1,84 @@
+{"request": "which files did I touch", "calls": "status()"}
+{"request": "anything uncommitted?", "calls": "status()"}
+{"request": "am I clean?", "calls": "status()"}
+{"request": "stage everything", "calls": "stage()"}
+{"request": "add README.md and setup.cfg", "calls": "stage(files=['README.md', 'setup.cfg'])"}
+{"request": "src/app.ts should go into the next commit", "calls": "stage(files=['src/app.ts'])"}
+{"request": "commit, message: fix off-by-one in pager", "calls": "commit(message='fix off-by-one in pager')"}
+{"request": "commit this as \"Bump version to 2.4.1\"", "calls": "commit(message='Bump version to 2.4.1')"}
+{"request": "check it in with the note remove dead code", "calls": "commit(message='remove dead code')"}
+{"request": "I messed up the last commit message, it should say handle empty input", "calls": "commit(message='handle empty input', amend=True)"}
+{"request": "amend with message typo in docs", "calls": "commit(message='typo in docs', amend=True)"}
+{"request": "push", "calls": "push()"}
+{"request": "send my commits to the server", "calls": "push()"}
+{"request": "push release/1.9", "calls": "push(branch='release/1.9')"}
+{"request": "force push feature/login, I rebased it", "calls": "push(branch='feature/login', force=True)"}
+{"request": "overwrite what's on the remote with my version", "calls": "push(force=True)"}
+{"request": "get the latest", "calls": "pull()"}
+{"request": "pull but put my stuff on top", "calls": "pull(rebase=True)"}
+{"request": "grab what the others pushed", "calls": "pull()"}
+{"request": "go to main", "calls": "switch(branch='main')"}
+{"request": "new branch called fix/timezone", "calls": "switch(branch='fix/timezone', create=True)"}
+{"request": "take me back to develop", "calls": "switch(branch='develop')"}
+{"request": "start working on feature/dark-mode, doesn't exist yet", "calls": "switch(branch='feature/dark-mode', create=True)"}
+{"request": "bring hotfix-77 into this branch", "calls": "merge(branch='hotfix-77')"}
+{"request": "merge origin/main", "calls": "merge(branch='origin/main')"}
+{"request": "get rid of the branch old-experiment", "calls": "delete_branch(branch='old-experiment')"}
+{"request": "i don't need spike/graphql anymore", "calls": "delete_branch(branch='spike/graphql')"}
+{"request": "last 5 commits", "calls": "log(count=5)"}
+{"request": "what has maria been committing lately", "calls": "log(author='maria')"}
+{"request": "show me the twenty latest commits by Chen Wei", "calls": "log(count=20, author='Chen Wei')"}
+{"request": "history please", "calls": "log()"}
+{"request": "what's different in package.json", "calls": "diff(file='package.json')"}
+{"request": "show me the changes line by line", "calls": "diff()"}
+{"request": "what exactly am I about to commit", "calls": "diff(staged=True)"}
+{"request": "diff of the staged changes in api/routes.py", "calls": "diff(file='api/routes.py', staged=True)"}
+{"request": "park my changes for a minute", "calls": "stash(action='save')"}
+{"request": "give me my stashed stuff back", "calls": "stash(action='pop')"}
+{"request": "what have I got in the stash", "calls": "stash(action='list')"}
+{"request": "throw the stash away", "calls": "stash(action='drop')"}
+{"request": "undo that commit", "calls": "undo_commits()"}
+{"request": "oops, wrong branch, take back the last 3 commits but leave the files alone", "calls": "undo_commits(count=3)"}
+{"request": "kill the last commit and everything in it", "calls": "undo_commits(keep_changes=False)"}
+{"request": "wipe out the last two commits completely, I don't want those changes", "calls": "undo_commits(count=2, keep_changes=False)"}
+{"request": "commit", "calls": "commit(message=...)"}
+{"request": "switch branch", "calls": "switch(branch=...)"}
+{"request": "delete the branch", "calls": "delete_branch(branch=...)"}
+{"request": "create a new branch", "calls": "switch(branch=..., create=True)"}
+{"request": "amend the last commit", "calls": "commit(message=..., amend=True)"}
+{"request": "run the tests", "calls": "no_call"}
+{"request": "open a pull request", "calls": "no_call"}
+{"request": "what's the difference between merge and rebase?", "calls": "no_call"}
+{"request": "why is my build failing", "calls": "no_call"}
+{"request": "clone https://github.com/psf/requests", "calls": "no_call"}
+{"request": "tag this as v2.0", "calls": "no_call"}
+{"request": "who wrote line 40 of main.py", "calls": "no_call"}
+{"request": "don't push yet", "calls": "no_call"}
+{"request": "cherry-pick 9f3c2ab", "calls": "no_call"}
+{"request": "never mind, I pushed it already", "calls": "no_call"}
+{"request": "restart the server", "calls": "no_call"}
+{"request": "set my email to dev@example.com", "calls": "no_call"}
+{"request": "stage everything and commit as wip", "calls": "stage(); commit(message='wip')"}
+{"request": "commit with message done and push", "calls": "commit(message='done'); push()"}
+{"request": "stash this and go to main", "calls": "stash(action='save'); switch(branch='main')"}
+{"request": "pull, then merge develop", "calls": "pull(); merge(branch='develop')"}
+{"request": "看看我改了哪些文件", "calls": "status()"}
+{"request": "把 main.py 加进去", "calls": "stage(files=['main.py'])"}
+{"request": "提交一下，说明写修复登录超时", "calls": "commit(message='修复登录超时')"}
+{"request": "推上去", "calls": "push()"}
+{"request": "强制推送 dev", "calls": "push(branch='dev', force=True)"}
+{"request": "拉一下最新代码", "calls": "pull()"}
+{"request": "切到 release", "calls": "switch(branch='release')"}
+{"request": "从这里拉个新分支 feat/export", "calls": "switch(branch='feat/export', create=True)"}
+{"request": "把 hotfix 合进来", "calls": "merge(branch='hotfix')"}
+{"request": "最近三条提交", "calls": "log(count=3)"}
+{"request": "张伟最近提交了什么", "calls": "log(author='张伟')"}
+{"request": "撤销上一次提交，代码留着", "calls": "undo_commits()"}
+{"request": "最后两个提交不要了，改动也删掉", "calls": "undo_commits(count=2, keep_changes=False)"}
+{"request": "先把改动存起来，我要干别的", "calls": "stash(action='save')"}
+{"request": "把刚才 stash 的东西拿回来", "calls": "stash(action='pop')"}
+{"request": "old-ui 这个分支可以删了", "calls": "delete_branch(branch='old-ui')"}
+{"request": "换个分支", "calls": "switch(branch=...)"}
+{"request": "帮我跑一下测试", "calls": "no_call"}
+{"request": "这个仓库有多少颗星", "calls": "no_call"}
+{"request": "提交，备注更新依赖，然后推送", "calls": "commit(message='更新依赖'); push()"}

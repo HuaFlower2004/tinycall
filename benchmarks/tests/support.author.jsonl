@@ -1,0 +1,78 @@
+{"request": "where's my stuff?? order A-20418", "calls": "track_order(order='A-20418')"}
+{"request": "has A-77310 shipped yet", "calls": "track_order(order='A-77310')"}
+{"request": "When will parcel A-50092 get here", "calls": "track_order(order='A-50092')"}
+{"request": "tracking for A-61237 says delivered yesterday but there's nothing at my door", "calls": "report_missing_parcel(order='A-61237')"}
+{"request": "my neighbour got nothing, I got nothing, yet A-90911 is supposedly delivered", "calls": "report_missing_parcel(order='A-90911')"}
+{"request": "please don't deliver A-33871 tomorrow, Friday works better", "calls": "change_delivery_day(order='A-33871', day='friday')"}
+{"request": "can A-48120 come the day after tomorrow instead", "calls": "change_delivery_day(order='A-48120', day='+2')"}
+{"request": "we're away until January 8th, bring A-15566 then", "calls": "change_delivery_day(order='A-15566', day='01-08')"}
+{"request": "push delivery of A-70034 to tomorrow", "calls": "change_delivery_day(order='A-70034', day='+1')"}
+{"request": "A-29384 needs to go to 14 Mill Lane, Leeds instead", "calls": "change_shipping_address(order='A-29384', address='14 Mill Lane, Leeds')"}
+{"request": "I moved! send A-88217 to 5 Harbour Street, Cork", "calls": "change_shipping_address(order='A-88217', address='5 Harbour Street, Cork')"}
+{"request": "invoices should go to 9 Kings Road, Bristol from now on", "calls": "change_billing_address(address='9 Kings Road, Bristol')"}
+{"request": "my company's billing address is now 200 West Loop, Chicago", "calls": "change_billing_address(address='200 West Loop, Chicago')"}
+{"request": "I ordered by accident, stop A-12077", "calls": "cancel_order(order='A-12077')"}
+{"request": "please cancel A-43519, found it cheaper elsewhere", "calls": "cancel_order(order='A-43519')"}
+{"request": "the rain jacket from A-55102 is too small, I want my money back", "calls": "return_item(order='A-55102', item='rain jacket', reason='too_small')"}
+{"request": "sending back the leather belt, order A-61180, it came torn", "calls": "return_item(order='A-61180', item='leather belt', reason='damaged')"}
+{"request": "A-70925: you sent me a red scarf, I ordered a blue one. returning it", "calls": "return_item(order='A-70925', item='red scarf', reason='wrong_item')"}
+{"request": "I don't like the sunglasses after all, can I give them back? A-33004", "calls": "return_item(order='A-33004', item='sunglasses', reason='changed_mind')"}
+{"request": "return the socks from A-90817", "calls": "return_item(order='A-90817', item='socks')"}
+{"request": "swap the polo shirt in A-28841 for an L", "calls": "exchange_item(order='A-28841', item='polo shirt', size='L')"}
+{"request": "need the hoodie from A-19375 one size up, XL please", "calls": "exchange_item(order='A-19375', item='hoodie', size='XL')"}
+{"request": "the leggings are too tight, can I get them in double XL? order A-47702", "calls": "exchange_item(order='A-47702', item='leggings', size='XXL')"}
+{"request": "extra small instead of small for the blouse, A-60613", "calls": "exchange_item(order='A-60613', item='blouse', size='XS')"}
+{"request": "any news on refund R-3308?", "calls": "refund_status(refund='R-3308')"}
+{"request": "you still owe me money, R-7714", "calls": "refund_status(refund='R-7714')"}
+{"request": "lost the invoice for A-81256, send it again", "calls": "send_invoice(order='A-81256')"}
+{"request": "can you mail the receipt for A-22019 to books@example.com", "calls": "send_invoice(order='A-22019', email='books@example.com')"}
+{"request": "I have a gift card, the code is WINTER-88", "calls": "redeem_voucher(code='WINTER-88')"}
+{"request": "apply SAVE15", "calls": "redeem_voucher(code='SAVE15')"}
+{"request": "my new email is lena.m@example.org", "calls": "change_email(new_email='lena.m@example.org')"}
+{"request": "please use j.doe@example.net for my account instead of the old one", "calls": "change_email(new_email='j.doe@example.net')"}
+{"request": "can't log in, forgot my password, it's under tom@example.com", "calls": "reset_password(email='tom@example.com')"}
+{"request": "send a password link to ana@example.org", "calls": "reset_password(email='ana@example.org')"}
+{"request": "put my subscription on hold for two months", "calls": "pause_subscription(months=2)"}
+{"request": "freeze my plan for half a year", "calls": "pause_subscription(months=6)"}
+{"request": "I want out of the subscription", "calls": "cancel_subscription()"}
+{"request": "stop charging me every month, I'm done", "calls": "cancel_subscription()"}
+{"request": "cancel my order", "calls": "cancel_order(order=...)"}
+{"request": "where is my parcel?", "calls": "track_order(order=...)"}
+{"request": "I'd like to return a jumper", "calls": "return_item(order=..., item='jumper')"}
+{"request": "my order never arrived even though it says delivered", "calls": "report_missing_parcel(order=...)"}
+{"request": "I forgot my password", "calls": "reset_password(email=...)"}
+{"request": "pause my subscription", "calls": "pause_subscription(months=...)"}
+{"request": "I want to change my email address", "calls": "change_email(new_email=...)"}
+{"request": "the t-shirt from A-44120 doesn't fit, I need another size", "calls": "exchange_item(order='A-44120', item='t-shirt', size=...)"}
+{"request": "deliver A-38265 on a different day please", "calls": "change_delivery_day(order='A-38265', day=...)"}
+{"request": "what are your opening hours?", "calls": "no_call"}
+{"request": "do you ship to Norway?", "calls": "no_call"}
+{"request": "is the rain jacket waterproof?", "calls": "no_call"}
+{"request": "how long do refunds usually take", "calls": "no_call"}
+{"request": "I'd like to speak to a real person", "calls": "no_call"}
+{"request": "you're the worst shop ever", "calls": "no_call"}
+{"request": "my parcel arrived, thank you!", "calls": "no_call"}
+{"request": "do you have this in green?", "calls": "no_call"}
+{"request": "how do I wash a wool sweater", "calls": "no_call"}
+{"request": "I want to order two more of these", "calls": "no_call"}
+{"request": "delete all my personal data", "calls": "no_call"}
+{"request": "cancel A-10020 and A-10021", "calls": "cancel_order(order='A-10020'); cancel_order(order='A-10021')"}
+{"request": "track A-66301 and send me its invoice", "calls": "track_order(order='A-66301'); send_invoice(order='A-66301')"}
+{"request": "exchange the jeans from A-71150 for an M and redeem code HELLO5", "calls": "exchange_item(order='A-71150', item='jeans', size='M'); redeem_voucher(code='HELLO5')"}
+{"request": "A-30518 到哪儿了", "calls": "track_order(order='A-30518')"}
+{"request": "快递显示已签收，但我根本没收到，A-66720", "calls": "report_missing_parcel(order='A-66720')"}
+{"request": "A-41093 后天再送", "calls": "change_delivery_day(order='A-41093', day='+2')"}
+{"request": "A-58211 改寄到杭州市西湖区文三路 90 号", "calls": "change_shipping_address(order='A-58211', address='杭州市西湖区文三路 90 号')"}
+{"request": "以后发票地址用上海市静安区南京西路 1266 号", "calls": "change_billing_address(address='上海市静安区南京西路 1266 号')"}
+{"request": "不想要了，取消 A-92233", "calls": "cancel_order(order='A-92233')"}
+{"request": "裤子太大了要退，订单 A-17406", "calls": "return_item(order='A-17406', item='裤子', reason='too_big')"}
+{"request": "T恤换成 M 码，A-35590", "calls": "exchange_item(order='A-35590', item='T恤', size='M')"}
+{"request": "退款 R-6120 到账了吗", "calls": "refund_status(refund='R-6120')"}
+{"request": "把 A-84467 的发票发到 wang@example.com", "calls": "send_invoice(order='A-84467', email='wang@example.com')"}
+{"request": "兑换码 SPRING2027", "calls": "redeem_voucher(code='SPRING2027')"}
+{"request": "密码忘了，邮箱是 li@example.com", "calls": "reset_password(email='li@example.com')"}
+{"request": "会员先停三个月", "calls": "pause_subscription(months=3)"}
+{"request": "以后不续了，把订阅退掉", "calls": "cancel_subscription()"}
+{"request": "我要退货", "calls": "return_item(order=..., item=...)"}
+{"request": "你们有实体店吗", "calls": "no_call"}
+{"request": "客服电话多少", "calls": "no_call"}

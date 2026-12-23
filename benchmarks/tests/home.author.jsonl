@@ -1,0 +1,86 @@
+{"request": "kitchen light off", "calls": "set_light(room='kitchen', on=False)"}
+{"request": "it's pitch black in the hall, can't even find my shoes", "calls": "set_light(room='hall', on=True)"}
+{"request": "bedroom lamp to 15 percent please, the baby is asleep", "calls": "set_light(room='bedroom', on=True, brightness=15)"}
+{"request": "who left the light on in the bathroom? switch it off", "calls": "set_light(room='bathroom', on=False)"}
+{"request": "lights out everywhere, we're leaving", "calls": "set_light(room='everywhere', on=False)"}
+{"request": "half brightness in the living room", "calls": "set_light(room='living_room', on=True, brightness=50)"}
+{"request": "full light in the office, I've got a video call", "calls": "set_light(room='office', on=True, brightness=100)", "or": ["set_light(room='office', on=True)"]}
+{"request": "I'd like the lounge at 21 and a half degrees", "calls": "set_temperature(room='living_room', celsius=21.5)"}
+{"request": "freezing in the bathroom!! crank it up to 24", "calls": "set_temperature(room='bathroom', celsius=24)"}
+{"request": "set the whole house to 17 while we're on holiday", "calls": "set_temperature(room='everywhere', celsius=17)"}
+{"request": "bedroom's way too warm, make it eighteen", "calls": "set_temperature(room='bedroom', celsius=18)"}
+{"request": "19.5 in the study would be nice", "calls": "set_temperature(room='office', celsius=19.5)"}
+{"request": "let some sun into the kitchen", "calls": "set_blinds(room='kitchen', position='open')"}
+{"request": "the neighbours can see right into the bathroom, shut the blinds", "calls": "set_blinds(room='bathroom', position='closed')"}
+{"request": "office blinds halfway down, the sun is on my screen", "calls": "set_blinds(room='office', position='half')"}
+{"request": "pull all the blinds up", "calls": "set_blinds(room='everywhere', position='open')"}
+{"request": "draw the bedroom curtains", "calls": "set_blinds(room='bedroom', position='closed')"}
+{"request": "put on some Nina Simone", "calls": "play(music='Nina Simone')"}
+{"request": "Wonderwall, but quietly, like 10 percent", "calls": "play(music='Wonderwall', volume=10)"}
+{"request": "play lo-fi hip hop at volume 35", "calls": "play(music='lo-fi hip hop', volume=35)"}
+{"request": "can you play Hey Jude by the Beatles", "calls": "play(music='Hey Jude by the Beatles')", "or": ["play(music='Hey Jude')"]}
+{"request": "i'm in the mood for bossa nova", "calls": "play(music='bossa nova')"}
+{"request": "blast AC/DC, as loud as it goes", "calls": "play(music='AC/DC', volume=100)"}
+{"request": "Sigur Rós please", "calls": "play(music='Sigur Rós')"}
+{"request": "ok that's enough music", "calls": "stop_music()"}
+{"request": "silence please, grandma is on the phone", "calls": "stop_music()"}
+{"request": "turn that song off", "calls": "stop_music()"}
+{"request": "wake me at quarter to seven", "calls": "set_alarm(at='06:45')"}
+{"request": "alarm 5:20 tomorrow, early flight", "calls": "set_alarm(at='05:20')"}
+{"request": "I have to get up at 7:15 every weekday", "calls": "set_alarm(at='07:15', days=['monday', 'tuesday', 'wednesday', 'thursday', 'friday'])"}
+{"request": "saturdays and sundays wake me at ten", "calls": "set_alarm(at='10:00', days=['saturday', 'sunday'])"}
+{"request": "i want an alarm at half past nine every tuesday", "calls": "set_alarm(at='09:30', days=['tuesday'])"}
+{"request": "alarm for 9 pm", "calls": "set_alarm(at='21:00')"}
+{"request": "pasta goes in now, tell me in 11 minutes", "calls": "start_timer(minutes=11, label='pasta')", "or": ["start_timer(minutes=11)"]}
+{"request": "timer for an hour and a half", "calls": "start_timer(minutes=90)"}
+{"request": "25 minute timer called pomodoro", "calls": "start_timer(minutes=25, label='pomodoro')"}
+{"request": "give me three quarters of an hour for the cake", "calls": "start_timer(minutes=45, label='cake')", "or": ["start_timer(minutes=45)"]}
+{"request": "we're out of oat milk", "calls": "add_to_shopping_list(items=['oat milk'])"}
+{"request": "put eggs, butter and lemons on the list", "calls": "add_to_shopping_list(items=['eggs', 'butter', 'lemons'])"}
+{"request": "need batteries and toilet paper", "calls": "add_to_shopping_list(items=['batteries', 'toilet paper'])"}
+{"request": "don't let me forget olive oil when I go shopping", "calls": "add_to_shopping_list(items=['olive oil'])"}
+{"request": "turn the light off", "calls": "set_light(room=..., on=False)"}
+{"request": "set an alarm", "calls": "set_alarm(at=...)"}
+{"request": "make it 20 degrees", "calls": "set_temperature(room=..., celsius=20)"}
+{"request": "close the blinds", "calls": "set_blinds(room=..., position='closed')"}
+{"request": "start a timer", "calls": "start_timer(minutes=...)"}
+{"request": "dim the light to 40", "calls": "set_light(room=..., on=True, brightness=40)"}
+{"request": "what's the weather like tomorrow", "calls": "no_call"}
+{"request": "is the kitchen light on?", "calls": "no_call"}
+{"request": "I already turned off the lights in the hall", "calls": "no_call"}
+{"request": "how much electricity does the heating use", "calls": "no_call"}
+{"request": "vacuum the living room", "calls": "no_call"}
+{"request": "order a pizza", "calls": "no_call"}
+{"request": "lock the front door", "calls": "no_call"}
+{"request": "what is a good temperature for a baby's room", "calls": "no_call"}
+{"request": "thanks, that's perfect", "calls": "no_call"}
+{"request": "who sings this song?", "calls": "no_call"}
+{"request": "turn on the TV in the living room", "calls": "no_call"}
+{"request": "delete the seven o'clock alarm", "calls": "no_call"}
+{"request": "kitchen and hall lights off", "calls": "set_light(room='kitchen', on=False); set_light(room='hall', on=False)"}
+{"request": "good night: lights off in the bedroom and an alarm for 6:30", "calls": "set_light(room='bedroom', on=False); set_alarm(at='06:30')"}
+{"request": "stop the music and close the blinds in the living room", "calls": "stop_music(); set_blinds(room='living_room', position='closed')"}
+{"request": "warm the bathroom up to 23 and play some reggae", "calls": "set_temperature(room='bathroom', celsius=23); play(music='reggae')"}
+{"request": "把客厅的灯关了", "calls": "set_light(room='living_room', on=False)"}
+{"request": "厨房太暗了，看不清", "calls": "set_light(room='kitchen', on=True)"}
+{"request": "卧室灯调到三成", "calls": "set_light(room='bedroom', on=True, brightness=30)"}
+{"request": "书房开到26度", "calls": "set_temperature(room='office', celsius=26)"}
+{"request": "浴室有点冷，调到25度吧", "calls": "set_temperature(room='bathroom', celsius=25)"}
+{"request": "放点周杰伦的歌", "calls": "play(music='周杰伦')", "or": ["play(music='周杰伦的歌')"]}
+{"request": "来首夜曲，声音小一点，20就行", "calls": "play(music='夜曲', volume=20)"}
+{"request": "别放了", "calls": "stop_music()"}
+{"request": "明早六点四十叫我", "calls": "set_alarm(at='06:40')"}
+{"request": "工作日早上七点半的闹钟", "calls": "set_alarm(at='07:30', days=['monday', 'tuesday', 'wednesday', 'thursday', 'friday'])"}
+{"request": "每周日九点叫我起床", "calls": "set_alarm(at='09:00', days=['sunday'])"}
+{"request": "泡面，三分钟", "calls": "start_timer(minutes=3, label='泡面')", "or": ["start_timer(minutes=3)"]}
+{"request": "计时一刻钟", "calls": "start_timer(minutes=15)"}
+{"request": "牛奶和鸡蛋没了，记一下", "calls": "add_to_shopping_list(items=['牛奶', '鸡蛋'])"}
+{"request": "购物清单加上洗衣液", "calls": "add_to_shopping_list(items=['洗衣液'])"}
+{"request": "把卧室的窗帘拉上", "calls": "set_blinds(room='bedroom', position='closed')"}
+{"request": "所有窗帘都打开", "calls": "set_blinds(room='everywhere', position='open')"}
+{"request": "关灯", "calls": "set_light(room=..., on=False)"}
+{"request": "定个闹钟", "calls": "set_alarm(at=...)"}
+{"request": "今天会下雨吗", "calls": "no_call"}
+{"request": "帮我把门锁上", "calls": "no_call"}
+{"request": "客厅灯开着吗", "calls": "no_call"}
+{"request": "走廊灯关掉，再放点爵士", "calls": "set_light(room='hall', on=False); play(music='爵士')"}

@@ -1,0 +1,158 @@
+{"request": "turn my bedroom lights off", "calls": "set_light(room='bedroom', on=False)", "id": "en-US/3167"}
+{"request": "turn down the lights to medium", "calls": "set_light(room=..., on=True, brightness=50)", "or": ["set_light(room=..., on=True)", "no_call"], "id": "en-US/3386"}
+{"request": "turn off the lights in the bathroom", "calls": "set_light(room='bathroom', on=False)", "id": "en-US/427"}
+{"request": "put the lights off now", "calls": "set_light(room=..., on=False)", "or": ["set_light(room='everywhere', on=False)"], "id": "en-US/2298"}
+{"request": "turn off the lights in the kitchen", "calls": "set_light(room='kitchen', on=False)", "id": "en-US/4171"}
+{"request": "turn off overhead light", "calls": "set_light(room=..., on=False)", "id": "en-US/4088"}
+{"request": "no lights in the kitchen", "calls": "set_light(room='kitchen', on=False)", "id": "en-US/3378"}
+{"request": "shut the lights off", "calls": "set_light(room=..., on=False)", "or": ["set_light(room='everywhere', on=False)"], "id": "en-US/2711"}
+{"request": "light up the lights in the kitchen", "calls": "set_light(room='kitchen', on=True)", "id": "en-US/286"}
+{"request": "please turn on my balcony lights", "calls": "no_call", "or": ["set_light(room=..., on=True)"], "id": "en-US/3522"}
+{"request": "and the darkness has fallen", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/14"}
+{"request": "lower the intensity of light", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/5165"}
+{"request": "i want dimmer lights", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/964"}
+{"request": "show me the dim color", "calls": "no_call", "or": ["set_light(room=..., on=True)"], "id": "en-US/2263"}
+{"request": "adjust the lights to a lower setting please", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/5988"}
+{"request": "hi can you please turn lower the lights", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/702"}
+{"request": "color of light should be dimmed bright", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/2128"}
+{"request": "lower the overhead lights", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/4896"}
+{"request": "brighter", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/3595"}
+{"request": "please put all the lights", "calls": "set_light(room='everywhere', on=True)", "id": "en-US/5501"}
+{"request": "brighten up the lighting", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/3883"}
+{"request": "can you increase the brightness in the room", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/1090"}
+{"request": "i want more light", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "en-US/2075"}
+{"request": "please turn up the screen brightness all the way", "calls": "no_call", "id": "en-US/1072"}
+{"request": "make the house lights amber at six p. m.", "calls": "no_call", "id": "en-US/897"}
+{"request": "change the lights in the living room to green and red", "calls": "no_call", "id": "en-US/3542"}
+{"request": "make the light in here redder", "calls": "no_call", "id": "en-US/4299"}
+{"request": "please make the lights natural", "calls": "no_call", "id": "en-US/5026"}
+{"request": "play let me love you by ariana grande", "calls": "play(music='let me love you by ariana grande')", "or": ["play(music='let me love you')"], "id": "en-US/782"}
+{"request": "new pop music", "calls": "play(music='new pop music')", "or": ["play(music='pop music')", "play(music='new pop')", "play(music='pop')"], "id": "en-US/3433"}
+{"request": "i want to hear any songs that got grammys this year", "calls": "play(music='songs that got grammys this year')", "or": ["play(music='any songs that got grammys this year')", "no_call"], "id": "en-US/3911"}
+{"request": "play my favorite song from last year", "calls": "play(music='my favorite song from last year')", "or": ["play(music='favorite song from last year')", "no_call"], "id": "en-US/3116"}
+{"request": "play for me music by the beatles", "calls": "play(music='the beatles')", "or": ["play(music='beatles')", "play(music='music by the beatles')"], "id": "en-US/5627"}
+{"request": "i want you to play bohemian raphsody for me", "calls": "play(music='bohemian raphsody')", "or": ["play(music='bohemian rhapsody')"], "id": "en-US/5970"}
+{"request": "hi google play me playlist wacky in my gaana application", "calls": "play(music='wacky')", "or": ["play(music='playlist wacky')", "no_call"], "id": "en-US/1962"}
+{"request": "please play the latest song from the album abbas", "calls": "play(music='latest song from the album abbas')", "or": ["play(music='the latest song from the album abbas')", "play(music='album abbas')", "play(music='the album abbas')", "play(music='abbas')"], "id": "en-US/5158"}
+{"request": "i want to hear limelight by rush", "calls": "play(music='limelight by rush')", "or": ["play(music='limelight')"], "id": "en-US/4205"}
+{"request": "rap", "calls": "play(music='rap')", "id": "en-US/3967"}
+{"request": "play songs by barenaked ladies", "calls": "play(music='barenaked ladies')", "or": ["play(music='songs by barenaked ladies')"], "id": "en-US/4909"}
+{"request": "play my spotify dance play list", "calls": "play(music='dance')", "or": ["play(music='dance play list')", "play(music='dance playlist')", "play(music='spotify dance play list')", "play(music='my spotify dance play list')"], "id": "en-US/2573"}
+{"request": "open bad religion folder", "calls": "play(music='bad religion')", "or": ["play(music='bad religion folder')", "no_call"], "id": "en-US/437"}
+{"request": "find songs from my big band playlist", "calls": "play(music='big band')", "or": ["play(music='big band playlist')", "play(music='my big band playlist')", "play(music='songs from my big band playlist')", "no_call"], "id": "en-US/5134"}
+{"request": "play music from my rock list", "calls": "play(music='rock')", "or": ["play(music='rock list')", "play(music='my rock list')", "play(music='music from my rock list')"], "id": "en-US/220"}
+{"request": "i want to hear snow by red hot chili peppers", "calls": "play(music='snow by red hot chili peppers')", "or": ["play(music='snow')"], "id": "en-US/779"}
+{"request": "please mute my speaker", "calls": "stop_music()", "or": ["no_call"], "id": "en-US/4994"}
+{"request": "do not talk", "calls": "no_call", "or": ["stop_music()"], "id": "en-US/4659"}
+{"request": "turn the vibrate off from speaker", "calls": "no_call", "id": "en-US/5221"}
+{"request": "please mute for five minutes", "calls": "no_call", "or": ["stop_music()"], "id": "en-US/6166"}
+{"request": "set the speakers to mute", "calls": "stop_music()", "or": ["no_call"], "id": "en-US/4653"}
+{"request": "please stop talking", "calls": "no_call", "or": ["stop_music()"], "id": "en-US/4241"}
+{"request": "wake me up at five am this week", "calls": "set_alarm(at='05:00')", "or": ["set_alarm(at='05:00', days=['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'])", "set_alarm(at='05:00', days=['monday', 'tuesday', 'wednesday', 'thursday', 'friday'])"], "id": "en-US/0"}
+{"request": "olly set alarm for reminder", "calls": "set_alarm(at=...)", "id": "en-US/8867"}
+{"request": "set alarm six am", "calls": "set_alarm(at='06:00')", "id": "en-US/5365"}
+{"request": "i want to set an alarm when i'm driving home tomorrow to remember to stop at the store and get food", "calls": "set_alarm(at=...)", "or": ["no_call"], "id": "en-US/4081"}
+{"request": "set a new alarm for that time", "calls": "set_alarm(at=...)", "id": "en-US/3213"}
+{"request": "set an alarm at six am", "calls": "set_alarm(at='06:00')", "id": "en-US/3986"}
+{"request": "set alarm for eight am", "calls": "set_alarm(at='08:00')", "id": "en-US/884"}
+{"request": "get me up in half an hour", "calls": "start_timer(minutes=30)", "or": ["set_alarm(at=...)"], "id": "en-US/2167"}
+{"request": "please set the alarm for next friday at six thirty am", "calls": "set_alarm(at='06:30')", "or": ["set_alarm(at='06:30', days=['friday'])"], "id": "en-US/2564"}
+{"request": "create an alarm for today at ten am", "calls": "set_alarm(at='10:00')", "id": "en-US/6083"}
+{"request": "wake me up in thirty minutes", "calls": "start_timer(minutes=30)", "or": ["set_alarm(at=...)"], "id": "en-US/4848"}
+{"request": "alarm ten am", "calls": "set_alarm(at='10:00')", "id": "en-US/5623"}
+{"request": "fix alarm", "calls": "set_alarm(at=...)", "or": ["no_call"], "id": "en-US/5292"}
+{"request": "i need an alarm set for five hundred and thirty am tomorrow", "calls": "set_alarm(at='05:30')", "id": "en-US/3694"}
+{"request": "add new item to list", "calls": "add_to_shopping_list(items=...)", "id": "en-US/11026"}
+{"request": "can you create a list for me", "calls": "no_call", "or": ["add_to_shopping_list(items=...)"], "id": "en-US/10563"}
+{"request": "i want sweet potato pie from a local bakery", "calls": "no_call", "or": ["add_to_shopping_list(items=['sweet potato pie'])"], "id": "en-US/13043"}
+{"request": "new list", "calls": "no_call", "or": ["add_to_shopping_list(items=...)"], "id": "en-US/10858"}
+{"request": "please find all name start with alphabetic of a and create a list", "calls": "no_call", "id": "en-US/11141"}
+{"request": "set list", "calls": "no_call", "or": ["add_to_shopping_list(items=...)"], "id": "en-US/11140"}
+{"request": "please update my grocery list with one gallon of two percent milk", "calls": "add_to_shopping_list(items=['one gallon of two percent milk'])", "or": ["add_to_shopping_list(items=['two percent milk'])", "add_to_shopping_list(items=['milk'])"], "id": "en-US/10600"}
+{"request": "create a playlist", "calls": "no_call", "id": "en-US/10816"}
+{"request": "add bananas to my shopping list", "calls": "add_to_shopping_list(items=['bananas'])", "id": "en-US/10812"}
+{"request": "create a list that is available", "calls": "no_call", "or": ["add_to_shopping_list(items=...)"], "id": "en-US/10636"}
+{"request": "please add list of things to buy for party", "calls": "add_to_shopping_list(items=...)", "or": ["no_call"], "id": "en-US/10898"}
+{"request": "add the post office to my list of errands for saturday", "calls": "no_call", "id": "en-US/10503"}
+{"request": "is there anything important happening on social media", "calls": "no_call", "id": "en-US/15513"}
+{"request": "thanksgiving turkey cooking procedure in five sentences is what", "calls": "no_call", "id": "en-US/10016"}
+{"request": "post this video to facebook", "calls": "no_call", "id": "en-US/15337"}
+{"request": "please clean my calendar", "calls": "no_call", "id": "en-US/6755"}
+{"request": "emails in the last ten minutes", "calls": "no_call", "id": "en-US/16763"}
+{"request": "show me my latest social media activity", "calls": "no_call", "id": "en-US/15511"}
+{"request": "compose email", "calls": "no_call", "id": "en-US/16410"}
+{"request": "open meeting time", "calls": "no_call", "id": "en-US/8958"}
+{"request": "look up the definition of blunder", "calls": "no_call", "id": "en-US/13016"}
+{"request": "is the weather going to be nice this weekend", "calls": "no_call", "id": "en-US/3408"}
+{"request": "check most current emails", "calls": "no_call", "id": "en-US/16627"}
+{"request": "can you please download my podcast file available in internet and play it once", "calls": "no_call", "id": "en-US/11384"}
+{"request": "i want to listen to be more chill by ned vizzini", "calls": "play(music='be more chill by ned vizzini')", "or": ["play(music='be more chill')", "no_call"], "id": "en-US/9669"}
+{"request": "quick reply to jack so please send a mail", "calls": "no_call", "id": "en-US/16148"}
+{"request": "remind me i take mom to the hairdresser's thursday at one thousand one hundred am", "calls": "no_call", "or": ["set_alarm(at='11:00')", "set_alarm(at='11:00', days=['thursday'])"], "id": "en-US/7808"}
+{"request": "is the thanks giving event on fourteenth of this month true", "calls": "no_call", "id": "en-US/9011"}
+{"request": "give me some health tips", "calls": "no_call", "id": "en-US/6402"}
+{"request": "can you please advise", "calls": "no_call", "id": "en-US/6495"}
+{"request": "can you tell me a little about yourself", "calls": "no_call", "id": "en-US/6434"}
+{"request": "is my alarm set for tomorrow morning", "calls": "no_call", "id": "en-US/1264"}
+{"request": "respond with", "calls": "no_call", "id": "en-US/16961"}
+{"request": "i would need to be notified of church services on sundays at eleven am", "calls": "set_alarm(at='11:00', days=['sunday'])", "or": ["no_call"], "id": "en-US/8245"}
+{"request": "what's a parsec", "calls": "no_call", "id": "en-US/13761"}
+{"request": "what's the latest news from c. n. n. please", "calls": "no_call", "id": "en-US/2588"}
+{"request": "将灯关掉", "calls": "set_light(room=..., on=False)", "or": ["set_light(room='everywhere', on=False)"], "id": "zh-CN/914"}
+{"request": "请关掉我儿子房间的灯", "calls": "no_call", "or": ["set_light(room=..., on=False)"], "id": "zh-CN/1377"}
+{"request": "把台灯关了", "calls": "set_light(room=..., on=False)", "id": "zh-CN/1554"}
+{"request": "关掉浴室的灯", "calls": "set_light(room='bathroom', on=False)", "id": "zh-CN/428"}
+{"request": "晚上九点三十分关掉卧室的灯", "calls": "no_call", "or": ["set_light(room='bedroom', on=False)"], "id": "zh-CN/6074"}
+{"request": "请把屋子里的灯关掉", "calls": "set_light(room='everywhere', on=False)", "or": ["set_light(room=..., on=False)"], "id": "zh-CN/5047"}
+{"request": "alexa 把灯调到七", "calls": "set_light(room=..., on=True, brightness=7)", "or": ["set_light(room=..., on=True, brightness=70)"], "id": "zh-CN/2311"}
+{"request": "把我的灯向下调到低亮度", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "zh-CN/5201"}
+{"request": "调暗灯", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "zh-CN/3280"}
+{"request": "我看不到打开灯", "calls": "set_light(room=..., on=True)", "or": ["set_light(room='everywhere', on=True)"], "id": "zh-CN/2234"}
+{"request": "你能让房间更亮吗", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "zh-CN/5014"}
+{"request": "调亮灯光", "calls": "set_light(room=..., on=True)", "or": ["no_call"], "id": "zh-CN/2082"}
+{"request": "你能把灯打开吗", "calls": "set_light(room=..., on=True)", "or": ["set_light(room='everywhere', on=True)"], "id": "zh-CN/1993"}
+{"request": "把房子的灯改为蓝色", "calls": "no_call", "id": "zh-CN/4248"}
+{"request": "请将灯光颜色更改为红色", "calls": "no_call", "id": "zh-CN/2975"}
+{"request": "给我一些好听的声音", "calls": "play(music='好听的声音')", "or": ["play(music=...)", "no_call"], "id": "zh-CN/4361"}
+{"request": "请给我播放八十年代的歌", "calls": "play(music='八十年代的歌')", "or": ["play(music='八十年代')"], "id": "zh-CN/5062"}
+{"request": "你能打开爱情播放列表吗", "calls": "play(music='爱情')", "or": ["play(music='爱情播放列表')", "no_call"], "id": "zh-CN/3554"}
+{"request": "播放可可托海的牧羊人", "calls": "play(music='可可托海的牧羊人')", "id": "zh-CN/781"}
+{"request": "最佳说唱音乐", "calls": "play(music='最佳说唱音乐')", "or": ["play(music='说唱音乐')", "play(music='说唱')"], "id": "zh-CN/3434"}
+{"request": "你能给我播放古典音乐吗", "calls": "play(music='古典音乐')", "or": ["play(music='古典')"], "id": "zh-CN/9738"}
+{"request": "协调所有流行歌曲类别", "calls": "no_call", "or": ["play(music='流行歌曲')", "play(music='所有流行歌曲')", "play(music='流行')"], "id": "zh-CN/1115"}
+{"request": "奥利播放平凡之路", "calls": "play(music='平凡之路')", "id": "zh-CN/4973"}
+{"request": "播放饶舌音乐", "calls": "play(music='饶舌音乐')", "or": ["play(music='饶舌')"], "id": "zh-CN/6059"}
+{"request": "请现在播放音乐", "calls": "play(music=...)", "or": ["play(music='音乐')"], "id": "zh-CN/3489"}
+{"request": "起床闹钟之前不要任何声音", "calls": "no_call", "or": ["stop_music()"], "id": "zh-CN/1509"}
+{"request": "安静模式一直到我从单位回到家", "calls": "no_call", "or": ["stop_music()"], "id": "zh-CN/1510"}
+{"request": "安静", "calls": "stop_music()", "or": ["no_call"], "id": "zh-CN/3"}
+{"request": "不要发声", "calls": "no_call", "or": ["stop_music()"], "id": "zh-CN/5550"}
+{"request": "叫我起床", "calls": "set_alarm(at=...)", "id": "zh-CN/2134"}
+{"request": "把我的闹钟定在上午七点", "calls": "set_alarm(at='07:00')", "id": "zh-CN/939"}
+{"request": "定个下周日九点的闹钟", "calls": "set_alarm(at='09:00')", "or": ["set_alarm(at='09:00', days=['sunday'])"], "id": "zh-CN/5568"}
+{"request": "设个上午六点三十分的闹钟", "calls": "set_alarm(at='06:30')", "id": "zh-CN/1982"}
+{"request": "给我设个下午五点的闹铃", "calls": "set_alarm(at='17:00')", "id": "zh-CN/3398"}
+{"request": "定个闹钟仅在周一的上午六点", "calls": "set_alarm(at='06:00', days=['monday'])", "or": ["set_alarm(at='06:00')"], "id": "zh-CN/1719"}
+{"request": "增加一个明天早上六点的闹钟", "calls": "set_alarm(at='06:00')", "id": "zh-CN/2334"}
+{"request": "上午八点叫我起来", "calls": "set_alarm(at='08:00')", "id": "zh-CN/3761"}
+{"request": "列一份关于张学友演唱会时间表的清单", "calls": "no_call", "id": "zh-CN/14549"}
+{"request": "帮我开始创建我的厨房清单", "calls": "no_call", "or": ["add_to_shopping_list(items=...)"], "id": "zh-CN/10472"}
+{"request": "我想做这周的购物清单", "calls": "add_to_shopping_list(items=...)", "or": ["no_call"], "id": "zh-CN/10513"}
+{"request": "搜索事项", "calls": "no_call", "id": "zh-CN/10608"}
+{"request": "将联系人添加到联系人清单", "calls": "no_call", "id": "zh-CN/11146"}
+{"request": "把红酒加到我的购物清单", "calls": "add_to_shopping_list(items=['红酒'])", "id": "zh-CN/10645"}
+{"request": "创建个新清单给我", "calls": "no_call", "or": ["add_to_shopping_list(items=...)"], "id": "zh-CN/11238"}
+{"request": "告诉我关于郑小美的信息", "calls": "no_call", "id": "zh-CN/16222"}
+{"request": "给我读我的首页最新的帖子", "calls": "no_call", "id": "zh-CN/15296"}
+{"request": "我有多少家明的电话号码", "calls": "no_call", "id": "zh-CN/16874"}
+{"request": "十二月十三日是星期几", "calls": "no_call", "id": "zh-CN/2824"}
+{"request": "请打开文件夹应用程序", "calls": "no_call", "id": "zh-CN/1042"}
+{"request": "小米我音乐高峰", "calls": "no_call", "or": ["play(music='高峰')", "play(music='音乐高峰')"], "id": "zh-CN/4550"}
+{"request": "我被狗追了", "calls": "no_call", "id": "zh-CN/6503"}
+{"request": "回复电子邮件", "calls": "no_call", "id": "zh-CN/16947"}
+{"request": "我该怎么联系小丽", "calls": "no_call", "id": "zh-CN/16273"}
+{"request": "今天我需要带把雨伞吗", "calls": "no_call", "id": "zh-CN/4402"}
+{"request": "给我附近的剧院名单", "calls": "no_call", "id": "zh-CN/11607"}
+{"request": "你能把我的咖啡机设置为早上七点给我煮咖啡吗", "calls": "no_call", "id": "zh-CN/3418"}
+{"request": "我现在有哪些清单啊", "calls": "no_call", "id": "zh-CN/11107"}
+{"request": "我的咖啡冷了请多煮点咖啡", "calls": "no_call", "id": "zh-CN/4272"}

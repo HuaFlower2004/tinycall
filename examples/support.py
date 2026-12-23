@@ -46,7 +46,9 @@ def return_item(
     print(f"return label for {item} from {order}" + (f" ({reason})" if reason else ""))
 
 
-def exchange_item(order: Order, item: Item, size: Literal["XS", "S", "M", "L", "XL", "XXL"]) -> None:
+def exchange_item(
+    order: Order, item: Item, size: Literal["XS", "S", "M", "L", "XL", "XXL"]
+) -> None:
     """Swap an item for the same one in another size."""
     print(f"new {item} in {size} for {order}")
 

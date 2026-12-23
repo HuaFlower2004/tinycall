@@ -75,4 +75,5 @@ ignore = [
   "RUF002",
   "RUF003",
   "SIM108", # a ternary is not always the clearer form
+  "PIE808", # range(0, 101) says which numbers are allowed
 ]
