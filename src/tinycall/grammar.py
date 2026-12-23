@@ -149,7 +149,7 @@ class Grammar:
         functions: Sequence[Function],
         tokenizer: Any,
         syntax: Syntax = PYTHON,
-        max_calls: int = 4,
+        max_calls: int = 8,
     ) -> None:
         self.functions = list(functions)
         self.syntax = syntax
@@ -157,6 +157,7 @@ class Grammar:
         self.end: int = tokenizer.eos_token_id
         self._tokenizer = tokenizer
         self._cache: dict[str, tuple[int, ...]] = {}
+        self._trees: dict[str, _Tree] = {}
         kinds = {param.type for function in self.functions for param in function.params}
         listed = _TIMES * (Time() in kinds) + _DATES * (Date() in kinds)
         if listed:  # one by one would take a quarter of a second
@@ -289,31 +290,37 @@ class Grammar:
             return self._items(source, kind.item, then, [], 0)
         if isinstance(kind, Number):
             return self._number(kind, "", then)
-        listed = self._options(source, kind, 0, sign)
-        options = [spell(ids, then(value)) for value, ids, _ in listed]
+        if isinstance(kind, Text):
+            options = [spell(ids, then(text)) for text, ids, _ in self._options(source, kind, 0)]
+            return either(*options) if options else None
+        listed = self._tree(kind, sign).state(then)
         if isinstance(kind, Date):
-            options += [self._full_date(year, then) for year in dates.YEARS]
-        return either(*options) if options else None
+            return either(listed, *(self._full_date(year, then) for year in dates.YEARS))
+        return listed
+
+    def _tree(self, kind: Choice | Date | Time, sign: str) -> _Tree:
+        key = f"{kind!r} {sign}"  # as keys, the types would be equal: True == 1
+        if key not in self._trees:
+            values = _TIMES if isinstance(kind, Time) else _DATES * self.syntax.spoken_dates
+            if isinstance(kind, Choice):
+                values = kind.values
+            self._trees[key] = _Tree()
+            for value in values:
+                self._trees[key].add(value, self.tokens(sign + self.syntax.plain(value)))
+        return self._trees[key]
 
     def _options(
-        self, source: _Source, kind: Type, position: int, sign: str = ""
+        self, source: _Source, kind: Type, position: int
     ) -> Iterator[tuple[Any, tuple[int, ...], int]]:
-        """Values that can be listed, with their tokens and where the next item of a list starts."""
+        """The items a list can go on with, their tokens, and the position after each of them."""
         if isinstance(kind, Text):
             for start, end, ids in source.pieces:
                 if start >= position:
                     yield source.text[start:end], ids, end
-            return
-        values: Sequence[Any] = ()
-        if isinstance(kind, Choice):
-            values = kind.values
-        elif isinstance(kind, Time):
-            values = _TIMES
-        elif self.syntax.spoken_dates:
-            values = _DATES
-        for number in range(position, len(values)):
-            text = sign + self.syntax.plain(values[number])
-            yield values[number], self.tokens(text), number + 1
+        elif isinstance(kind, Choice):
+            for number in range(position, len(kind.values)):
+                value = kind.values[number]
+                yield value, self.tokens(self.syntax.plain(value)), number + 1
 
     def _items(
         self,
@@ -357,7 +364,7 @@ class Grammar:
                 if can_become_number(written + char, kind)
             ]
             if is_number(written, kind):
-                options.append(then(int(written) if kind.whole else float(written)))
+                options.append(then(float(written) if "." in written else int(written)))
             return either(*options)()
 
         return edges
@@ -384,6 +391,30 @@ class Grammar:
         if isinstance(kind, Text):
             return self.copied([value])[0]
         return self.tokens(sign + self.syntax.plain(value))
+
+
+class _Tree:
+    """Values that can be listed, sorted by their tokens.
+
+    A day has 1,440 minutes. The tree is built once, and then a state only has to look at the few
+    tokens that can come next.
+    """
+
+    def __init__(self) -> None:
+        self.values: list[Any] = []  # the one that ends here, if any
+        self.longer: dict[int, _Tree] = {}
+
+    def add(self, value: Any, tokens: Sequence[int]) -> None:
+        tree = self
+        for token in tokens:
+            tree = tree.longer.setdefault(token, _Tree())
+        tree.values.append(value)
+
+    def state(self, then: Callable[[Any], State]) -> State:
+        def edges() -> dict[int, State]:
+            return {token: tree.state(then) for token, tree in self.longer.items()}
+
+        return either(*map(then, self.values), edges) if self.values else edges
 
 
 _TIMES = [f"{hour:02}:{minute:02}" for hour in range(24) for minute in range(60)]

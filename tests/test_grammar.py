@@ -105,6 +105,11 @@ SMALL = {
         "x",
         1,
     ),
+    "true is not one": (
+        [Function("f", (Param("a", BOOL), Param("b", Choice((1, 0)))))],
+        "x",
+        1,
+    ),
     "copied text": (
         [Function("say", (Param("text", Text()), Param("loud", BOOL, required=False)))],
         'on "on hold" \\ on',
