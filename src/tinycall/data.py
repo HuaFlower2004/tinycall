@@ -11,7 +11,7 @@ import json
 import random
 import re
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -405,21 +405,22 @@ def likeness(left: frozenset[str], right: frozenset[str]) -> float:
 def without_twins(rows: Sequence[Row]) -> list[Row]:
     """Drop repetitions, and never test a wording that is also used for training.
 
-    A test row with a twin among the training rows joins them.
+    A test row with a twin among the training rows joins them, and takes its own twins along.
     """
     unique = {(row.request.casefold().strip(".!? "), write(row.calls)): row for row in rows}
     kept = list(unique.values())
-    index: dict[str, set[int]] = {}
     wordings = [wording(row) for row in kept]
-    for number, row in enumerate(kept):
-        if row.split == "train":
-            for triple in wordings[number]:
-                index.setdefault(triple, set()).add(number)
-    result = []
+    tests: dict[str, set[int]] = {}  # the test rows in which a letter triple occurs
     for number, row in enumerate(kept):
         if row.split == "test":
-            near: set[int] = set().union(*(index.get(t, ()) for t in wordings[number]))
-            if any(likeness(wordings[number], wordings[other]) >= TWINS for other in near):
-                row = Row(row.request, row.calls, "train", row.note, row.others)
-        result.append(row)
-    return result
+            for triple in wordings[number]:
+                tests.setdefault(triple, set()).add(number)
+    training = [number for number, row in enumerate(kept) if row.split != "test"]
+    for number in training:  # this list grows on the way
+        near: set[int] = set().union(*(tests.get(t, ()) for t in wordings[number]))
+        for other in near:
+            is_test = kept[other].split == "test"
+            if is_test and likeness(wordings[number], wordings[other]) >= TWINS:
+                kept[other] = replace(kept[other], split="train")
+                training.append(other)
+    return kept

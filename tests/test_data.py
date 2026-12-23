@@ -9,6 +9,7 @@ from tinycall.calls import problem, read, same, write
 from tinycall.data import (
     INVENTOR,
     READER,
+    TWINS,
     WRITER,
     Row,
     ask_for_calls,
@@ -158,6 +159,20 @@ def test_a_known_wording_is_never_tested():
         ("Play Abba!", "train"),
         ("I would love to hear some Abba now", "test"),
     ]
+
+
+def test_the_twin_of_a_twin_is_not_tested_either():
+    chain = [
+        ("please turn on the lamp in the hall", "train"),
+        ("please turn on the lamp in the hall right now", "test"),
+        ("turn on the lamp in the hall right now okay", "test"),
+        ("it is dark", "test"),
+    ]
+    rows = [Row(text, [], split) for text, split in chain]
+    first, _, third, _ = map(wording, rows)
+    assert likeness(first, third) < TWINS  # only the sentence between them connects the two
+    assert [row.split for row in without_twins(rows)] == ["train", "train", "train", "test"]
+    assert without_twins(without_twins(rows)) == without_twins(rows)
 
 
 def test_files_are_readable_and_survive_a_round_trip(tmp_path):
