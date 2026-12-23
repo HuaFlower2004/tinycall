@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  UV_TORCH_BACKEND: cpu # the runners have no GPU, and this download is much smaller
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - { os: windows-latest, python: "3.13" }
+          - { os: macos-latest, python: "3.13" }
+          - { os: ubuntu-latest, python: "3.10", resolution: lowest-direct }
+    env:
+      UV_RESOLUTION: ${{ matrix.resolution || 'highest' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv venv --allow-existing
+      - run: uv pip install -e . --group dev
+      - run: uv run --no-sync pytest
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uvx ruff check
+      - run: uvx ruff format --check
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv build
+      - name: The wheel works on its own
+        run: |
+          uv venv elsewhere && uv pip install --python elsewhere dist/*.whl
+          cd elsewhere && bin/tinycall example
+          bin/tinycall data home.py --teacher templates --count 100 --force
+          test "$(wc -l < home.data.jsonl)" -gt 50
