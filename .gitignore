@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# what tinycall writes next to a file with functions: weights, and the teacher's saved replies
+*.tinycall/
+*.teacher.sqlite

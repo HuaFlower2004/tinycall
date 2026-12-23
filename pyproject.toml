@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tinycall"
+version = "0.1.0"
+description = "Write Python functions. Get a small local model that calls them."
+dynamic = ["readme"]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "HuaFlower2004" }]
+keywords = ["llm", "function-calling", "tool-calling", "fine-tuning", "lora", "local", "constrained-decoding"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "torch>=2.5",
+  "transformers>=4.56",
+]
+
+[project.scripts]
+tinycall = "tinycall.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/HuaFlower2004/tinycall"
+Issues = "https://github.com/HuaFlower2004/tinycall/issues"
+Changelog = "https://github.com/HuaFlower2004/tinycall/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["openai>=1.60", "pytest>=8", "ruff>=0.9"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
+# PyPI shows the README without the repository around it, so there every link needs its full address.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src="|srcset="|\]\()(?=docs/assets/)'
+replacement = '\1https://raw.githubusercontent.com/HuaFlower2004/tinycall/main/'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?:|#)'
+replacement = '](https://github.com/HuaFlower2004/tinycall/blob/main/'
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers -m 'not weights and not network'"
+markers = [
+  "network: downloads the Qwen3 tokenizer (11 MB)",
+  "weights: loads Qwen3-0.6B (1.5 GB)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "C4", "PIE", "PT", "RET"]
+ignore = [
+  "RUF001", # full-width punctuation is data here, not a typo
+  "RUF002",
+  "RUF003",
+  "SIM108", # a ternary is not always the clearer form
+]
