@@ -18,7 +18,7 @@ Answers = Sequence["list[Call] | None"]  # None: the model wrote something that 
 class Rate:
     """A number of hits, with the interval that holds the true rate in 95 of 100 cases (Wilson)."""
 
-    hits: int = 0
+    hits: float = 0
     total: int = 0
 
     def add(self, hit: bool) -> None:

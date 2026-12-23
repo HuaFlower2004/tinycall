@@ -1,0 +1,420 @@
+"""Turn the saved answers into the tables and the chart of the READMEs.
+
+    python benchmarks/tables.py            rewrite the tables between the markers in the READMEs
+    python benchmarks/tables.py --check    only say whether they are up to date (a test does this)
+    python benchmarks/tables.py --chart    also draw docs/assets/curve-*.svg (needs matplotlib)
+
+No number in those tables is typed by hand.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import re
+import statistics
+import sys
+from collections import Counter
+from collections.abc import Callable, Sequence
+from functools import cache
+from pathlib import Path
+
+from run import RESULTS, SETS, TODAY, read_set
+
+from tinycall.calls import read, write
+from tinycall.data import Row
+from tinycall.evaluate import Rate, Report, score
+
+ROOT = Path(__file__).parent.parent
+SIZES = ["50", "200", "800", "all"]
+TESTS = ["people", "author", "generated"]
+
+# What is compared: the files with the answers, and which of the answers in them.
+ARMS = {
+    "base": ("{set}-base-free.json", "free"),
+    "base_grammar": ("{set}-base-grammar.json", "grammar"),
+    "free": ("{set}-all-seed*.json", "free"),
+    "tinycall": ("{set}-all-seed*.json", "grammar"),
+    "haiku": ("{set}-haiku.json", "prompt"),
+}
+
+ENGLISH = {
+    "base": "Qwen3-0.6B, functions in the prompt",
+    "base_grammar": "the same, only valid calls allowed",
+    "free": "trained on your functions",
+    "tinycall": "**tinycall**: trained, only valid calls allowed",
+    "haiku": "Claude Haiku, functions in the prompt",
+    "people": "real people",
+    "author": "written one by one",
+    "generated": "written by another prompt",
+    "to": " to ",
+    "sentences": "training sentences",
+    "requests": "requests",
+}
+CHINESE = {
+    "base": "Qwen3-0.6B，提示词里带函数说明",
+    "base_grammar": "同上，只允许输出合法调用",
+    "free": "用你的函数训练过",
+    "tinycall": "**tinycall**：训练过，且只允许合法调用",
+    "haiku": "Claude Haiku，提示词里带函数说明",
+    "people": "真人说的话",
+    "author": "逐条手写",
+    "generated": "换一套提示词生成",
+    "to": "–",
+    "sentences": "训练句数",
+    "requests": "条请求",
+}
+
+
+# From answers to numbers
+
+
+@cache
+def tests_of(name: str) -> tuple[list, dict[str, list[Row]]]:
+    functions, _, tests = read_set(name)
+    return functions, tests
+
+
+@cache
+def reports(name: str, test: str, pattern: str, key: str) -> list[Report]:
+    """One report for every file, which means for every seed."""
+    functions, tests = tests_of(name)
+    found = []
+    for path in sorted(RESULTS.glob(pattern.format(set=name))):
+        answers = json.loads(path.read_text(encoding="utf-8")).get(key, {}).get(test)
+        if answers is not None:
+            calls = [None if a["calls"] is None else read(a["calls"]) for a in answers]
+            found.append(score(tests[test], calls, functions, TODAY))
+    return found
+
+
+def mean(rates: Sequence[Rate]) -> Rate:
+    """Several runs over the same requests. More runs do not make the interval smaller."""
+    return Rate(statistics.mean(rate.hits for rate in rates), rates[0].total)
+
+
+def pooled(names: Sequence[str], test: str, arm: str, what: str = "exact") -> Rate | None:
+    """The rate over the requests of several sets of functions."""
+    total = Rate()
+    for name in names:
+        found = reports(name, test, *ARMS[arm])
+        if not found:
+            return None
+        rate = mean([getattr(report, what) for report in found])
+        total.hits, total.total = total.hits + rate.hits, total.total + rate.total
+    return total
+
+
+def percent(rate: Rate | None, words: dict[str, str], interval: bool = True) -> str:
+    if rate is None:
+        return "not measured"
+    low, high = rate.interval
+    more = f" ({low * 100:.0f}{words['to']}{high * 100:.0f})" if interval else ""
+    return f"{rate.share * 100:.0f}%{more}"
+
+
+# The tables
+
+
+def table(head: Sequence[str], rows: Sequence[Sequence[str]], numbers: bool = True) -> str:
+    align = ["---", *["---:" if numbers else "---"] * (len(head) - 1)]
+    return "\n".join("| " + " | ".join(row) + " |" for row in [head, align, *rows])
+
+
+def arms(words: dict[str, str]) -> str:
+    """The table of the README: every way to do it, on every kind of request."""
+    columns = [("people", ["home"]), ("author", SETS), ("generated", SETS)]
+    head = [""]
+    for test, names in columns:
+        count = sum(len(tests_of(name)[1][test]) for name in names)
+        head.append(f"{words[test]}<br>({count} {words['requests']})")
+    rows = [
+        [words[arm], *(percent(pooled(names, test, arm), words) for test, names in columns)]
+        for arm in ARMS
+    ]
+    return table(head, rows)
+
+
+def sets(words: dict[str, str], what: str = "exact") -> str:
+    """The same for every set of functions on its own."""
+    head = ["", "requests", "untrained", "untrained, grammar", "trained", "tinycall", "Haiku"]
+    rows = []
+    for name, test in every_test():
+        rates = [pooled([name], test, arm, what) for arm in ARMS]
+        count = max((rate.total for rate in rates if rate), default=0)
+        cells = [percent(rate, words) for rate in rates]
+        rows.append([f"{name}, {words[test]}", str(count), *cells])
+    return table(head, rows)
+
+
+def every_test() -> list[tuple[str, str]]:
+    return [(name, test) for name in SETS for test in TESTS if test in tests_of(name)[1]]
+
+
+def curve(words: dict[str, str]) -> str:
+    """Exact answers by the number of training sentences: the mean of the runs, and all of them."""
+    rows = []
+    for name, test in every_test():
+        cells = []
+        for size in SIZES:
+            shares = [r.exact.share * 100 for r in runs(name, test, size)]
+            spread = ", ".join(f"{share:.0f}" for share in shares)
+            cells.append(f"{statistics.mean(shares):.0f}% ({spread})" if shares else "not measured")
+        rows.append([f"{name}, {words[test]}", *cells])
+    return table([words["sentences"], *SIZES], rows)
+
+
+def runs(name: str, test: str, size: str) -> list[Report]:
+    return reports(name, test, f"{{set}}-{size}-seed*.json", "grammar")
+
+
+def training(words: dict[str, str]) -> str:
+    rows = []
+    for name in SETS:
+        for size in SIZES:
+            infos = [
+                json.loads(path.read_text(encoding="utf-8"))["training"]
+                for path in sorted(RESULTS.glob(f"{name}-{size}-seed*.json"))
+            ]
+            if infos:
+                seconds = [f"{info['seconds']:.0f}" for info in infos]
+                memory = max(info["peak_memory_mb"] for info in infos) / 1024
+                epochs = [str(len(info["history"])) for info in infos]
+                sentences = str(infos[0]["sentences"] + infos[0]["held_out"])
+                rows.append(
+                    [name, sentences, ", ".join(epochs), ", ".join(seconds), f"{memory:.1f} GB"]
+                )
+    return table(["set", words["sentences"], "epochs", "seconds", "memory"], rows)
+
+
+def mistakes(words: dict[str, str]) -> str:
+    """What goes wrong, by kind, in the first run."""
+    counts: dict[str, Counter[str]] = {}
+    totals: Counter[str] = Counter()
+    for test in TESTS:
+        for name in SETS:
+            if test in tests_of(name)[1]:
+                for report in reports(name, test, "{set}-all-seed0.json", "grammar"):
+                    totals[test] += report.exact.total
+                    for kind, count in report.mistakes.items():
+                        counts.setdefault(kind, Counter())[test] += count
+    head = ["", *(f"{words[test]} ({totals[test]})" for test in TESTS)]
+    order = sorted(counts, key=lambda kind: -sum(counts[kind].values()))
+    return table(head, [[kind, *(str(counts[kind][test]) for test in TESTS)] for kind in order])
+
+
+def speed(words: dict[str, str]) -> str:
+    rows = []
+    for path in sorted(RESULTS.glob("speed-*.json"), reverse=True):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for key, found in data.items():
+            if isinstance(found, dict):
+                rows.append(
+                    [
+                        f"{path.stem.rsplit('-', 1)[1]}, {key}",
+                        f"{found['median_ms']:.0f}",
+                        f"{found['p90_ms']:.0f}",
+                        f"{found['passes']:.1f}",
+                        f"{found['tokens']:.0f}",
+                    ]
+                )
+    return table(["", "median ms", "90% within ms", "model runs", "tokens"], rows)
+
+
+def failures() -> str:
+    """Every request that the first run gets wrong, for people who want to judge themselves."""
+    lines = [
+        "# Everything the trained models get wrong",
+        "",
+        "The answers of the first run (seed 0) of the models that were trained on all sentences.",
+        "Written by `python benchmarks/tables.py`.",
+    ]
+    for name in SETS:
+        for test in TESTS:
+            for report in reports(name, test, "{set}-all-seed0.json", "grammar"):
+                wrong, total = len(report.failures), report.exact.total
+                lines += ["", f"## {name}, {ENGLISH[test]}: {wrong} of {total}", ""]
+                rows = [
+                    [cell(row.request), code(answer), code(row.calls), kind]
+                    for kind, row, answer in report.failures
+                ]
+                head = ["request", "answer", "right would be", "mistake"]
+                lines.append(table(head, rows, numbers=False))
+    return "\n".join(lines) + "\n"
+
+
+def cell(text: str) -> str:
+    return " ".join(text.replace("|", "\\|").split())
+
+
+def code(calls: list | None) -> str:
+    return "?" if calls is None else f"`{cell(write(calls))}`"
+
+
+TABLES: dict[str, Callable[[], str]] = {
+    "arms": lambda: arms(ENGLISH),
+    "arms zh": lambda: arms(CHINESE),
+    "sets": lambda: sets(ENGLISH),
+    "names": lambda: sets(ENGLISH, "names"),
+    "false calls": lambda: sets(ENGLISH, "false_calls"),
+    "curve": lambda: curve(ENGLISH),
+    "training": lambda: training(ENGLISH),
+    "mistakes": lambda: mistakes(ENGLISH),
+    "speed": lambda: speed(ENGLISH),
+}
+
+
+def filled(text: str) -> str:
+    """A document with all of its tables written anew."""
+
+    def fill(match: re.Match[str]) -> str:
+        return f"<!-- table: {match[1]} -->\n{TABLES[match[1]]()}\n<!-- end -->"
+
+    return re.sub(r"<!-- table: ([\w ]+) -->\n.*?<!-- end -->", fill, text, flags=re.DOTALL)
+
+
+def documents() -> dict[Path, str]:
+    """Every file that this script writes, as it should be."""
+    files = [ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "benchmarks" / "README.md"]
+    wanted = {path: filled(path.read_text(encoding="utf-8")) for path in files if path.exists()}
+    return wanted | {ROOT / "benchmarks" / "FAILURES.md": failures()}
+
+
+# The chart. Colors and sizes are chosen so that color-blind readers can tell the lines apart.
+
+LOOKS = {
+    "light": {
+        "surface": "#ffffff",
+        "ink": "#191919",
+        "soft": "#666666",
+        "grid": "#e7e7e7",
+        "axis": "#c2c2c2",
+        "generated": "#257de0",
+        "author": "#f47230",
+        "people": "#00b894",
+    },
+    "dark": {
+        "surface": "#191919",
+        "ink": "#efefef",
+        "soft": "#9c9c9c",
+        "grid": "#303030",
+        "axis": "#474747",
+        "generated": "#338ced",
+        "author": "#e76624",
+        "people": "#00a888",
+    },
+}
+
+
+def draw(look: dict[str, str], path: Path) -> None:
+    import matplotlib
+
+    matplotlib.use("svg")
+    from matplotlib import pyplot
+
+    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)  # not all fonts exist
+    fonts = ["Segoe UI", "Helvetica Neue", "Arial", "DejaVu Sans"]
+    pyplot.rcParams.update({"font.family": fonts, "font.size": 10, "svg.hashsalt": "tinycall"})
+    figure, panels = pyplot.subplots(1, 3, figsize=(9.2, 3.3), sharey=True)
+    figure.patch.set_facecolor(look["surface"])
+    handles = {}
+    for panel, name in zip(panels, SETS, strict=True):
+        functions, tests = tests_of(name)
+        labelled: list[float] = []
+        for test in [test for test in TESTS if test in tests]:
+            x, low, middle, high = [], [], [], []
+            for size in SIZES:
+                shares = [report.exact.share * 100 for report in runs(name, test, size)]
+                if shares:
+                    x.append(size_of(name, size))
+                    low.append(min(shares))
+                    high.append(max(shares))
+                    middle.append(statistics.mean(shares))
+            panel.fill_between(x, low, high, color=look[test], alpha=0.12, linewidth=0)
+            (handles[test],) = panel.plot(
+                x,
+                middle,
+                color=look[test],
+                linewidth=2,
+                marker="o",
+                markersize=7.5,
+                markeredgecolor=look["surface"],
+                markeredgewidth=1.5,
+                solid_capstyle="round",
+                clip_on=False,
+            )
+            # Two labels on top of each other are worse than one; the table has all numbers.
+            if middle and all(abs(middle[-1] - other) > 7 for other in labelled):
+                labelled.append(middle[-1])
+                panel.annotate(
+                    f"{middle[-1]:.0f}%",
+                    (x[-1], middle[-1]),
+                    xytext=(8, 0),
+                    textcoords="offset points",
+                    va="center",
+                    color=look["ink"],
+                )
+        panel.set_title(f"{name}, {len(functions)} functions", loc="left", color=look["ink"])
+        panel.set_xscale("log")
+        ticks = [size_of(name, size) for size in SIZES]
+        panel.set_xticks(ticks, [f"{size:,}" for size in ticks])
+        panel.minorticks_off()
+        panel.set_xlim(42, 3200)
+        panel.set_ylim(0, 100)
+        panel.set_yticks(range(0, 101, 25), [f"{share}%" for share in range(0, 101, 25)])
+        panel.set_facecolor(look["surface"])
+        panel.grid(axis="y", color=look["grid"], linewidth=0.8)
+        panel.set_axisbelow(True)
+        panel.tick_params(length=0, labelcolor=look["soft"])
+        for side in ("top", "left", "right"):
+            panel.spines[side].set_visible(False)
+        panel.spines["bottom"].set_color(look["axis"])
+    panels[1].set_xlabel("training sentences", color=look["soft"])
+    panels[0].set_ylabel("requests answered exactly right", color=look["soft"])
+    figure.legend(
+        [handles[test] for test in handles],
+        [ENGLISH[test] for test in handles],
+        loc="upper left",
+        bbox_to_anchor=(0.045, 1.0),
+        ncols=3,
+        frameon=False,
+        labelcolor=look["ink"],
+        handlelength=1.6,
+        columnspacing=1.8,
+    )
+    figure.tight_layout(rect=(0, 0, 1, 0.92), w_pad=1.5)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, facecolor=look["surface"], metadata={"Date": None})
+    pyplot.close(figure)
+
+
+def size_of(name: str, size: str) -> int:
+    path = next(iter(sorted(RESULTS.glob(f"{name}-{size}-seed*.json"))))
+    return json.loads(path.read_text(encoding="utf-8"))["size"]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--chart", action="store_true")
+    args = parser.parse_args()
+    old = [
+        path.name
+        for path, text in documents().items()
+        if not path.exists() or path.read_text(encoding="utf-8") != text
+    ]
+    if args.check:
+        print("\n".join(f"{name} is not up to date" for name in old) or "all tables are up to date")
+        return 1 if old else 0
+    for path, text in documents().items():
+        path.write_text(text, encoding="utf-8", newline="\n")
+    print("changed:", ", ".join(old) or "nothing")
+    if args.chart:
+        for name, look in LOOKS.items():
+            draw(look, ROOT / "docs" / "assets" / f"curve-{name}.svg")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
