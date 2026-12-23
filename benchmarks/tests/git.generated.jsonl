@@ -1,0 +1,252 @@
+{"request": "你好，帮我看一下 git status，我改了好多文件，不知道哪些还没 add", "calls": "status()", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "帮我切到小王昨天建的那个分支", "calls": "switch(branch=...)", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "把 src/components/LoginForm.vue 和 src/utils/token.js 加到暂存区，commit 信息写 feat: 登录页加验证码", "calls": "stage(files=['src/components/LoginForm.vue', 'src/utils/token.js']); commit(message='feat: 登录页加验证码')", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "能不能顺便帮我跑一下 npm test，看看单测过没过", "calls": "no_call", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "今天下午3点那个 commit 写错了，帮我撤销掉，改动保留在工作区", "calls": "undo_commits()", "or": ["no_call"], "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "帮我 diff 一下 feature/login-captcha 和 main，只看 src/api 目录", "calls": "no_call", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "切到新分支 fix/order-rounding-1224，基于 main 建的", "calls": "switch(branch='fix/order-rounding-1224', create=True)", "or": ["switch(branch='main'); switch(branch='fix/order-rounding-1224', create=True)"], "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "rebase 和 merge 到底有什么区别啊，组长让我以后都用 rebase", "calls": "no_call", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "帮我 pull 一下远程 dev，昨晚11:40 小王好像推了东西上来", "calls": "pull()", "or": ["switch(branch='dev'); pull()"], "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "把我现在的改动 stash 起来，名字叫 wip-cart，然后切回 main", "calls": "stash(action='save'); switch(branch='main')", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "git log 最近10条给我看下，我想找上周三改按钮颜色那个提交", "calls": "log(count=10)", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "把 fix/order-rounding-1224 merge 进 dev，然后 push 上去", "calls": "switch(branch='dev'); merge(branch='fix/order-rounding-1224'); push()", "or": ["merge(branch='fix/order-rounding-1224'); push()", "switch(branch='dev'); merge(branch='fix/order-rounding-1224'); push(branch='dev')", "merge(branch='fix/order-rounding-1224'); push(branch='dev')"], "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "本地的 feature/old-banner 已经合并了，帮我删掉", "calls": "delete_branch(branch='feature/old-banner')", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "刚才那个 commit 的 message 写的 fix bug 太烂了，帮我改成 fix: 修复购物车总价四舍五入错误", "calls": "commit(message='fix: 修复购物车总价四舍五入错误', amend=True)", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "我刚才提交错了，把那个 commit 撤销掉吧", "calls": "undo_commits(count=1)", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "帮我 stash pop 一下，把昨天那个 stash 恢复出来", "calls": "stash(action='pop')", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "dev 分支 merge 的时候好像冲突了，帮我看下 git status 里哪些文件有冲突", "calls": "status()", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "README.md 我手滑改乱了，把这个文件的改动全丢掉吧", "calls": "no_call", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "帮我看一下 src/pay/alipay.ts 的历史，是哪天被谁改的", "calls": "no_call", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "这个分支做完了，能帮我开个 PR 到 main 吗", "calls": "no_call", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "谢谢你昨天帮我把 stash 恢复了，救了我一命", "calls": "no_call", "split": "test", "note": "a junior developer in the first week of a new job"}
+{"request": "status", "calls": "status()", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "git status pls, whats staged rn", "calls": "status()", "or": ["diff(staged=True)", "status(); diff(staged=True)"], "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "stage src/api/orders.ts and src/api/refunds.ts", "calls": "stage(files=['src/api/orders.ts', 'src/api/refunds.ts'])", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "commit those 2 with msg \"add refund endpoint\"", "calls": "commit(message='add refund endpoint')", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "push feature/invoice-export", "calls": "push(branch='feature/invoice-export')", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "pull main", "calls": "pull()", "or": ["switch(branch='main'); pull()"], "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "new branch fix/login-redirect off main", "calls": "switch(branch='fix/login-redirect', create=True)", "or": ["switch(branch='main'); switch(branch='fix/login-redirect', create=True)"], "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "stash only the web/ changes", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "history for src/auth/session.ts, last 10", "calls": "no_call", "or": ["log()"], "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "diff HEAD~3 HEAD -- package.json", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "merge hotfix/2.3.1 into main", "calls": "switch(branch='main'); merge(branch='hotfix/2.3.1')", "or": ["merge(branch='hotfix/2.3.1')"], "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "undo last commit but keep the changes staged", "calls": "undo_commits(keep_changes=True)", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "drop stash@{2}", "calls": "no_call", "or": ["stash(action='drop')"], "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "show me what changed in a3f9e1c", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "who touched config/prod.yaml since dec 1", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "cherry-pick the fix onto release/2.4", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "delete the branch dani made last week", "calls": "delete_branch(branch=...)", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "can u open a PR for feature/invoice-export into main", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "does main pass tests after the 14:05 merge", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "tag v3.1.0 on that merge commit", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "thx, that saved me like 40 min", "calls": "no_call", "split": "test", "note": "a senior developer who types as little as possible"}
+{"request": "ok so i changed 3 files today, can u show me what changed in features.py before i commit anything", "calls": "diff(file='features.py')", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "git status pls, i think i have like 40 things, i dont know which are important", "calls": "status()", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "can u push it to github now", "calls": "push()", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "thanks, last time you saved me from losing 2 days of work, you're the best", "calls": "no_call", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "stage only 03_eda.ipynb and the readme, not the big csv, the csv is 800mb", "calls": "stage(files=['03_eda.ipynb', 'readme'])", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "why does git keep saying \"detached HEAD\" at 9am, is my work gone??", "calls": "no_call", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "pull the latest changes from main, priya said she fixed the date parser at 11am", "calls": "pull()", "or": ["switch(branch='main'); pull()"], "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "commit those two with message \"add EDA notebook and readme for churn project\"", "calls": "commit(message='add EDA notebook and readme for churn project')", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "i was working on plot code, then got a call and forgot to commit. can u stash it and switch me back to main, ill get it later", "calls": "stash(action='save'); switch(branch='main')", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "switch to feature/churn-v2 pls", "calls": "switch(branch='feature/churn-v2')", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "merge feature/churn-v2 into main, i already tested it on my laptop yesterday", "calls": "switch(branch='main'); merge(branch='feature/churn-v2')", "or": ["merge(branch='feature/churn-v2')"], "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "make a new branch called experiment/xgboost-tuning from where i am right now", "calls": "switch(branch='experiment/xgboost-tuning', create=True)", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "can u open a pull request for feature/churn-v2 to main and tag it v1.0", "calls": "no_call", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "show me the last 5 commits, i want to know who changed the cleaning script", "calls": "log(count=5)", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "undo my last commit, the one from 2am, i committed the wrong train split file... keep my changes though", "calls": "undo_commits(count=1, keep_changes=True)", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "push my branch to origin, its called feature/churn-v2", "calls": "push(branch='feature/churn-v2')", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "pop the stash, i think its the plot stuff from this morning", "calls": "stash(action='pop')", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "can u run pytest before i push, the last time it broke the pipeline at 4pm on friday", "calls": "no_call", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "what did i change in model.py since yesterday at 5pm", "calls": "diff(file='model.py')", "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "merge my branch into main", "calls": "switch(branch='main'); merge(branch=...)", "or": ["merge(branch=...)"], "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "ok i have 2 commits on experiment branch, can u merge them into feature/churn-v2 and push", "calls": "switch(branch='feature/churn-v2'); merge(branch='experiment'); push()", "or": ["merge(branch='experiment'); push()", "switch(branch='feature/churn-v2'); merge(branch='experiment'); push(branch='feature/churn-v2')", "merge(branch='experiment'); push(branch='feature/churn-v2')"], "split": "test", "note": "a data scientist who is afraid of git"}
+{"request": "whats changed in my folder right now, i think i touched like 6 files since lunch", "calls": "status()", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "can u open a pull request for design/hero-banner into main, marta has to review it", "calls": "no_call", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "stash all my changes, i need to look at marta's branch for a sec", "calls": "stash(action='save')", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "show me the diff for the homepage", "calls": "diff(file='homepage')", "or": ["diff(file='the homepage')", "diff()"], "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "ok stage only assets/logo-v4.svg and assets/logo-v4-dark.svg, dont add the rest yet", "calls": "stage(files=['assets/logo-v4.svg', 'assets/logo-v4-dark.svg'])", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "thank u so much, yesterday i almost deleted the whole folder lol", "calls": "no_call", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "pull the latest from main, marta said she merged the nav changes around 9am", "calls": "pull()", "or": ["switch(branch='main'); pull()"], "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "switch me to marta's icons branch, the one she made last week", "calls": "switch(branch=...)", "or": ["switch(branch='icons')", "switch(branch=\"marta's icons\")"], "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "commit those two with the message logo new v4 + dark variant thanks", "calls": "commit(message='logo new v4 + dark variant')", "or": ["commit(message='logo new v4 + dark variant thanks')"], "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "tag this as v1.0 before the client demo on the 28th", "calls": "no_call", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "diff of brand/colors.css between HEAD and the commit from 2026-12-10, just that file", "calls": "no_call", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "push my branch to origin pls, its design/hero-banner", "calls": "push(branch='design/hero-banner')", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "pop the stash", "calls": "stash(action='pop')", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "make a new branch called design/footer-fix off main", "calls": "switch(branch='design/footer-fix', create=True)", "or": ["switch(branch='main'); switch(branch='design/footer-fix', create=True)"], "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "can you run the tests before i push, im scared i broke the build again", "calls": "no_call", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "undo the last commit, i committed at 10:32 by accident with the 4 psd exports in it, keep the changes though", "calls": "undo_commits(count=1, keep_changes=True)", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "switch me back to design/hero-banner", "calls": "switch(branch='design/hero-banner')", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "show me the last 10 commits on this branch, i want to find the colour change from last tuesday", "calls": "log(count=10)", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "merge main into design/hero-banner, i need the new header component", "calls": "switch(branch='design/hero-banner'); merge(branch='main')", "or": ["merge(branch='main')"], "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "delete the local branch design/old-icons-test, its already merged", "calls": "delete_branch(branch='design/old-icons-test')", "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "whats staged right now? and unstage the exports/ folder please", "calls": "status()", "or": ["diff(staged=True)", "no_call"], "split": "test", "note": "a designer who only sometimes commits files"}
+{"request": "我好像把 config/db.json 改坏了 帮我看下 git status", "calls": "status()", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "帮我把 src/api/user.ts 和 src/api/auth.ts 加进暂存区 然后 commit 信息写 fix: 修复登录超时", "calls": "stage(files=['src/api/user.ts', 'src/api/auth.ts']); commit(message='fix: 修复登录超时')", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "草 我刚 push 上去了 原来 commit 里带了 .env 能不能撤销最近这个 commit 但文件改动保留", "calls": "undo_commits(count=1, keep_changes=True)", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "新建分支 hotfix/payment-timeout 基于 release/2.3.1 切过去", "calls": "switch(branch='hotfix/payment-timeout', create=True)", "or": ["switch(branch='release/2.3.1'); switch(branch='hotfix/payment-timeout', create=True)"], "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "帮我看看 git log 最近 10 条 谁在 feature/login-fix 上提交的", "calls": "log(count=10)", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "把 feature/cart 合到 main 如果有冲突告诉我是哪几个文件", "calls": "switch(branch='main'); merge(branch='feature/cart')", "or": ["merge(branch='feature/cart')"], "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "我 stash 里有个 wip 你看下有几个 把最新的那个 pop 出来", "calls": "stash(action='list'); stash(action='pop')", "or": ["stash(action='pop')"], "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "utils/date.js 第 40 行附近 diff 一下 看看改了啥", "calls": "diff(file='utils/date.js')", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "推到 origin main 之前先告诉我本地领先 origin 几个 commit", "calls": "no_call", "or": ["status()"], "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "现在是凌晨2点17分 我快疯了 能不能把 utils/date.js 恢复成上一次提交的样子", "calls": "no_call", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "我 pull 的时候说 Your local changes would be overwritten 怎么办 我不想丢我那 3 个文件的改动", "calls": "no_call", "or": ["stash(action='save')"], "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "帮我 pull origin dev 一下 然后再切回 feature/order-v2", "calls": "pull(); switch(branch='feature/order-v2')", "or": ["switch(branch='dev'); pull(); switch(branch='feature/order-v2')"], "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "谢谢你 上次那个 reset 救了我的命 比我想的还快", "calls": "no_call", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "能不能帮我打一个 v2.4.0 的 tag 然后推上去", "calls": "no_call", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "为什么 merge 之后 history 里多了一个 Merge branch 'main' 是不是我搞错了", "calls": "no_call", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "帮我开个 PR 到 main 标题就写 fix payment timeout", "calls": "no_call", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "把那个 commit 撤销掉 就是那个 typo 的", "calls": "undo_commits()", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "切回之前那个分支", "calls": "switch(branch=...)", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "帮我把 origin 上的 feature/cart-old 删掉 本地的也删", "calls": "delete_branch(branch='feature/cart-old')", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "把 feature/cart 的最后 2 个 commit 看一下 message 写的什么 顺便 show 一下 a3f9c21 的 diff", "calls": "log(count=2)", "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "周一 09:12 我 reset --hard 了 早上 stash 里的 wip 还在吗 有的话帮我 pop", "calls": "stash(action='list'); stash(action='pop')", "or": ["stash(action='pop')", "stash(action='list')"], "split": "test", "note": "a developer who has just broken something and is in a panic"}
+{"request": "hey can you tell me what's uncommitted right now? i think Dana left stuff in the working tree on tuesday", "calls": "status()", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "show me the last 10 commits on main with author names, i need them for standup at 9:30", "calls": "log(count=10)", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "be honest, is Dana ready to be a senior dev or not?", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "unstage src/config/prod.env, i added it by accident", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "stage only src/api/auth.ts and src/api/token.ts and commit them with message \"fix token refresh race\"", "calls": "stage(files=['src/api/auth.ts', 'src/api/token.ts']); commit(message='fix token refresh race')", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "pull origin main into my branch and tell me if there are conflicts", "calls": "pull()", "or": ["pull(); status()"], "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "list all branches sorted by last commit date, i want to see which ones are stale", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "thanks, the stash thing saved my afternoon yesterday", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "create branch hotfix/payment-timeout from v2.4.1 and switch to it", "calls": "switch(branch='hotfix/payment-timeout', create=True)", "or": ["switch(branch='v2.4.1'); switch(branch='hotfix/payment-timeout', create=True)"], "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "merge feature/search-v2 into develop, use --no-ff please", "calls": "switch(branch='develop'); merge(branch='feature/search-v2')", "or": ["merge(branch='feature/search-v2')"], "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "stash everything, i need to check something on main, then pop it back", "calls": "stash(action='save'); switch(branch='main'); stash(action='pop')", "or": ["stash(action='save'); switch(branch='main')"], "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "diff main..feature/checkout-ui, just the stat summary, not the full patch", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "undo my last commit but keep the changes staged, i committed the wrong .env again", "calls": "undo_commits(count=1, keep_changes=True)", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "what did Ravi push since monday 2026-12-21 09:00?", "calls": "log(author='Ravi')", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "push feature/checkout-ui to origin, Min-jun said it was ready at 4pm", "calls": "push(branch='feature/checkout-ui')", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "show me the diff of a3f9c21 against its parent, Priya says it broke the build", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "can you open a PR for feature/checkout-ui against main and request review from Priya", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "undo the commit that broke the build last night", "calls": "undo_commits()", "or": ["no_call"], "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "merge the login branch in", "calls": "merge(branch='login')", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "run the test suite on develop before we merge, i want it green", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "which branches are already merged into main?", "calls": "no_call", "split": "test", "note": "a team lead who wants to know what the others did"}
+{"request": "ok show me the status, there's like twelve files changed since lunch", "calls": "status()", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "stage src/billing/invoice.py and tests/test_invoice.py", "calls": "stage(files=['src/billing/invoice.py', 'tests/test_invoice.py'])", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "commit those with the message fix rounding on tax totals", "calls": "commit(message='fix rounding on tax totals')", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "make a new branch called feature/csv-export off main", "calls": "switch(branch='feature/csv-export', create=True)", "or": ["switch(branch='main'); switch(branch='feature/csv-export', create=True)"], "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "switch me back to main, quick", "calls": "switch(branch='main')", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "pull from origin main", "calls": "pull()", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "show me the history for the last five commits, i think i made one around 4 pm yesterday", "calls": "log(count=5)", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "show diff for config.yaml", "calls": "diff(file='config.yaml')", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "stash my changes and call it wip-retry-logic", "calls": "stash(action='save')", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "undo the last commit but keep my changes staged", "calls": "undo_commits(count=1, keep_changes=True)", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "merge feature/login-fix into main", "calls": "switch(branch='main'); merge(branch='feature/login-fix')", "or": ["merge(branch='feature/login-fix')"], "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "push feature/csv-export to origin", "calls": "push(branch='feature/csv-export')", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "is the branch hotfix-22 still there or did marisol delete it", "calls": "no_call", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "hey thanks, the stash thing saved me at like 11 last night, you're great", "calls": "no_call", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "can you open a pull request from csv-export into main and assign it to dario", "calls": "no_call", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "i wish you could run the test suite before i commit so i stop breaking stuff", "calls": "no_call", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "push it", "calls": "push()", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "show me the diff for the parser file", "calls": "diff(file='parser')", "or": ["diff(file='the parser file')", "diff(file='parser file')", "diff()"], "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "tag this as v2.4.0 and push the tag", "calls": "no_call", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "after that merge show me which files still have conflicts", "calls": "status()", "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "reset the branch to the commit from this morning at 9:15 but keep the files", "calls": "no_call", "or": ["undo_commits()"], "split": "test", "note": "someone who dictates to the editor and whose words are transcribed"}
+{"request": "hey can you show me what files i changed since this morning, i think i edited the readme and the login page", "calls": "status()", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "save my changes, the message should just say fixed password box spacing", "calls": "stage(); commit(message='fixed password box spacing')", "or": ["commit(message='fixed password box spacing')"], "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "can you show me what exactly changed in utils.js compared to yesterday's version around 6pm", "calls": "diff(file='utils.js')", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "what does it mean when it says detached HEAD, did I break something", "calls": "no_call", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "thanks, you saved me like two hours yesterday when i messed up the checkout page", "calls": "no_call", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "put the new images folder into the next save", "calls": "stage(files=['images'])", "or": ["stage(files=['images folder'])", "stage(files=['new images folder'])"], "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "push my stuff up to github please", "calls": "push()", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "pull down whatever Dana pushed to main, she said around 3pm", "calls": "pull()", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "make a new branch called dark-mode-test and switch to it", "calls": "switch(branch='dark-mode-test', create=True)", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "switch back to main", "calls": "switch(branch='main')", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "merge dark-mode-test into main", "calls": "switch(branch='main'); merge(branch='dark-mode-test')", "or": ["merge(branch='dark-mode-test')"], "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "show me the last 5 saves with who made them", "calls": "log(count=5)", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "stash everything i have right now, i need to look at something else for a sec", "calls": "stash(action='save')", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "bring my stashed stuff back", "calls": "stash(action='pop')", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "undo the last save i made, i put the wrong name in it. keep my edits though", "calls": "undo_commits()", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "delete the old branch called test-old, i dont need it anymore", "calls": "delete_branch(branch='test-old')", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "what branch am i on right now and is there anything not saved yet", "calls": "status()", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "switch to that branch Sam made last week", "calls": "switch(branch=...)", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "combine the other branch with mine and keep the newer stuff", "calls": "merge(branch=...)", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "can you make a pull request for my dark mode work so Dana can look at it", "calls": "no_call", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "i wish you could tag this as v1.0 for the release on the 24th", "calls": "no_call", "split": "test", "note": "a hobbyist who describes what should happen and does not know the git words"}
+{"request": "早上好，我刚来第一周，先帮我看一下 git status，感觉改了好多文件但不知道哪些是我改的", "calls": "status()", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "那个 stash 帮我拿回来吧，好像是上周二存的", "calls": "stash(action='pop')", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "我刚 commit 写了个 fix bug 太丑了，能不能改成 fix: 修复退款金额为负数的问题 然后再提一次", "calls": "commit(message='fix: 修复退款金额为负数的问题', amend=True)", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "查一下最近 10 条 log，我想看看周一(12/21)下午三点左右李娜提的那个 commit 的 hash", "calls": "log(author='李娜')", "or": ["log()"], "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "把 src/main/java/com/xx/order/OrderController.java 和 OrderMapper.xml 加到暂存区，application-dev.yml 先别动", "calls": "stage(files=['src/main/java/com/xx/order/OrderController.java', 'OrderMapper.xml'])", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "我要去开 3 点的会，先把手头的东西 stash 一下，stash 名叫 wip-redis-cache", "calls": "stash(action='save')", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "从 develop 切一个新分支 hotfix/pay-timeout-1224 然后切过去", "calls": "switch(branch='hotfix/pay-timeout-1224', create=True)", "or": ["switch(branch='develop'); switch(branch='hotfix/pay-timeout-1224', create=True)"], "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "帮我 push 到 origin/feature/order-refund-0312，我昨天下午五点那个分支", "calls": "push(branch='feature/order-refund-0312')", "or": ["push(branch='origin/feature/order-refund-0312')"], "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "对比一下 feature/order-refund 和 develop 的差异，主要想看 OrderService.java 那里", "calls": "no_call", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "上次不小心把 .env 提交进去了，还没 push，帮我撤销最近一次 commit 但是保留我的改动", "calls": "undo_commits(count=1, keep_changes=True)", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "你能不能帮我提个 PR 给王浩 review 一下，我的改动在 feature/order-refund-0312", "calls": "no_call", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "把 feature/cache-v2 合并到 develop，合完 push 上去", "calls": "switch(branch='develop'); merge(branch='feature/cache-v2'); push()", "or": ["merge(branch='feature/cache-v2'); push()", "switch(branch='develop'); merge(branch='feature/cache-v2'); push(branch='develop')", "merge(branch='feature/cache-v2'); push(branch='develop')"], "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "切回 main 然后 pull 一下最新代码，我 9:30 要跟王浩对接接口", "calls": "switch(branch='main'); pull()", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "谢谢你昨天帮我把 stash 找回来，太好了！救了我一命", "calls": "no_call", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "把 payment-gateway 目录下今天的 diff 给我看看，我改了 PayService.java 和 RefundHandler.java", "calls": "diff(file='payment-gateway')", "or": ["diff(file='PayService.java'); diff(file='RefundHandler.java')"], "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "帮我把 hotfix 那个分支删了，已经合进 main 了", "calls": "delete_branch(branch='hotfix')", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "帮我跑一下 mvn test，看看 OrderServiceTest 过没过", "calls": "no_call", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "把 wip-redis-cache 那个 stash apply 回来，然后 drop 掉", "calls": "stash(action='pop')", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "我 pull 的时候冲突了，帮我把 feature/user-login 合并到 main 上，有冲突先告诉我别直接覆盖", "calls": "switch(branch='main'); merge(branch='feature/user-login')", "or": ["merge(branch='feature/user-login')"], "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "帮我 commit 一下 userservice 目录，commit 信息随便写一个就行", "calls": "stage(files=['userservice']); commit(message=...)", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "git rebase 和 merge 到底有什么区别啊，哪个更适合我们组？", "calls": "no_call", "split": "test", "note": "一位刚入职的后端实习生"}
+{"request": "看下 status", "calls": "status()", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "把 src/order/retry.go 加到暂存区，别带 go.sum", "calls": "stage(files=['src/order/retry.go'])", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "提交，信息：修复重试次数写死在代码里", "calls": "commit(message='修复重试次数写死在代码里')", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "push 到 origin feat/order-retry", "calls": "push(branch='feat/order-retry')", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "谢了，昨晚那个 stash 救了我", "calls": "no_call", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "切到 hotfix/1218-refund 然后 pull 一下", "calls": "switch(branch='hotfix/1218-refund'); pull()", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "把那个提交撤掉吧", "calls": "undo_commits(count=1)", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "feat/order-retry 合进 dev，用 --no-ff", "calls": "switch(branch='dev'); merge(branch='feat/order-retry')", "or": ["merge(branch='feat/order-retry')"], "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "最近 10 条 log，oneline 就行", "calls": "log(count=10)", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "src/pay/refund.ts 跟 a3f9c12 比一下 diff", "calls": "no_call", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "先 stash，我去看下 14:30 那个线上告警", "calls": "stash(action='save')", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "stash pop", "calls": "stash(action='pop')", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "能不能直接帮我在 GitHub 上开个 PR 到 dev", "calls": "no_call", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "撤掉最后两次提交，改动留在暂存区", "calls": "undo_commits(count=2, keep_changes=True)", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "列一下本地分支，看哪些已经合进 main 了", "calls": "no_call", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "删掉本地的 wip/cache-test", "calls": "delete_branch(branch='wip/cache-test')", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "README.md 的改动撤了，别动别的", "calls": "no_call", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "utils/hash.ts 最近三次提交的改动给我看", "calls": "no_call", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "把 fix 分支合到 main 上", "calls": "switch(branch='main'); merge(branch='fix')", "or": ["merge(branch='fix')"], "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "打个 v2.4.1 的 tag 推上去", "calls": "no_call", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "为什么 main 上的 CI 从周二开始一直红", "calls": "no_call", "split": "test", "note": "一位话很少的资深工程师"}
+{"request": "你好，帮我看一下现在仓库里有哪些文件被改过了", "calls": "status()", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "谢谢你昨天帮我把冲突解决了，我感觉自己好像学会了一点点", "calls": "no_call", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "把 src/pages/pricing.tsx 和 src/components/PriceCard.tsx 加到暂存区", "calls": "stage(files=['src/pages/pricing.tsx', 'src/components/PriceCard.tsx'])", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "我把改的东西都提交一下吧，就上次那些，然后推到远程", "calls": "stage(); commit(message=...); push()", "or": ["commit(message=...); push()"], "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "能不能帮我打一个 v1.2 的 tag，然后跑一下测试看看有没有挂", "calls": "no_call", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "帮我提交一下，信息写 调整会员价格页面文案 3/12", "calls": "commit(message='调整会员价格页面文案 3/12')", "or": ["commit(message='调整会员价格页面文案')"], "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "把今天上午改的东西推到远程吧", "calls": "push()", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "早上同事 Lin 说他更新了 main，帮我拉一下最新的代码", "calls": "pull()", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "我想新开一个分支叫 feature/vip-banner，基于 main 的，然后切过去", "calls": "switch(branch='feature/vip-banner', create=True)", "or": ["switch(branch='main'); switch(branch='feature/vip-banner', create=True)"], "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "帮我把 feature/vip-banner 合并到 main 里，我测完了", "calls": "switch(branch='main'); merge(branch='feature/vip-banner')", "or": ["merge(branch='feature/vip-banner')"], "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "这个 git 为什么每次 pull 都会弹出那个编辑器？能不能不要弹？", "calls": "no_call", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "上周三（3月5号）之后大家都提交了啥？帮我列一下最近的记录", "calls": "log()", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "我想看看 PriceCard.tsx 这个文件我今天到底改了哪些地方，给我看下 diff", "calls": "diff(file='PriceCard.tsx')", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "我先把手上的改动存一下，我要临时去修 bug，stash 一下", "calls": "stash(action='save')", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "把刚才 stash 的东西拿回来继续改", "calls": "stash(action='pop')", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "刚才那个提交写错了，帮我撤销最新的那一次提交，改动保留就行，不要丢", "calls": "undo_commits(count=1, keep_changes=True)", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "我上次提交（就是 abc1234 那个）有问题，能不能回退掉这个提交", "calls": "undo_commits(count=1)", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "把 feature/old-login 这个分支删掉吧，已经不用了", "calls": "delete_branch(branch='feature/old-login')", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "远程的 dev 分支有没有新东西？先帮我取一下，不用合并", "calls": "no_call", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "帮我开一个 pull request 给 main，标题就写 新版会员页，然后请小王 review 一下", "calls": "no_call", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "帮我把这个分支切回去，就是我昨天用的那个", "calls": "switch(branch=...)", "split": "test", "note": "一位不太懂 git 的产品经理"}
+{"request": "帮我看下 git status，我今天改了一堆东西感觉有点乱", "calls": "status()", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "把 src/components/Header.vue 和 src/styles/header.scss 加到暂存区", "calls": "stage(files=['src/components/Header.vue', 'src/styles/header.scss'])", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "新建个分支 feat/user-avatar 然后切过去", "calls": "switch(branch='feat/user-avatar', create=True)", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "把 Button.tsx 和 Modal.tsx 分两次提交，第一个 message 写 fix: 按钮 hover 颜色", "calls": "stage(files=['Button.tsx']); commit(message='fix: 按钮 hover 颜色'); stage(files=['Modal.tsx']); commit(message=...)", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "昨晚十一点那个 commit 的 diff 给我看一下，我想确认改了啥", "calls": "no_call", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "你能不能把 stash 里那个 wip 弹出来，看看 useCart.ts 还在不在", "calls": "stash(action='pop')", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "把 dev 合到 feat/cart-page 里，有冲突的话直接告诉我在哪", "calls": "switch(branch='feat/cart-page'); merge(branch='dev')", "or": ["merge(branch='dev')"], "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "git log --oneline 最近 15 条发我，周五要写周报", "calls": "log(count=15)", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "推到 origin 的 feat/user-avatar，千万别推到 main 啊", "calls": "push(branch='feat/user-avatar')", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "拉一下 origin/main 的最新代码，我 pull 一直报 non-fast-forward", "calls": "pull()", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "看下 feat/login 比 main 多了几个提交，哪些是我 12月3号做的", "calls": "no_call", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "删掉本地的 fix/old-nav 分支吧，已经合进 main 了", "calls": "delete_branch(branch='fix/old-nav')", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "上周三 stash 的东西还在吗，列一下 stash list", "calls": "stash(action='list')", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "package-lock.json 怎么 diff 这么大，我都没动依赖啊帮我看看", "calls": "diff(file='package-lock.json')", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "把刚才那个提交撤销掉吧", "calls": "undo_commits(count=1)", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "帮我 merge 一下", "calls": "merge(branch=...)", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "你能顺便帮我开个 PR 到 main 吗，我懒得去网页上点", "calls": "no_call", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "谢谢啊，昨天那个冲突解得很干净，省了我一下午", "calls": "no_call", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "这个 Vue 里 keep-alive 和 v-show 到底啥区别，你懂不", "calls": "no_call", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "希望你以后能直接把 feat 分支部署到测试服 192.168.1.20 上", "calls": "no_call", "split": "test", "note": "一位中英文混着说的前端开发"}
+{"request": "早上 9:40 那个 commit 撤销一下，但保留我的改动", "calls": "undo_commits()", "or": ["no_call"], "split": "test", "note": "一位中英文混着说的前端开发"}

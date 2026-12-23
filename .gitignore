@@ -10,3 +10,8 @@ build/
 # what tinycall writes next to a file with functions: weights, and the teacher's saved replies
 *.tinycall/
 *.teacher.sqlite
+
+# adapters of the benchmarks and saved answers of the teacher
+benchmarks/work/
+*.sqlite
+*.merged/
