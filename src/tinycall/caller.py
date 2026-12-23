@@ -9,7 +9,7 @@ from collections.abc import Callable, Collection, Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
-from tinycall.calls import Call, connect, write
+from tinycall.calls import NO_CALL, Call, connect
 from tinycall.data import clean
 from tinycall.decode import Runner, decode
 from tinycall.grammar import Grammar
@@ -25,15 +25,21 @@ class Answer(list[Call]):
     """The calls that a request asks for. Empty if it asks for nothing the functions can do."""
 
     def __init__(
-        self, calls: Iterable[Call], confidence: float, milliseconds: float, sure: bool = True
+        self,
+        calls: Iterable[Call],
+        confidence: float,
+        milliseconds: float,
+        tokens: int = 0,
+        sure: bool = True,
     ) -> None:
         super().__init__(calls)
         self.confidence = confidence  # probability of this answer among all valid answers
         self.milliseconds = milliseconds
+        self.tokens = tokens  # what the model had to process, the request included
         self.sure = sure  # False if the confidence is below the limit and nobody else was asked
 
     def __str__(self) -> str:
-        return write(self, quote='"')
+        return "; ".join(map(str, self)) or NO_CALL
 
 
 class Caller:
@@ -72,7 +78,8 @@ class Caller:
         if not sure and self.fallback and (other := self.fallback(request)) is not None:
             calls, sure = other, True
         milliseconds = (time.perf_counter() - started) * 1000
-        return Answer(connect(calls, self.functions), found.confidence, milliseconds, sure)
+        calls = connect(calls, self.functions)
+        return Answer(calls, found.confidence, milliseconds, found.tokens, sure)
 
 
 def load(
@@ -100,7 +107,7 @@ def load(
         )
     elif source and source.is_file():
         known = same_functions(load_functions(source), known)
-    model, tokenizer = load_base(info["model"], pick_device(device))
+    model, tokenizer = load_base(info["model"], pick_device(device), info.get("revision"))
     load_lora(model, folder)
     return Caller(model, tokenizer, known, min_confidence, fallback)
 

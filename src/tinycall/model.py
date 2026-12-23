@@ -49,10 +49,16 @@ def pick_device(name: str | None = None) -> torch.device:
 
 
 def load_base(name: str, device: torch.device, revision: str | None = None) -> tuple[Any, Any]:
-    """Model and tokenizer, from the local cache or from Hugging Face."""
+    """Model and tokenizer. Once they are on this machine, nothing goes over the network."""
+    where = {"revision": revision, "local_files_only": True}
     try:
-        tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
-        model = AutoModelForCausalLM.from_pretrained(name, revision=revision, dtype=torch.bfloat16)
+        try:
+            tokenizer = AutoTokenizer.from_pretrained(name, **where)
+            model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, **where)
+        except OSError:
+            where["local_files_only"] = False
+            tokenizer = AutoTokenizer.from_pretrained(name, **where)
+            model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, **where)
     except (OSError, ValueError) as error:
         raise ValueError(f"cannot load {name}: {str(error).splitlines()[0]}") from error
     if tokenizer.chat_template is None or tokenizer.eos_token_id is None:

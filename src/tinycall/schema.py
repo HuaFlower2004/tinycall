@@ -116,7 +116,7 @@ class Date:
         return dates.resolve(value, date.today())
 
     def to_json(self) -> dict[str, Any]:
-        return {"type": "string", "format": "date"}
+        return {"type": "string", "format": "date", "examples": ["2027-03-31"]}
 
     def __str__(self) -> str:
         return "a date like '+1', 'friday', '03-31' or '2027-03-31'"
@@ -135,7 +135,7 @@ class Time:
         return time.fromisoformat(value)
 
     def to_json(self) -> dict[str, Any]:
-        return {"type": "string", "format": "time"}
+        return {"type": "string", "format": "time", "examples": ["18:30"]}
 
     def __str__(self) -> str:
         return "a time like '18:30'"

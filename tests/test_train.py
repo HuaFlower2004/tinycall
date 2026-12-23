@@ -5,13 +5,14 @@ import re
 import pytest
 import torch
 from safetensors.torch import load_file
-from tiny import DONE, FUNCTIONS, SETTINGS, make_model, make_rows
+from tiny import FUNCTIONS, make_model, make_rows
 
 from tinycall import load
 from tinycall.caller import Caller
 from tinycall.calls import Call, read, write
 from tinycall.data import Row, wording
 from tinycall.decode import Runner, decode, decode_freely
+from tinycall.evaluate import score
 from tinycall.grammar import Grammar
 from tinycall.model import Prompt, add_lora, lora_layers, merge_lora
 from tinycall.schema import SchemaError, from_python
@@ -27,34 +28,15 @@ from tinycall.train import (
 )
 
 
-@pytest.fixture(scope="module")
-def trained(tokenizer, tmp_path_factory):
-    """The folder of a trained toy model, next to its base model."""
-    home = tmp_path_factory.mktemp("模型 with space")
-    make_model(tokenizer).save_pretrained(home / "base")
-    tokenizer.save_pretrained(home / "base")
-    settings = Settings(**{**vars(SETTINGS), "model": str(home / "base")})
-    train(
-        FUNCTIONS, make_rows(), home / "toy.tinycall", settings, device="cpu", report=lambda s: None
-    )
-    return home / "toy.tinycall"
-
-
-@pytest.fixture(scope="module")
-def caller(trained):
-    return load(trained, FUNCTIONS, device="cpu")
-
-
-def test_it_learns_and_the_functions_run(caller):
+def test_it_learns_and_the_functions_run(caller, capsys):
     rows = make_rows()
-    wrong = [row.request for row in rows if not row.is_answered_by(caller(row.request), FUNCTIONS)]
-    assert wrong == []
-    DONE.clear()
+    assert score(rows, [caller(row.request) for row in rows], FUNCTIONS).failures == []
     answer = caller("  turn off the kitchen light ")
     assert str(answer) == 'set_light(room="kitchen", on=False)'
-    assert [call() for call in answer] == ["kitchen False"]
-    assert DONE == [("kitchen", False)]
+    assert [call() for call in answer] == ["kitchen is off"]
     assert 0 < answer.confidence <= 1
+    caller("play Bach")[0]()
+    assert capsys.readouterr().out == "playing Bach\n"
 
 
 def test_only_and_must_call(caller):
@@ -84,7 +66,9 @@ def test_low_confidence_goes_to_somebody_else(caller):
     assert somebody("play x").sure is False
 
 
-def test_a_changed_function_is_noticed(trained):
+def test_a_changed_function_is_noticed(project):
+    trained = project / "toy.tinycall"
+
     def set_light(room: str, on: bool):
         pass
 
@@ -93,10 +77,11 @@ def test_a_changed_function_is_noticed(trained):
     with pytest.raises(SchemaError, match="set_light is gone since the training"):
         load(trained, [FUNCTIONS[1]], device="cpu")
     with pytest.raises(ValueError, match="is not a folder made by `tinycall train`"):
-        load(trained.parent, device="cpu")
+        load(project, device="cpu")
 
 
-def test_adapter_has_the_layout_of_peft(trained):
+def test_adapter_has_the_layout_of_peft(project):
+    trained = project / "toy.tinycall"
     config = json.loads((trained / "adapter_config.json").read_text(encoding="utf-8"))
     weights = load_file(trained / "adapter_model.safetensors")
     assert config["peft_type"] == "LORA"
@@ -253,19 +238,25 @@ def test_swapping_leaves_ambiguous_places_alone():
             assert len(set(new.calls[0].given["items"])) == 2
 
 
-def test_dev_rows_have_their_own_wording():
-    different = [
-        Row(text, []) for text in ["red fox", "blue whale", "tall tree", "cold soup", "old map"]
-    ]
+def test_dev_rows_have_their_own_wording(monkeypatch):
+    monkeypatch.setattr("tinycall.train.FEWEST_DEV", 1)
+    texts = ["red fox", "blue whale", "tall tree", "cold soup", "old map"]
     twins = [Row(f"play {name} now", read(f"play(music='{name}')")) for name in ("Abba", "Blur")]
     for seed in range(20):
-        training, dev = split_off_dev(different + twins, 0.5, seed)
+        rows = [*(Row(text, []) for text in texts), *twins]
+        training, dev = split_off_dev(rows, 0.5, seed)
         assert len(training) + len(dev) == 7
         assert not {wording(row) for row in training} & {wording(row) for row in dev}
         assert dev
 
 
-def test_early_stopping_keeps_the_best_epoch(tokenizer, tmp_path):
+def test_a_handful_of_dev_rows_is_not_worth_it():
+    rows = [Row(f"{word} {word}", []) for word in "one two three four five six seven".split()]
+    assert split_off_dev(rows, 0.5, 0) == (rows, [])
+
+
+def test_early_stopping_keeps_the_best_epoch(tokenizer, tmp_path, monkeypatch):
+    monkeypatch.setattr("tinycall.train.FEWEST_DEV", 1)
     lines = []
     settings = Settings(epochs=12, patience=1, learning_rate=0.05, batch=4, dev_share=0.3)
     info = train(

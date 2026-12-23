@@ -27,6 +27,7 @@ from tinycall.model import BASE, Prompt, add_lora, load_base, lora_layers, pick_
 from tinycall.schema import Function, ListOf, Text
 
 IGNORE = -100  # the label of tokens that are not part of the loss
+FEWEST_DEV = 20  # with fewer held-out sentences the best epoch is a matter of luck
 
 
 @dataclass(frozen=True)
@@ -144,7 +145,10 @@ def split_off_dev(rows: Sequence[Row], share: float, seed: int) -> tuple[list[Ro
     chosen = set(random.Random(seed).sample(range(len(rows)), round(len(rows) * share)))
     marked = [replace(row, split="test" if n in chosen else "train") for n, row in enumerate(rows)]
     settled = without_twins(marked)
-    return [r for r in settled if r.split == "train"], [r for r in settled if r.split == "test"]
+    dev = [row for row in settled if row.split == "test"]
+    if len(dev) < FEWEST_DEV:
+        return list(rows), []
+    return [row for row in settled if row.split == "train"], dev
 
 
 def train(
@@ -220,6 +224,7 @@ def train(
     info = {
         "tinycall": __version__,
         "model": settings.model,
+        "revision": getattr(model.config, "_commit_hash", None),
         "source": source.name if source else None,
         "tools": [function.to_json() for function in functions],
         "training": {

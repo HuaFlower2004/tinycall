@@ -41,7 +41,11 @@ Changelog = "https://github.com/HuaFlower2004/tinycall/blob/main/CHANGELOG.md"
 dev = ["openai>=1.60", "pytest>=8", "ruff>=0.9"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+include = ["/src", "/examples/home.py", "/examples/home.data.jsonl", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/home.py" = "tinycall/examples/home.py"
+"examples/home.data.jsonl" = "tinycall/examples/home.data.jsonl"
 
 # PyPI shows the README without the repository around it, so there every link needs its full address.
 [tool.hatch.metadata.hooks.fancy-pypi-readme]
@@ -76,4 +80,5 @@ ignore = [
   "RUF003",
   "SIM108", # a ternary is not always the clearer form
   "PIE808", # range(0, 101) says which numbers are allowed
+  "SIM905", # a long list of words is easier to read without quotes
 ]

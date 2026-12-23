@@ -1,31 +1,30 @@
 """A random model with two layers that learns a toy task in seconds on a CPU."""
 
-from typing import Literal
-
 import torch
 from transformers import Qwen3Config, Qwen3ForCausalLM
 
 from tinycall.calls import read
 from tinycall.data import Row
 from tinycall.schema import from_python
-from tinycall.train import Settings
 
-DONE = []  # what the functions below were called with
+SOURCE = '''"""Two functions."""
+
+from typing import Literal
 
 
 def set_light(room: Literal["hall", "kitchen"], on: bool):
     """Switch a light on or off."""
-    DONE.append((room, on))
-    return f"{room} {on}"
+    return f"{room} is {'on' if on else 'off'}"
 
 
 def play(music: str):
     """Play music."""
-    DONE.append(music)
+    print(f"playing {music}")
+'''
 
-
-FUNCTIONS = [from_python(set_light), from_python(play)]
-SETTINGS = Settings(epochs=30, learning_rate=5e-3, batch=8, dev_share=0.0)
+namespace = {}
+exec(SOURCE, namespace)
+FUNCTIONS = [from_python(namespace["set_light"]), from_python(namespace["play"])]
 
 
 def make_rows() -> list[Row]:

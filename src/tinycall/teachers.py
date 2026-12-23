@@ -192,32 +192,28 @@ class Desk:
     The same question is never paid for twice, so a run that was stopped continues where it was.
     """
 
-    def __init__(self, teacher: Teacher, cache: Path | None = None, budget: int = 1000) -> None:
+    def __init__(
+        self,
+        teacher: Teacher,
+        cache: Path | None = None,
+        budget: int = 1000,
+        progress: Callable[[str], None] = lambda text: None,
+    ) -> None:
         self.teacher = teacher
         self.budget = budget
-        self.asked = 0
+        self.progress = progress
+        self.asked = 0  # without the answers that were on disk already
+        self._answered = 0
         self._lock = threading.Lock()
         self._db = sqlite3.connect(cache or ":memory:", check_same_thread=False, timeout=30)
         self._db.execute(
             "CREATE TABLE IF NOT EXISTS answers (question TEXT PRIMARY KEY, answer TEXT)"
         )
 
-    def ask_all(
-        self, questions: Sequence[tuple[str, str]], done: Callable[[int], None] = lambda n: None
-    ) -> list[str]:
+    def ask_all(self, questions: Sequence[tuple[str, str]]) -> list[str]:
         """Answers in the order of the (system, prompt) pairs."""
-        finished = 0
-
-        def one(question: tuple[str, str]) -> str:
-            nonlocal finished
-            answer = self.ask(*question)
-            with self._lock:
-                finished += 1
-                done(finished)
-            return answer
-
         with ThreadPoolExecutor(self.teacher.parallel) as pool:
-            jobs = [pool.submit(one, question) for question in questions]
+            jobs = [pool.submit(self.ask, *question) for question in questions]
             try:
                 return [job.result() for job in jobs]
             except BaseException:
@@ -230,16 +226,17 @@ class Desk:
             row = self._db.execute(
                 "SELECT answer FROM answers WHERE question = ?", (key,)
             ).fetchone()
-            if row:
-                return row[0]
-            if self.asked >= self.budget:
+            if row is None and self.asked >= self.budget:
                 raise TeacherError(
-                    f"stopped after {self.asked} calls to {self.teacher.name} (--budget)"
+                    f"stopped after {self.asked} questions to {self.teacher.name} (--budget)"
                 )
-            self.asked += 1
-        answer = self._insist(system, prompt)
+            self.asked += row is None
+        answer = row[0] if row else self._insist(system, prompt)
         with self._lock, self._db:
-            self._db.execute("INSERT OR REPLACE INTO answers VALUES (?, ?)", (key, answer))
+            if row is None:
+                self._db.execute("INSERT OR REPLACE INTO answers VALUES (?, ?)", (key, answer))
+            self._answered += 1
+            self.progress(f"{self._answered} answers from {self.teacher.name}")
         return answer
 
     def _insist(self, system: str, prompt: str) -> str:

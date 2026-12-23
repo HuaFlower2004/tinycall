@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import random
 import re
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -21,7 +21,7 @@ from tinycall.schema import Choice, Date, Function, ListOf, Number, Text, Time
 from tinycall.teachers import Desk
 
 BATCH = 20  # sentences per question to the teacher
-TWINS = 0.7  # share of common letter triples that makes two sentences the same wording
+TWINS = 0.6  # share of common letter triples that makes two sentences the same wording
 
 STYLES = [
     "as few words as possible",
@@ -52,9 +52,6 @@ class Row:
     split: str = "train"
     note: str = ""
     others: list[list[Call]] = field(default_factory=list)  # answers that are right as well
-
-    def is_answered_by(self, answer: Sequence[Call], functions: Sequence[Function]) -> bool:
-        return any(same(answer, right, functions) for right in [self.calls, *self.others])
 
 
 def save(rows: Iterable[Row], path: Path) -> None:
@@ -270,7 +267,6 @@ def write_rows(
     languages: Sequence[str] = ("English",),
     seed: int = 0,
     held_out: float = 0.15,
-    progress: Callable[[int, int], None] = lambda kept, written: None,
 ) -> list[Row]:
     """`count` checked rows, two thirds of them in the first language."""
     samplers = {
@@ -280,7 +276,6 @@ def write_rows(
     weights = [2, *([1 / (len(languages) - 1)] * (len(languages) - 1))] if languages[1:] else [1]
     rng = random.Random(seed)
     kept: list[Row] = []
-    written = 0
     while len(kept) < count:
         ideas, notes = [], []
         for _ in range(BATCH * max(1, round((count - len(kept)) * 1.2 / BATCH))):
@@ -289,14 +284,12 @@ def write_rows(
             ideas.append(samplers[language].draw(split))
             notes.append(f"{language}; {rng.choice(STYLES)}")
         fresh = check_rows(functions, desk, write_sentences(functions, desk, ideas, notes))
-        written += len(ideas)
         if len(fresh) < len(ideas) / 10:
             raise ValueError(
                 f"only {len(fresh)} of {len(ideas)} sentences passed the check. Are the functions "
                 "clear from their names and docstrings, and is the teacher good enough?"
             )
         kept = without_twins([*kept, *fresh])
-        progress(min(len(kept), count), written)
     return kept[:count]
 
 
@@ -340,7 +333,7 @@ def ask_for_calls(
         for request, text in zip(part, numbered(answer, len(part)), strict=True):
             try:
                 calls = settle(read(text or ""), functions, request)
-                found.append(None if problem(calls, functions, request) else calls)
+                found.append(None if problem(calls, functions) else calls)
             except ValueError:
                 found.append(None)
     return found
@@ -351,7 +344,9 @@ def check_rows(functions: Sequence[Function], desk: Desk, rows: Sequence[Row]) -
     answers = ask_for_calls(functions, desk, [row.request for row in rows])
     kept = []
     for row, answer in zip(rows, answers, strict=True):
-        if answer is not None and same(answer, row.calls, functions):
+        if answer is None or problem(answer, functions, row.request):
+            continue
+        if same(answer, row.calls, functions):
             # The answer has the calls in the order of the sentence, which the draw did not know.
             kept.append(Row(row.request, connect(answer, functions), row.split, row.note))
     return kept

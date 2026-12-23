@@ -20,8 +20,8 @@ NO_CALL = "no_call"
 class Call:
     """What a request asks for. ``call()`` runs your function.
 
-    ``given`` has one entry per argument that the request is about. A required argument that the
-    request leaves open is there too, with the value ``...``.
+    ``given`` is what the model said: one entry per argument that the request is about, with ``...``
+    for a required one that the request leaves open, and dates as ``+1`` or ``friday``.
     """
 
     name: str
@@ -30,12 +30,20 @@ class Call:
 
     @property
     def arguments(self) -> dict[str, Any]:
-        return {name: value for name, value in self.given.items() if value is not ...}
+        """Plain values, ready for JSON. Dates are looked up in the calendar."""
+        return {name: self._plain(name) for name in self.given if self.given[name] is not ...}
 
     @property
     def missing(self) -> list[str]:
         """Required arguments that the request does not mention. Ask for them."""
         return [name for name, value in self.given.items() if value is ...]
+
+    def _plain(self, name: str) -> Any:
+        param = self.function.param(name) if self.function else None
+        value = self.given[name]
+        if param and isinstance(param.type, Date) and value is not ...:
+            return param.type.to_python(value).isoformat()
+        return value
 
     def __call__(self) -> Any:
         if self.function is None or self.function.run is None:
@@ -52,7 +60,7 @@ class Call:
         return self.function.run(**arguments)
 
     def __str__(self) -> str:
-        return write([self], quote='"')
+        return write([Call(self.name, {n: self._plain(n) for n in self.given})], quote='"')
 
 
 def write(calls: Iterable[Call], quote: str = "'") -> str:
@@ -95,8 +103,13 @@ def read(text: str) -> list[Call]:
     return calls
 
 
-def problem(calls: Sequence[Call], functions: Sequence[Function], request: str) -> str | None:
-    """Why these calls cannot be an answer to the request, in one sentence, or None."""
+def problem(
+    calls: Sequence[Call], functions: Sequence[Function], request: str | None = None
+) -> str | None:
+    """Why these calls cannot be an answer to the request, in one sentence, or None.
+
+    Without a request only the functions and the types of their arguments are checked.
+    """
     known = {function.name: function for function in functions}
     for call in calls:
         if call.name not in known:
@@ -113,7 +126,7 @@ def problem(calls: Sequence[Call], functions: Sequence[Function], request: str) 
                 return f"{call.name}: {name} should be {param.type}, not {value!r}"
             elif isinstance(param.type, Text) or param.type == ListOf(Text()):
                 for text in value if isinstance(value, list) else [value]:
-                    if text not in request:
+                    if request is not None and text not in request:
                         return f"{call.name}: {name} is {text!r}, which is not in the request"
         for param in function.params:
             if param.required and param.name not in call.given:

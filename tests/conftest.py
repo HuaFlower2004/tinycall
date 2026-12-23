@@ -63,6 +63,32 @@ def tokenizer():
 
 
 @pytest.fixture(scope="session")
+def project(tokenizer, tmp_path_factory):
+    """A folder with toy.py, its sentences, a base model, and the result of `tinycall train`."""
+    import tiny
+
+    from tinycall.cli import main
+    from tinycall.data import save
+
+    folder = tmp_path_factory.mktemp("项目 with space")
+    (folder / "toy.py").write_text(tiny.SOURCE, encoding="utf-8")
+    save(tiny.make_rows(), folder / "toy.data.jsonl")
+    tiny.make_model(tokenizer).save_pretrained(folder / "base")
+    tokenizer.save_pretrained(folder / "base")
+    command = ["train", folder / "toy.py", "--model", folder / "base", "--device", "cpu"]
+    command += ["--epochs", 70, "--learning-rate", 0.005]
+    assert main([str(word) for word in command]) == 0
+    return folder
+
+
+@pytest.fixture(scope="session")
+def caller(project):
+    from tinycall import load
+
+    return load(project / "toy.tinycall", device="cpu")
+
+
+@pytest.fixture(scope="session")
 def odd_tokenizers():
     """Tokenizers with merges at unusual places, learned from scrambled text."""
     found = []

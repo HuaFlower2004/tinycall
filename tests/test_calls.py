@@ -1,5 +1,5 @@
 import json
-from datetime import date, time
+from datetime import date, time, timedelta
 
 import pytest
 from conftest import EXAMPLES, ROOT
@@ -133,6 +133,15 @@ def test_dates(value, expected):
     assert dates.resolve(value, date(2026, 12, 24)).isoformat() == expected
 
 
+def test_people_see_real_dates():
+    tomorrow = date.today() + timedelta(days=1)
+    (call,) = connect(read("change_delivery_day(order='A-1', day='+1')"), SUPPORT)
+    assert call.arguments == {"order": "A-1", "day": tomorrow.isoformat()}
+    assert str(call) == f'change_delivery_day(order="A-1", day="{tomorrow}")'
+    (call,) = connect(read("change_delivery_day(order='A-1', day=...)"), SUPPORT)
+    assert str(call) == 'change_delivery_day(order="A-1", day=...)'
+
+
 def test_a_call_runs_the_function():
     def meet(day: date, at: time, who: list[str], where: str | None, loud: bool = False):
         return day, at, who, where, loud
@@ -140,6 +149,7 @@ def test_a_call_runs_the_function():
     function = from_python(meet)
     (call,) = connect(read("meet(at='07:30', day='2027-01-08', who=['Ann'])"), [function])
     assert list(call.given) == ["day", "at", "who"]
+    assert str(call) == 'meet(day="2027-01-08", at="07:30", who=["Ann"])'
     assert call() == (date(2027, 1, 8), time(7, 30), ["Ann"], None, False)
 
     (open_call,) = connect(read("meet(day=..., at='07:30', who=['Ann'])"), [function])
