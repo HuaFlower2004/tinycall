@@ -1,6 +1,7 @@
 """Run the experiments behind the README and save every answer in benchmarks/results.
 
-    python benchmarks/run.py curve            train on 50, 200, 800 and all sentences and test (GPU)
+    python benchmarks/run.py curve            train on 50, 200, 800 and all sentences, and on
+                                              sentences from templates; test each model (GPU)
     python benchmarks/run.py base             the model without training, tools in the prompt (GPU)
     python benchmarks/run.py teacher          Claude Haiku with the same functions (Claude Code)
 
@@ -29,6 +30,7 @@ from tinycall.grammar import HERMES, PYTHON, Grammar, Syntax
 from tinycall.model import BASE, Prompt, load_base, load_lora, pick_device
 from tinycall.schema import Function, load_functions
 from tinycall.teachers import Desk, open_teacher
+from tinycall.templates import write_from_templates
 from tinycall.train import Settings, train
 
 HERE = Path(__file__).parent
@@ -110,20 +112,23 @@ def free_memory() -> None:
     torch.cuda.empty_cache()
 
 
-def curve(names: list[str], seeds: list[int], sizes: list[int | None], until: float) -> None:
+def curve(names: list[str], seeds: list[int], sizes: list[str], until: float) -> None:
     for seed in seeds:
         for name in names:
             functions, rows, tests = read_set(name)
             for size in sizes:
-                key = f"{name}-{size or 'all'}-seed{seed}"
+                key = f"{name}-{size}-seed{seed}"
                 path, folder = RESULTS / f"{key}.json", WORK / key
                 if path.exists():
                     continue
                 if time.time() > until:
                     print("out of time, start again to go on")
                     return
+                training = rows if size == "all" else rows[: int(size)] if size.isdigit() else []
+                if size == "templates":
+                    made = write_from_templates(functions, 2000, seed)
+                    training = [row for row in made if row.split == "train"]
                 settings = Settings(seed=seed)
-                training = rows[:size]
                 info = train(functions, training, folder, settings, report=lambda text: None)
                 free_memory()
                 model, tokenizer = load_base(BASE, pick_device())
@@ -133,7 +138,7 @@ def curve(names: list[str], seeds: list[int], sizes: list[int | None], until: fl
                 content["training"] = info["training"]
                 arm = make_arm(tokenizer, functions, PYTHON, constrained=True)
                 content["grammar"] = measure(model, prompt, arm, tests)
-                if size is None:
+                if size == "all":
                     arm = make_arm(tokenizer, functions, PYTHON, constrained=False)
                     content["free"] = measure(model, prompt, arm, tests)
                 else:
@@ -182,13 +187,12 @@ if __name__ == "__main__":
     parser.add_argument("what", choices=["curve", "base", "teacher"])
     parser.add_argument("--sets", default=",".join(SETS))
     parser.add_argument("--seeds", default="0,1,2")
-    parser.add_argument("--sizes", default="all,50,200,800")
+    parser.add_argument("--sizes", default="all,50,200,800,templates")
     parser.add_argument("--minutes", type=float, default=1e6, help="start nothing new after this")
     args = parser.parse_args()
     names, until = args.sets.split(","), time.time() + args.minutes * 60
     if args.what == "curve":
-        sizes = [None if size == "all" else int(size) for size in args.sizes.split(",")]
-        curve(names, [int(seed) for seed in args.seeds.split(",")], sizes, until)
+        curve(names, [int(seed) for seed in args.seeds.split(",")], args.sizes.split(","), until)
     elif args.what == "base":
         base(names, until)
     else:

@@ -13,8 +13,8 @@ Every answer has exactly one spelling, and that spelling is what the model is tr
 decide and the model does not have to run. And the probability of an answer is the product of the
 decisions on the way to it.
 
-Constrained decoding often costs accuracy because the text that is filled in gets other tokens than
-the same text had in training. Here both come from the same place.
+Constrained decoding costs accuracy if the text that is filled in gets other tokens than the same
+text had in training. Here both come from the same place.
 """
 
 from __future__ import annotations

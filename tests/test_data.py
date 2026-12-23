@@ -134,6 +134,11 @@ def test_settle_uses_the_words_of_the_request():
     )
 
 
+def test_an_optional_argument_that_is_left_open_is_left_out():
+    calls = read("set_light(room=..., on=True, brightness=...)")  # "dim the light", says a teacher
+    assert write(settle(calls, HOME, "dim the light")) == "set_light(room=..., on=True)"
+
+
 def make(request, calls="no_call", split="train"):
     return Row(request, read(calls), split)
 

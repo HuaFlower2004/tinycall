@@ -130,7 +130,8 @@ def save_lora(model: nn.Module, folder: Path, base: str, rank: int, alpha: int) 
     for name, layer in lora_layers(model).items():
         for part, matrix in (("lora_A", layer.down), ("lora_B", layer.up)):
             key = f"base_model.model.{name}.{part}.weight"
-            weights[key] = matrix.detach().to("cpu", torch.float32).contiguous()
+            # More digits than the base model has would be lost when the change is added to it.
+            weights[key] = matrix.detach().to("cpu", layer.base.weight.dtype).contiguous()
     save_file(weights, folder / "adapter_model.safetensors", metadata={"format": "pt"})
     config = {
         "peft_type": "LORA",

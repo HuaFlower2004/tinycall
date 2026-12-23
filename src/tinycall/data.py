@@ -353,14 +353,19 @@ def check_rows(functions: Sequence[Function], desk: Desk, rows: Sequence[Row]) -
 
 
 def settle(calls: Sequence[Call], functions: Sequence[Function], request: str) -> list[Call]:
-    """Free text exactly as it is written in the request, and lists in the order of a grammar."""
+    """The spelling of our own answers: text exactly as in the request, lists in a fixed order.
+
+    An optional argument that is left open is left out, because nobody has to be asked for it.
+    """
     known = {function.name: function for function in functions}
     settled = []
     for call in calls:
         given = dict(call.given)
         for param in known[call.name].params if call.name in known else ():
             value = given.get(param.name)
-            if isinstance(param.type, Text) and isinstance(value, str):
+            if value is ... and not param.required:
+                del given[param.name]
+            elif isinstance(param.type, Text) and isinstance(value, str):
                 given[param.name] = _as_written(value, request)
             elif isinstance(param.type, ListOf) and isinstance(value, list):
                 items = [_as_written(v, request) if isinstance(v, str) else v for v in value]
