@@ -3,6 +3,7 @@ name: Release
 on:
   release:
     types: [published]
+  workflow_dispatch: # by hand, for a release that was made before the project existed on PyPI
 
 permissions:
   contents: read
