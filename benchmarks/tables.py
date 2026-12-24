@@ -22,7 +22,7 @@ from pathlib import Path
 
 from run import RESULTS, SETS, TODAY, read_set
 
-from tinycall.calls import read, write
+from tinycall.calls import Call, read, write
 from tinycall.data import Row
 from tinycall.evaluate import Rate, Report, score
 
@@ -51,6 +51,8 @@ ENGLISH = {
     "to": " to ",
     "sentences": "training sentences",
     "requests": "requests",
+    "tokens": "tokens per request",
+    "none": "not measured",
 }
 CHINESE = {
     "base": "Qwen3-0.6B，提示词里带函数说明",
@@ -64,6 +66,8 @@ CHINESE = {
     "to": "–",
     "sentences": "训练句数",
     "requests": "条请求",
+    "tokens": "每条请求的 token 数",
+    "none": "未测",
 }
 
 
@@ -77,16 +81,30 @@ def tests_of(name: str) -> tuple[list, dict[str, list[Row]]]:
 
 
 @cache
+def answers(name: str, test: str, pattern: str, key: str) -> list[list[dict]]:
+    """What was answered to the requests of a test, once for every file, which means every seed."""
+    files = [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(RESULTS.glob(pattern.format(set=name)))
+    ]
+    return [file[key][test] for file in files if test in file.get(key, {})]
+
+
+@cache
 def reports(name: str, test: str, pattern: str, key: str) -> list[Report]:
-    """One report for every file, which means for every seed."""
     functions, tests = tests_of(name)
-    found = []
-    for path in sorted(RESULTS.glob(pattern.format(set=name))):
-        answers = json.loads(path.read_text(encoding="utf-8")).get(key, {}).get(test)
-        if answers is not None:
-            calls = [None if a["calls"] is None else read(a["calls"]) for a in answers]
-            found.append(score(tests[test], calls, functions, TODAY))
-    return found
+    return [
+        score(tests[test], [read_answer(answer["calls"]) for answer in run], functions, TODAY)
+        for run in answers(name, test, pattern, key)
+    ]
+
+
+def read_answer(text: str | None) -> list[Call] | None:
+    """Without a grammar a model may also call cherry-pick, which is not even a name in Python."""
+    try:
+        return None if text is None else read(text)
+    except ValueError:
+        return None
 
 
 def mean(rates: Sequence[Rate]) -> Rate:
@@ -108,7 +126,7 @@ def pooled(names: Sequence[str], test: str, arm: str, what: str = "exact") -> Ra
 
 def percent(rate: Rate | None, words: dict[str, str], interval: bool = True) -> str:
     if rate is None:
-        return "not measured"
+        return words["none"]
     low, high = rate.interval
     more = f" ({low * 100:.0f}{words['to']}{high * 100:.0f})" if interval else ""
     return f"{rate.share * 100:.0f}%{more}"
@@ -129,11 +147,23 @@ def arms(words: dict[str, str]) -> str:
     for test, names in columns:
         count = sum(len(tests_of(name)[1][test]) for name in names)
         head.append(f"{words[test]}<br>({count} {words['requests']})")
-    rows = [
-        [words[arm], *(percent(pooled(names, test, arm), words) for test, names in columns)]
-        for arm in ARMS
+    rows = []
+    for arm in ARMS:
+        cells = [percent(pooled(names, test, arm), words) for test, names in columns]
+        rows.append([words[arm], *cells, tokens(arm) or words["none"]])
+    return table([*head, words["tokens"]], rows)
+
+
+def tokens(arm: str) -> str | None:
+    """How many tokens the model reads and writes for a request that was written one by one."""
+    counts = [
+        answer["tokens"]
+        for name in SETS
+        for run in answers(name, "author", *ARMS[arm])
+        for answer in run
+        if "tokens" in answer
     ]
-    return table(head, rows)
+    return f"{statistics.mean(counts):,.0f}" if counts else None
 
 
 def sets(words: dict[str, str], what: str = "exact") -> str:
@@ -160,7 +190,7 @@ def curve(words: dict[str, str]) -> str:
         for size in SIZES:
             shares = [r.exact.share * 100 for r in runs(name, test, size)]
             spread = ", ".join(f"{share:.0f}" for share in shares)
-            cells.append(f"{statistics.mean(shares):.0f}% ({spread})" if shares else "not measured")
+            cells.append(f"{statistics.mean(shares):.0f}% ({spread})" if shares else words["none"])
         rows.append([f"{name}, {words[test]}", *cells])
     return table([words["sentences"], *SIZES], rows)
 
@@ -187,14 +217,14 @@ def confidence(words: dict[str, str]) -> str:
     for test in TESTS:
         found = []  # confidence and correctness of every answer
         for name in SETS:
-            if test not in tests_of(name)[1]:
-                continue
-            for path in sorted(RESULTS.glob(f"{name}-all-seed*.json")):
-                answers = json.loads(path.read_text(encoding="utf-8"))["grammar"][test]
-                (report,) = reports(name, test, path.name, "grammar")
+            asked = tests_of(name)[1].get(test)
+            for run, report in zip(
+                answers(name, test, *ARMS["tinycall"]),
+                reports(name, test, *ARMS["tinycall"]),
+                strict=True,
+            ):
                 wrong = {id(row) for _, row, _ in report.failures}
-                rows_of_test = tests_of(name)[1][test]
-                for row, answer in zip(rows_of_test, answers, strict=True):
+                for row, answer in zip(asked, run, strict=True):
                     found.append((answer["confidence"], id(row) not in wrong))
         cells = []
         for limit in limits:
@@ -216,11 +246,8 @@ def training(words: dict[str, str]) -> str:
             if infos:
                 seconds = [f"{info['seconds']:.0f}" for info in infos]
                 memory = max(info["peak_memory_mb"] for info in infos) / 1024
-                epochs = [str(len(info["history"])) for info in infos]
-                sentences = str(infos[0]["sentences"] + infos[0]["held_out"])
-                rows.append(
-                    [name, sentences, ", ".join(epochs), ", ".join(seconds), f"{memory:.1f} GB"]
-                )
+                sentences, epochs = str(infos[0]["sentences"]), str(infos[0]["epochs"])
+                rows.append([name, sentences, epochs, ", ".join(seconds), f"{memory:.1f} GB"])
     return table(["set", words["sentences"], "epochs", "seconds", "memory"], rows)
 
 
@@ -303,13 +330,33 @@ TABLES: dict[str, Callable[[], str]] = {
 }
 
 
-def filled(text: str) -> str:
-    """A document with all of its tables written anew."""
+def number(what: str, which: str) -> str:
+    """A number inside a sentence. `73%<!-- people tinycall -->` says where the 73% is from."""
+    if what in TESTS:
+        names = [name for name in SETS if what in tests_of(name)[1]]
+        return percent(pooled(names, what, which), ENGLISH, interval=False)
+    if what == "training":
+        infos = [
+            json.loads(path.read_text(encoding="utf-8"))["training"]
+            for path in RESULTS.glob("*-all-seed*.json")
+        ]
+        if which == "minutes":
+            return f"{statistics.mean(info['seconds'] for info in infos) / 60:.0f}"
+        return f"{max(info['peak_memory_mb'] for info in infos) / 1024:.1f}"
+    raise ValueError(f"no number is called {what} {which}")
 
-    def fill(match: re.Match[str]) -> str:
+
+def filled(text: str) -> str:
+    """A document with all of its tables and numbers written anew."""
+
+    def fill_table(match: re.Match[str]) -> str:
         return f"<!-- table: {match[1]} -->\n{TABLES[match[1]]()}\n<!-- end -->"
 
-    return re.sub(r"<!-- table: ([\w ]+) -->\n.*?<!-- end -->", fill, text, flags=re.DOTALL)
+    def fill_number(match: re.Match[str]) -> str:
+        return f"{number(match[1], match[2])}<!-- {match[1]} {match[2]} -->"
+
+    text = re.sub(r"<!-- table: ([\w ]+) -->\n.*?<!-- end -->", fill_table, text, flags=re.DOTALL)
+    return re.sub(r"[\d.,]+%?<!-- (\w+) (\w+) -->", fill_number, text)
 
 
 def documents() -> dict[Path, str]:
