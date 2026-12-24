@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Generator, Sequence
 from dataclasses import dataclass
 from typing import Any, TypeVar
@@ -30,6 +31,7 @@ class Runner:
         self.model = model
         self.seen: list[int] = []  # the tokens that are in the cache
         self.cache = DynamicCache(config=model.config)
+        self._options = as_argument(model, self.cache) | {"logits_to_keep": 1}
 
     @torch.inference_mode()
     def __call__(self, tokens: Sequence[int]) -> torch.Tensor:
@@ -40,11 +42,17 @@ class Runner:
                 break
             known += 1
         if known < len(self.seen):
-            self.cache.crop(known)
+            self.cache.crop(known - len(self.seen))  # negative: how many to forget
         fresh = torch.tensor([tokens[known:]], device=self.model.device)
-        output = self.model(input_ids=fresh, past_key_values=self.cache, logits_to_keep=1)
+        output = self.model(input_ids=fresh, **self._options)
         self.seen = list(tokens)
         return output.logits[0, -1].float()
+
+
+def as_argument(model: Any, cache: DynamicCache) -> dict[str, Any]:
+    """The cache by the name that the model has for it. transformers has changed that name."""
+    names = inspect.signature(model.forward).parameters
+    return {"cache" if "cache" in names else "past_key_values": cache}
 
 
 def choose(

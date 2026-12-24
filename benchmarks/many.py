@@ -15,6 +15,8 @@ from typing import Any
 import torch
 from transformers import DynamicCache
 
+from tinycall.decode import as_argument
+
 
 class Batch:
     """Runs a model on up to `rows` texts with the same beginning."""
@@ -23,6 +25,7 @@ class Batch:
     def __init__(self, model: Any, beginning: Sequence[int], rows: int) -> None:
         self.model, self.rows, self.known = model, rows, len(beginning)
         self.cache = DynamicCache(config=model.config)
+        self._options = as_argument(model.model, self.cache)
         self._read([beginning] * rows)
 
     @torch.inference_mode()
@@ -30,7 +33,7 @@ class Batch:
         """The scores for the token after each text."""
         rest = [text[self.known :] for text in texts]
         hidden = self._read(rest)
-        self.cache.crop(self.known)
+        self.cache.crop(-hidden.shape[1])  # forget what is not part of the beginning
         ends = [len(text) - 1 for text in rest]
         return self.model.lm_head(hidden[range(len(rest)), ends]).float().cpu()
 
@@ -40,7 +43,7 @@ class Batch:
         for row, text in enumerate(texts):
             ids[row, : len(text)] = torch.tensor(text)
         ids = ids.to(self.model.device)
-        return self.model.model(input_ids=ids, past_key_values=self.cache).last_hidden_state
+        return self.model.model(input_ids=ids, **self._options).last_hidden_state
 
 
 def answer_all(batch: Batch, questions: Iterable[Generator]) -> list[Any]:
