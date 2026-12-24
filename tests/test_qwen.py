@@ -50,12 +50,12 @@ def test_an_untrained_model_gets_the_tokens_it_is_used_to(name, qwen):
             assert qwen.encode(text, add_special_tokens=False) == tokens, text
             assert write(HERMES.read(text)) == write(calls), request
             compared += 1
-    assert compared > 2000
+    assert compared > 1900
 
 
 def is_unusual(text):
-    """+1 and friday are not for untrained models. And Qwen joins a quote to a sign after it: "#"""
-    return (is_date(text) and "20" not in text) or not text[0].isalnum()
+    """+1 and friday are not for untrained models. And Qwen joins a quote to a sign next to it."""
+    return (is_date(text) and "20" not in text) or not (text[0].isalnum() and text[-1].isalnum())
 
 
 def texts_in(calls):

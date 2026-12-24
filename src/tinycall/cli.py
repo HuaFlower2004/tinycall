@@ -56,7 +56,8 @@ def data(args: argparse.Namespace) -> None:
     if args.count < 1:
         raise ValueError("--count has to be at least 1")
     languages = [name.strip() for name in args.languages.split(",") if name.strip()]
-    say(f"{len(functions)} functions, {args.count} sentences by {args.teacher}")
+    plural = "s" if len(functions) > 1 else ""
+    say(f"{len(functions)} function{plural}, {args.count} sentences by {args.teacher}")
     if args.teacher == "templates":
         from tinycall.templates import write_from_templates
 
@@ -319,7 +320,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = command("train", train, "fine-tune a small model on the sentences")
     sub.add_argument("--data", type=Path, help="default: app.data.jsonl next to app.py")
     sub.add_argument("--model", default=BASE, help="base model from Hugging Face (%(default)s)")
-    sub.add_argument("--epochs", type=int, default=8, help="at most this many (%(default)s)")
+    sub.add_argument("--epochs", type=int, help="at most this many (8, or more for few sentences)")
     sub.add_argument("--learning-rate", type=float, default=5e-4)
     sub.add_argument("--examples", type=int, help="use only the first N training sentences")
     sub.add_argument("--seed", type=int, default=0)

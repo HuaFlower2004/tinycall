@@ -15,7 +15,7 @@ git clone https://github.com/HuaFlower2004/tinycall
 cd tinycall
 uv venv && uv pip install -e . --group dev      # add --torch-backend cpu for a small download
 uv run --no-sync pytest                         # no GPU, no network, no key
-uvx ruff check && uvx ruff format
+uvx ruff@0.17.8 check && uvx ruff@0.17.8 format
 ```
 
 `pytest -m network` checks the automaton with the tokenizer of Qwen3-0.6B, which is an 11 MB

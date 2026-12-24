@@ -28,16 +28,17 @@ from tinycall.words import stands_in
 
 IGNORE = -100  # the label of tokens that are not part of the loss
 MOST_TOKENS = 1024  # in one batch; this bounds the memory
+FEWEST_STEPS = 200  # with few sentences, 8 epochs are over before anything is learned
 FEWEST_DEV = 20  # with fewer held-out sentences the best epoch is a matter of luck
 
 
 @dataclass(frozen=True)
 class Settings:
     model: str = BASE
-    epochs: int = 8  # at most; training stops when the held-out loss stops falling
+    epochs: int | None = None  # at most; None means 8, or more if there are few sentences
     patience: int = 2  # epochs without progress before it stops
     learning_rate: float = 5e-4
-    batch: int = 32
+    batch: int = 32  # sentences, or fewer if they are long
     rank: int = 16
     alpha: int = 32
     dev_share: float = 0.1
@@ -69,7 +70,8 @@ def make_batch(examples: Sequence[Example], pad: int, device: torch.device) -> t
 
     Attention only looks to the left, so the padding cannot disturb anything and needs no mask.
     """
-    longest = max(map(len, examples))
+    # Few different sizes, because the memory for one is of little use for another.
+    longest = math.ceil(max(map(len, examples)) / 8) * 8
     ids = torch.full((len(examples), longest), pad)
     labels = torch.full((len(examples), longest), IGNORE)
     for row, e in enumerate(examples):
@@ -160,7 +162,7 @@ def train(
     functions: Sequence[Function],
     rows: Sequence[Row],
     folder: Path,
-    settings: Settings = Settings(),  # noqa: B008
+    settings: Settings = Settings(),
     source: Path | None = None,
     device: str | None = None,
     report: Callable[[str], None] = print,
@@ -186,15 +188,17 @@ def train(
     add_lora(model, settings.rank, settings.alpha)
     weights = [matrix for layer in lora_layers(model).values() for matrix in (layer.down, layer.up)]
     optimizer = torch.optim.AdamW(weights, weight_decay=0.0)
+    steps = math.ceil(len(training) / settings.batch)  # in one epoch
+    epochs = settings.epochs or max(8, math.ceil(FEWEST_STEPS / steps))
     report(f"{len(training)} sentences to learn from, {len(dev)} to decide when to stop")
 
     best, history = math.inf, []
-    for epoch in range(1, settings.epochs + 1):
+    for epoch in range(1, epochs + 1):
         examples = [make_example(swapper(row, settings.swap), prompt, grammar) for row in training]
         batches = make_batches(examples, settings.batch, rng)
         total = count = 0.0
         for number, batch in enumerate(batches, 1):
-            done = (epoch - 1 + number / len(batches)) / settings.epochs
+            done = (epoch - 1 + number / len(batches)) / epochs
             for group in optimizer.param_groups:
                 group["lr"] = settings.learning_rate * pace(done)
             ids, labels = make_batch(batch, pad, model.device)

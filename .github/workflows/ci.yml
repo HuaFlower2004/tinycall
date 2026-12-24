@@ -39,8 +39,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
-      - run: uvx ruff check
-      - run: uvx ruff format --check
+      - run: uvx ruff@0.17.8 check
+      - run: uvx ruff@0.17.8 format --check
 
   package:
     runs-on: ubuntu-latest

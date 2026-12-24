@@ -169,6 +169,42 @@ def runs(name: str, test: str, size: str) -> list[Report]:
     return reports(name, test, f"{{set}}-{size}-seed*.json", "grammar")
 
 
+def templates(words: dict[str, str]) -> str:
+    rows = []
+    for name, test in every_test():
+        cells = []
+        for size in ("templates", "all"):
+            found = [report.exact for report in runs(name, test, size)]
+            cells.append(percent(mean(found) if found else None, words))
+        rows.append([f"{name}, {words[test]}", *cells])
+    return table(["", "templates", "Claude Haiku as teacher"], rows)
+
+
+def confidence(words: dict[str, str]) -> str:
+    """How many requests are answered above a limit, and how many of these answers are right."""
+    limits = [0, 0.5, 0.8, 0.9, 0.95, 0.99]
+    rows = []
+    for test in TESTS:
+        found = []  # confidence and correctness of every answer
+        for name in SETS:
+            if test not in tests_of(name)[1]:
+                continue
+            for path in sorted(RESULTS.glob(f"{name}-all-seed*.json")):
+                answers = json.loads(path.read_text(encoding="utf-8"))["grammar"][test]
+                (report,) = reports(name, test, path.name, "grammar")
+                wrong = {id(row) for _, row, _ in report.failures}
+                rows_of_test = tests_of(name)[1][test]
+                for row, answer in zip(rows_of_test, answers, strict=True):
+                    found.append((answer["confidence"], id(row) not in wrong))
+        cells = []
+        for limit in limits:
+            kept = [right for sure, right in found if sure >= limit]
+            share = f"{len(kept) / len(found):.0%}" if found else "?"
+            cells.append(f"{share}, {statistics.mean(kept):.0%} right" if kept else "none")
+        rows.append([words[test], *cells])
+    return table(["confidence at least", *(f"{limit:g}" for limit in limits)], rows)
+
+
 def training(words: dict[str, str]) -> str:
     rows = []
     for name in SETS:
@@ -259,6 +295,8 @@ TABLES: dict[str, Callable[[], str]] = {
     "names": lambda: sets(ENGLISH, "names"),
     "false calls": lambda: sets(ENGLISH, "false_calls"),
     "curve": lambda: curve(ENGLISH),
+    "templates": lambda: templates(ENGLISH),
+    "confidence": lambda: confidence(ENGLISH),
     "training": lambda: training(ENGLISH),
     "mistakes": lambda: mistakes(ENGLISH),
     "speed": lambda: speed(ENGLISH),

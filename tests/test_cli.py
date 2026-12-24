@@ -77,7 +77,8 @@ def test_export_is_an_ordinary_model(project, caller, capsys):
     tokenizer = AutoTokenizer.from_pretrained(folder)
     model = AutoModelForCausalLM.from_pretrained(folder)
     chat = [{"role": "user", "content": "play Bach"}]
-    ids = tokenizer.apply_chat_template(chat, add_generation_prompt=True, return_tensors="pt")
+    text = tokenizer.apply_chat_template(chat, add_generation_prompt=True, tokenize=False)
+    ids = tokenizer(text, add_special_tokens=False, return_tensors="pt")
     ours = caller._run.model(input_ids=ids["input_ids"]).logits
     assert (model(**ids).logits - ours).abs().max() < 0.05
     assert [t["function"]["name"] for t in json.loads((folder / "tools.json").read_text())] == [
