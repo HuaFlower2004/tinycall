@@ -142,16 +142,19 @@ Exactly right means the right function and all arguments. In brackets the 95 % i
   turn on my balcony lights" lights the bathroom, because this home has no balcony.
 - **A large model is better,** if you can use one.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/curve-dark.svg">
-  <img src="docs/assets/curve-light.svg" alt="Share of exactly right answers by the number of training sentences, for the three sets of functions" width="860">
-</picture>
+How many sentences does it take? This was only measured for the smart home:
 
-One request takes 780<!-- cuda tinycall --> ms on the GPU of a laptop (RTX 4060, 8 GB) and
+<!-- table: curve -->
+| training sentences | 50 | 200 | 800 | all (about 1,770) |
+| --- | ---: | ---: | ---: | ---: |
+<!-- end -->
+
+One request takes 731<!-- cuda tinycall --> ms on the GPU of a laptop (RTX 4060, 8 GB) and
 1,571<!-- cpu tinycall --> ms on 8 cores of its processor (Ryzen 9 7945HX). These are medians, and other programs
-were busy on that laptop, so expect less on yours. tinycall reads and writes 29<!-- tokens tinycall --> tokens per
+were busy on that laptop, so expect less on yours. (In the picture every command loads the model anew, and
+a first request is slower.) tinycall reads and writes 29<!-- tokens tinycall --> tokens per
 request instead of 1,119<!-- tokens base_grammar -->, because nobody has to tell it what the functions do. Reading the
-descriptions costs the untrained model 46<!-- cuda descriptions --> ms on the GPU, which hardly matters, and
+descriptions costs the untrained model 17<!-- cuda descriptions --> ms on the GPU, which hardly matters, and
 5,607<!-- cpu descriptions --> ms on the processor, which does. Training on the 2,000 sentences of a set took
 6<!-- training minutes --> minutes and 6.3<!-- training gigabytes --> GB of GPU memory.
 

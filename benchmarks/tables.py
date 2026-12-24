@@ -1,8 +1,7 @@
-"""Turn the saved answers into the tables and the chart of the READMEs.
+"""Turn the saved answers into the tables of the READMEs.
 
     python benchmarks/tables.py            rewrite the tables between the markers in the READMEs
     python benchmarks/tables.py --check    only say whether they are up to date (a test does this)
-    python benchmarks/tables.py --chart    also draw docs/assets/curve-*.svg (needs matplotlib)
 
 No number in those tables is typed by hand.
 """
@@ -11,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import logging
 import re
 import statistics
 import sys
@@ -53,6 +51,10 @@ ENGLISH = {
     "requests": "requests",
     "tokens": "tokens per request",
     "none": "not measured",
+    "all": "all (about 1,770)",
+    "home": "home",
+    "git": "git",
+    "support": "support",
 }
 CHINESE = {
     "base": "Qwen3-0.6B，提示词里带函数说明",
@@ -68,6 +70,10 @@ CHINESE = {
     "requests": "条请求",
     "tokens": "每条请求的 token 数",
     "none": "未测",
+    "all": "全部（约 1770）",
+    "home": "智能家居",
+    "git": "git",
+    "support": "客服",
 }
 
 
@@ -183,13 +189,14 @@ def every_test() -> list[tuple[str, str]]:
 
 
 def curve(words: dict[str, str]) -> str:
-    """Exact answers by the number of training sentences."""
+    """Exact answers by the number of training sentences, for the sets where this was measured."""
     rows = []
     for name, test in every_test():
         rates = [[report.exact for report in runs(name, test, size)] for size in SIZES]
         cells = [percent(mean(found) if found else None, words) for found in rates]
-        rows.append([f"{name}, {words[test]}", *cells])
-    return table([words["sentences"], *SIZES], rows)
+        if any(rates[:-1]):
+            rows.append([f"{words[name]}, {words[test]}", *cells])
+    return table([words["sentences"], *SIZES[:-1], words["all"]], rows)
 
 
 def runs(name: str, test: str, size: str) -> list[Report]:
@@ -197,13 +204,14 @@ def runs(name: str, test: str, size: str) -> list[Report]:
 
 
 def templates(words: dict[str, str]) -> str:
+    """What sentences without a teacher are worth, for the sets where this was measured."""
     rows = []
     for name, test in every_test():
-        cells = []
-        for size in ("templates", "all"):
-            found = [report.exact for report in runs(name, test, size)]
-            cells.append(percent(mean(found) if found else None, words))
-        rows.append([f"{name}, {words[test]}", *cells])
+        rates = [
+            [report.exact for report in runs(name, test, size)] for size in ("templates", "all")
+        ]
+        if rates[0]:
+            rows.append([f"{name}, {words[test]}", *(percent(mean(r), words) for r in rates)])
     return table(["", "templates", "Claude Haiku as teacher"], rows)
 
 
@@ -330,6 +338,7 @@ TABLES: dict[str, Callable[[], str]] = {
     "names": lambda: sets(ENGLISH, "names"),
     "false calls": lambda: sets(ENGLISH, "false_calls"),
     "curve": lambda: curve(ENGLISH),
+    "curve zh": lambda: curve(CHINESE),
     "templates": lambda: templates(ENGLISH),
     "confidence": lambda: confidence(ENGLISH),
     "training": lambda: training(ENGLISH),
@@ -390,123 +399,9 @@ def documents() -> dict[Path, str]:
     return wanted | {ROOT / "benchmarks" / "FAILURES.md": failures()}
 
 
-# The chart. Colors and sizes are chosen so that color-blind readers can tell the lines apart.
-
-LOOKS = {
-    "light": {
-        "surface": "#ffffff",
-        "ink": "#191919",
-        "soft": "#666666",
-        "grid": "#e7e7e7",
-        "axis": "#c2c2c2",
-        "generated": "#257de0",
-        "author": "#f47230",
-        "people": "#00b894",
-    },
-    "dark": {
-        "surface": "#191919",
-        "ink": "#efefef",
-        "soft": "#9c9c9c",
-        "grid": "#303030",
-        "axis": "#474747",
-        "generated": "#338ced",
-        "author": "#e76624",
-        "people": "#00a888",
-    },
-}
-
-
-def draw(look: dict[str, str], path: Path) -> None:
-    import matplotlib
-
-    matplotlib.use("svg")
-    from matplotlib import pyplot
-
-    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)  # not all fonts exist
-    fonts = ["Segoe UI", "Helvetica Neue", "Arial", "DejaVu Sans"]
-    pyplot.rcParams.update({"font.family": fonts, "font.size": 10, "svg.hashsalt": "tinycall"})
-    figure, panels = pyplot.subplots(1, 3, figsize=(9.2, 3.3), sharey=True)
-    figure.patch.set_facecolor(look["surface"])
-    handles = {}
-    for panel, name in zip(panels, SETS, strict=True):
-        functions, tests = tests_of(name)
-        labelled: list[float] = []
-        for test in [test for test in TESTS if test in tests]:
-            x, low, middle, high = [], [], [], []
-            for size in SIZES:
-                shares = [report.exact.share * 100 for report in runs(name, test, size)]
-                if shares:
-                    x.append(size_of(name, size))
-                    low.append(min(shares))
-                    high.append(max(shares))
-                    middle.append(statistics.mean(shares))
-            panel.fill_between(x, low, high, color=look[test], alpha=0.12, linewidth=0)
-            (handles[test],) = panel.plot(
-                x,
-                middle,
-                color=look[test],
-                linewidth=2,
-                marker="o",
-                markersize=7.5,
-                markeredgecolor=look["surface"],
-                markeredgewidth=1.5,
-                solid_capstyle="round",
-                clip_on=False,
-            )
-            # Two labels on top of each other are worse than one; the table has all numbers.
-            if middle and all(abs(middle[-1] - other) > 7 for other in labelled):
-                labelled.append(middle[-1])
-                panel.annotate(
-                    f"{middle[-1]:.0f}%",
-                    (x[-1], middle[-1]),
-                    xytext=(8, 0),
-                    textcoords="offset points",
-                    va="center",
-                    color=look["ink"],
-                )
-        panel.set_title(f"{name}, {len(functions)} functions", loc="left", color=look["ink"])
-        panel.set_xscale("log")
-        ticks = [size_of(name, size) for size in SIZES]
-        panel.set_xticks(ticks, [f"{size:,}" for size in ticks])
-        panel.minorticks_off()
-        panel.set_xlim(42, 3200)
-        panel.set_ylim(0, 100)
-        panel.set_yticks(range(0, 101, 25), [f"{share}%" for share in range(0, 101, 25)])
-        panel.set_facecolor(look["surface"])
-        panel.grid(axis="y", color=look["grid"], linewidth=0.8)
-        panel.set_axisbelow(True)
-        panel.tick_params(length=0, labelcolor=look["soft"])
-        for side in ("top", "left", "right"):
-            panel.spines[side].set_visible(False)
-        panel.spines["bottom"].set_color(look["axis"])
-    panels[1].set_xlabel("training sentences", color=look["soft"])
-    panels[0].set_ylabel("requests answered exactly right", color=look["soft"])
-    figure.legend(
-        [handles[test] for test in handles],
-        [ENGLISH[test] for test in handles],
-        loc="upper left",
-        bbox_to_anchor=(0.045, 1.0),
-        ncols=3,
-        frameon=False,
-        labelcolor=look["ink"],
-        handlelength=1.6,
-        columnspacing=1.8,
-    )
-    figure.tight_layout(rect=(0, 0, 1, 0.92), w_pad=1.5)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(path, facecolor=look["surface"], metadata={"Date": None})
-    pyplot.close(figure)
-
-
-def size_of(name: str, size: str) -> int:
-    path = next(iter(sorted(RESULTS.glob(f"{name}-{size}-seed*.json"))))
-    return json.loads(path.read_text(encoding="utf-8"))["size"]
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--chart", action="store_true")
     args = parser.parse_args()
     old = [
         path.name
@@ -519,9 +414,6 @@ def main() -> int:
     for path, text in documents().items():
         path.write_text(text, encoding="utf-8", newline="\n")
     print("changed:", ", ".join(old) or "nothing")
-    if args.chart:
-        for name, look in LOOKS.items():
-            draw(look, ROOT / "docs" / "assets" / f"curve-{name}.svg")
     return 0
 
 

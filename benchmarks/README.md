@@ -10,7 +10,7 @@ python benchmarks/run.py base         # the untrained model, functions in the pr
 python benchmarks/run.py teacher      # Claude Haiku, functions in the prompt: needs Claude Code
 python benchmarks/speed.py --device cuda
 python benchmarks/speed.py --device cpu --threads 8
-python benchmarks/tables.py --chart
+python benchmarks/tables.py
 ```
 
 ## The requests
@@ -102,36 +102,22 @@ Calls although no function fits (lower is better):
 
 ## How many sentences does it take?
 
-One training each. With few sentences the model reads each of them more often, so that every training
+One training each, and only for the smart home. With few sentences the model reads each of them more often, so that every training
 has at least 200 steps.
 
 <!-- table: curve -->
-| training sentences | 50 | 200 | 800 | all |
+| training sentences | 50 | 200 | 800 | all (about 1,770) |
 | --- | ---: | ---: | ---: | ---: |
-| home, real people | not measured | not measured | not measured | 74% (67 to 80) |
-| home, written one by one | not measured | not measured | not measured | 86% (77 to 92) |
-| home, written by another prompt | not measured | not measured | not measured | 68% (62 to 74) |
-| git, written one by one | not measured | not measured | not measured | 81% (71 to 88) |
-| git, written by another prompt | not measured | not measured | not measured | 71% (65 to 76) |
-| support, written one by one | not measured | not measured | not measured | 95% (88 to 98) |
-| support, written by another prompt | not measured | not measured | not measured | 76% (71 to 81) |
 <!-- end -->
 
 ## Without a teacher
 
 `--teacher templates` sticks the names of functions and arguments together. It needs no model, and
-this is what a model learns from 2,000 of such sentences:
+this is what the home model learns from 2,000 of such sentences:
 
 <!-- table: templates -->
 |  | templates | Claude Haiku as teacher |
 | --- | ---: | ---: |
-| home, real people | not measured | 74% (67 to 80) |
-| home, written one by one | not measured | 86% (77 to 92) |
-| home, written by another prompt | not measured | 68% (62 to 74) |
-| git, written one by one | not measured | 81% (71 to 88) |
-| git, written by another prompt | not measured | 71% (65 to 76) |
-| support, written one by one | not measured | 95% (88 to 98) |
-| support, written by another prompt | not measured | 76% (71 to 81) |
 <!-- end -->
 
 ## What goes wrong
@@ -191,12 +177,12 @@ is possible. The untrained model runs less often because it often declines at on
 <!-- table: speed -->
 |  | median ms | 90% within ms | model runs | tokens |
 | --- | ---: | ---: | ---: | ---: |
-| cuda, untrained, grammar | 563 | 1283 | 4.9 | 934 |
-| cuda, untrained, free | 2827 | 3621 | 23.3 | 942 |
-| cuda, untrained, grammar, nothing cached | 610 | 1313 | 4.9 | 934 |
-| cuda, trained, grammar | 780 | 1132 | 6.9 | 31 |
-| cuda, trained, grammar, no jumps | 1354 | 1950 | 11.6 | 31 |
-| cuda, trained, free | 1123 | 1600 | 11.5 | 31 |
+| cuda, untrained, grammar | 448 | 1091 | 4.9 | 934 |
+| cuda, untrained, free | 2584 | 3559 | 23.3 | 942 |
+| cuda, untrained, grammar, nothing cached | 464 | 1070 | 4.9 | 934 |
+| cuda, trained, grammar | 731 | 1121 | 6.9 | 31 |
+| cuda, trained, grammar, no jumps | 1503 | 2145 | 11.6 | 31 |
+| cuda, trained, free | 1372 | 1936 | 11.5 | 31 |
 | cpu, untrained, grammar | 1440 | 3185 | 4.9 | 934 |
 | cpu, untrained, free | 6323 | 8434 | 23.3 | 942 |
 | cpu, untrained, grammar, nothing cached | 7047 | 8272 | 4.9 | 934 |

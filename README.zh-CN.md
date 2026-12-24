@@ -127,17 +127,17 @@ llama-server -m app.gguf       # 每条请求都要带上 "chat_template_kwargs"
 - **真人的话比老师写的难懂。** 有人说“调暗灯”，它把灯关了；有人问能不能让咖啡机早上七点煮咖啡，它设了个七点的闹钟。
 - **能用大模型的话，大模型更准。**
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/curve-dark.svg">
-  <img src="docs/assets/curve-light.svg" alt="三组函数上，完全答对的比例随训练句数的变化" width="860">
-</picture>
+要准备多少句训练数据？只在智能家居这一组上测过：
 
-（横轴是训练句数，纵轴是完全答对的比例。蓝线是换一套提示词生成的请求，橙线是逐条手写的，绿线是真人说的。）
+<!-- table: curve zh -->
+| 训练句数 | 50 | 200 | 800 | 全部（约 1770） |
+| --- | ---: | ---: | ---: | ---: |
+<!-- end -->
 
-在笔记本的 GPU 上（RTX 4060，8 GB），一条请求用时 780<!-- cuda tinycall --> 毫秒；只用处理器的 8 个核（Ryzen 9 7945HX），
-要 1,571<!-- cpu tinycall --> 毫秒。这是中位数，而且测的时候机器上还跑着别的程序，在空闲的机器上会更快。
+在笔记本的 GPU 上（RTX 4060，8 GB），一条请求用时 731<!-- cuda tinycall --> 毫秒；只用处理器的 8 个核（Ryzen 9 7945HX），
+要 1,571<!-- cpu tinycall --> 毫秒。这是中位数，而且测的时候机器上还跑着别的程序，在空闲的机器上会更快。（动图里每条命令都要重新加载模型，第一条请求总是慢一些。）
 tinycall 处理一条请求只读写 29<!-- tokens tinycall --> 个 token，没训练过的模型要 1,119<!-- tokens base_grammar --> 个，因为得先告诉它有哪些函数。
-读这些说明，在 GPU 上多花 46<!-- cuda descriptions --> 毫秒，可以忽略；在处理器上多花 5,607<!-- cpu descriptions --> 毫秒，就很可观了。
+读这些说明，在 GPU 上多花 17<!-- cuda descriptions --> 毫秒，可以忽略；在处理器上多花 5,607<!-- cpu descriptions --> 毫秒，就很可观了。
 用一组 2000 句训练一次，要 6<!-- training minutes --> 分钟、6.3<!-- training gigabytes --> GB 显存。
 
 测试请求怎么来的、其余的数字、重跑的命令，都在 [benchmarks/README.md](benchmarks/README.md)（英文）。
