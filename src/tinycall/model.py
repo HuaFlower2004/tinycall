@@ -49,17 +49,26 @@ def pick_device(name: str | None = None) -> torch.device:
     return torch.device(name or ("cuda" if torch.cuda.is_available() else "cpu"))
 
 
-def load_base(name: str, device: torch.device, revision: str | None = None) -> tuple[Any, Any]:
-    """Model and tokenizer. Once they are on this machine, nothing goes over the network."""
+def load_base(
+    name: str,
+    device: torch.device,
+    revision: str | None = None,
+    dtype: torch.dtype | None = None,
+) -> tuple[Any, Any]:
+    """Model and tokenizer. Once they are on this machine, nothing goes over the network.
+
+    Processors are slower with half precision, even those that have instructions for it.
+    """
+    dtype = dtype or (torch.float32 if device.type == "cpu" else torch.bfloat16)
     where = {"revision": revision, "local_files_only": True}
     try:
         try:
             tokenizer = AutoTokenizer.from_pretrained(name, **where)
-            model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, **where)
+            model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, **where)
         except OSError:
             where["local_files_only"] = False
             tokenizer = AutoTokenizer.from_pretrained(name, **where)
-            model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, **where)
+            model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, **where)
     except (OSError, ValueError) as error:
         raise ValueError(f"cannot load {name}: {str(error).splitlines()[0]}") from error
     if tokenizer.chat_template is None or tokenizer.eos_token_id is None:
