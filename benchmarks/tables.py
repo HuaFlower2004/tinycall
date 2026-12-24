@@ -36,6 +36,8 @@ ARMS = {
     "tinycall": ("{set}-all-seed*.json", "grammar"),
     "haiku": ("{set}-haiku.json", "prompt"),
 }
+PLAIN_NAMES = ["", "requests", "untrained", "untrained, grammar", "trained", "tinycall", "Haiku"]
+FILES = ARMS | {"templates": ("{set}-templates-seed*.json", "grammar")}
 
 ENGLISH = {
     "base": "Qwen3-0.6B, functions in the prompt",
@@ -52,6 +54,7 @@ ENGLISH = {
     "tokens": "tokens per request",
     "none": "not measured",
     "all": "all (about 1,770)",
+    "comma": ", ",
     "home": "home",
     "git": "git",
     "support": "support",
@@ -71,6 +74,7 @@ CHINESE = {
     "tokens": "每条请求的 token 数",
     "none": "未测",
     "all": "全部（约 1770）",
+    "comma": "，",
     "home": "智能家居",
     "git": "git",
     "support": "客服",
@@ -122,11 +126,25 @@ def pooled(names: Sequence[str], test: str, arm: str, what: str = "exact") -> Ra
     """The rate over the requests of several sets of functions."""
     total = Rate()
     for name in names:
-        found = reports(name, test, *ARMS[arm])
+        found = reports(name, test, *FILES[arm])
         if not found:
             return None
         rate = mean([getattr(report, what) for report in found])
         total.hits, total.total = total.hits + rate.hits, total.total + rate.total
+    return total
+
+
+def part(test: str, arm: str, needs_call: bool) -> Rate:
+    """The rate over the requests that need a call, or over those that need none."""
+    total = Rate()
+    for name in SETS:
+        rows = [r for r in tests_of(name)[1].get(test, []) if bool(r.calls) == needs_call]
+        rates = []
+        for report in reports(name, test, *FILES[arm]):
+            wrong = {id(row) for _, row, _ in report.failures}
+            rates.append(Rate(sum(id(row) not in wrong for row in rows), len(rows)))
+        if rates:
+            total = Rate(total.hits + mean(rates).hits, total.total + len(rows))
     return total
 
 
@@ -174,14 +192,24 @@ def tokens(arm: str) -> str | None:
 
 def sets(words: dict[str, str], what: str = "exact") -> str:
     """The same for every set of functions on its own."""
-    head = ["", "requests", "untrained", "untrained, grammar", "trained", "tinycall", "Haiku"]
     rows = []
     for name, test in every_test():
         rates = [pooled([name], test, arm, what) for arm in ARMS]
         count = max((rate.total for rate in rates if rate), default=0)
         cells = [percent(rate, words) for rate in rates]
         rows.append([f"{name}, {words[test]}", str(count), *cells])
-    return table(head, rows)
+    return table(PLAIN_NAMES, rows)
+
+
+def parts(words: dict[str, str]) -> str:
+    """Requests that need a call and requests that need none. A model can be good at only one."""
+    rows = []
+    for test in TESTS:
+        for needs_call, what in ((True, "a call is right"), (False, "no call is right")):
+            rates = [part(test, arm, needs_call) for arm in ARMS]
+            cells = [percent(rate, words) for rate in rates]
+            rows.append([f"{words[test]}, {what}", str(rates[0].total), *cells])
+    return table(PLAIN_NAMES, rows)
 
 
 def every_test() -> list[tuple[str, str]]:
@@ -190,13 +218,14 @@ def every_test() -> list[tuple[str, str]]:
 
 def curve(words: dict[str, str]) -> str:
     """Exact answers by the number of training sentences, for the sets where this was measured."""
+    sizes = [size for size in SIZES if any(runs(*test, size) for test in every_test())]
     rows = []
     for name, test in every_test():
-        rates = [[report.exact for report in runs(name, test, size)] for size in SIZES]
+        rates = [[report.exact for report in runs(name, test, size)] for size in sizes]
         cells = [percent(mean(found) if found else None, words) for found in rates]
         if any(rates[:-1]):
-            rows.append([f"{words[name]}, {words[test]}", *cells])
-    return table([words["sentences"], *SIZES[:-1], words["all"]], rows)
+            rows.append([words[name] + words["comma"] + words[test], *cells])
+    return table([words["sentences"], *sizes[:-1], words["all"]], rows)
 
 
 def runs(name: str, test: str, size: str) -> list[Report]:
@@ -336,6 +365,7 @@ TABLES: dict[str, Callable[[], str]] = {
     "arms zh": lambda: arms(CHINESE),
     "sets": lambda: sets(ENGLISH),
     "names": lambda: sets(ENGLISH, "names"),
+    "parts": lambda: parts(ENGLISH),
     "false calls": lambda: sets(ENGLISH, "false_calls"),
     "curve": lambda: curve(ENGLISH),
     "curve zh": lambda: curve(CHINESE),
@@ -352,6 +382,9 @@ def number(what: str, which: str) -> str:
     if what in TESTS:
         names = [name for name in SETS if what in tests_of(name)[1]]
         return percent(pooled(names, what, which), ENGLISH, interval=False)
+    if what.endswith(("_call", "_none")):  # only requests where a call is right, or none
+        rate = part(what[:-5], which, what.endswith("_call"))
+        return percent(rate, ENGLISH, interval=False)
     if what == "false":
         found = [pooled([name], test, which, "false_calls") for name, test in every_test()]
         rates = [rate for rate in found if rate]

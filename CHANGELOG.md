@@ -13,3 +13,4 @@ First release.
 - `tinycall eval` counts what is right on sentences the model has not seen.
 - `tinycall export` saves an ordinary model for other programs.
 - Three sets of functions with 2,000 sentences each, and 1,161 test requests.
+- The trained model of the smart home is attached to the release, to try tinycall without training.

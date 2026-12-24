@@ -27,9 +27,22 @@ tinycall train home.py         # 有 GPU 的话几分钟
 tinycall run home.py "厨房黑得什么都看不见"
 ```
 
+没有 GPU，或者不想等？练好的智能家居模型可以[直接下载][home]，16 MB。解压到 `home.py` 旁边，`tinycall train` 这一步就省了：
+
+```sh
+curl -LO https://github.com/HuaFlower2004/tinycall/releases/download/v0.1.0/home.tinycall.zip
+python -m zipfile -e home.tinycall.zip .
+tinycall run home.py "厨房黑得什么都看不见"
+```
+
+在一台很忙的笔记本上只用处理器（Ryzen 9 7945HX，不用 GPU），最后一条命令花了 20 秒，绝大部分是在加载模型，回答本身 1.6 秒。
+不带句子运行 `tinycall run home.py`，它会一直开着，一行一句地读。
+
+[home]: https://github.com/HuaFlower2004/tinycall/releases/download/v0.1.0/home.tinycall.zip
+
 PyPI 发布之前先这样装：`pip install git+https://github.com/HuaFlower2004/tinycall`。
 训练最好有一块 8 GB 显存的 N 卡。Windows 上 `pip` 默认装的 PyTorch 不带 GPU，请先到
-[pytorch.org](https://pytorch.org/get-started/locally/) 按说明装好。第一次训练会下载 Qwen3-0.6B，约 1.5 GB。
+[pytorch.org](https://pytorch.org/get-started/locally/) 按说明装好。第一次用到模型时会下载 Qwen3-0.6B，约 1.5 GB。
 
 ## 换成你自己的函数
 
@@ -120,18 +133,23 @@ llama-server -m app.gguf       # 每条请求都要带上 "chat_template_kwargs"
 | Claude Haiku，提示词里带函数说明 | 97% (93–99) | 100% (98–100) | 96% (94–97) | 未测 |
 <!-- end -->
 
-- **起作用的是训练。** 只限制输出、不训练，几乎没有变化；训练过再加限制，准确率也只多一点点。限制输出管的是另外两件事：
-  结果永远不会是坏的；只剩一种写法的地方不用跑模型，速度更快。
+- **起作用的是训练。** 只看确实该调用函数的请求：真人说的话，答对率从 51%<!-- people_call base_grammar --> 升到 74%<!-- people_call tinycall -->；
+  逐条手写的，从 19%<!-- author_call base_grammar --> 升到 87%<!-- author_call tinycall -->。哪个函数都不合适的请求则相反，真人那组从 87%<!-- people_none base_grammar -->
+  降到 74%<!-- people_none tinycall -->，因为没训练过的模型常常什么都不调用。
+- **限制输出，图的是安全和速度。** 准确率只多一两个点，但结果永远不会是坏的；只剩一种写法的地方也不用跑模型。
 - **它没把握的时候，自己知道。** 加上 `--min-confidence 0.9`，真人请求里有 66%<!-- answered people --> 由它直接回答，
   其中 91%<!-- trusted people --> 是对的。剩下的可以转给更大的模型（`--fallback`），或者反问用户。
 - **真人的话比老师写的难懂。** 有人说“调暗灯”，它把灯关了；有人问能不能让咖啡机早上七点煮咖啡，它设了个七点的闹钟。
 - **能用大模型的话，大模型更准。**
 
-要准备多少句训练数据？只在智能家居这一组上测过：
+要准备多少句训练数据？几百句不够。智能家居这一组只用 200 句训练时，听真人说话并不比没训练过的模型强。（只在这一组上测过。）
 
 <!-- table: curve zh -->
-| 训练句数 | 50 | 200 | 800 | 全部（约 1770） |
-| --- | ---: | ---: | ---: | ---: |
+| 训练句数 | 200 | 全部（约 1770） |
+| --- | ---: | ---: |
+| 智能家居，真人说的话 | 61% (53–68) | 74% (67–80) |
+| 智能家居，逐条手写 | 66% (56–75) | 86% (77–92) |
+| 智能家居，换一套提示词生成 | 55% (49–61) | 68% (62–74) |
 <!-- end -->
 
 在笔记本的 GPU 上（RTX 4060，8 GB），一条请求用时 731<!-- cuda tinycall --> 毫秒；只用处理器的 8 个核（Ryzen 9 7945HX），

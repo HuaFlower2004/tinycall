@@ -29,11 +29,26 @@ tinycall train home.py         # a few minutes on a GPU
 tinycall run home.py "it's pitch black in the kitchen"
 ```
 
+No GPU, or no patience? The trained smart home is [a download of 16 MB][home]. Unpacked next to `home.py`,
+it takes the place of `tinycall train`:
+
+```sh
+curl -LO https://github.com/HuaFlower2004/tinycall/releases/download/v0.1.0/home.tinycall.zip
+python -m zipfile -e home.tinycall.zip .
+tinycall run home.py "it's pitch black in the kitchen"
+```
+
+On the processor of a busy laptop (Ryzen 9 7945HX, GPU not used) the last line took 22 seconds. Most of that is
+loading the model, the answer took 1.6. Without a sentence, `tinycall run home.py` stays open and reads
+one request per line.
+
+[home]: https://github.com/HuaFlower2004/tinycall/releases/download/v0.1.0/home.tinycall.zip
+
 Before the first release on PyPI, install it with
 `pip install git+https://github.com/HuaFlower2004/tinycall`. Training wants an NVIDIA GPU with 8 GB. On
 Windows, `pip` installs PyTorch without GPU support, so get it
-[from pytorch.org](https://pytorch.org/get-started/locally/) first. The first training downloads
-Qwen3-0.6B (1.5 GB).
+[from pytorch.org](https://pytorch.org/get-started/locally/) first. The first command that needs the
+model downloads Qwen3-0.6B (1.5 GB).
 
 ## With your own functions
 
@@ -132,9 +147,13 @@ Exactly right means the right function and all arguments. In brackets the 95 % i
 | Claude Haiku, functions in the prompt | 97% (93 to 99) | 100% (98 to 100) | 96% (94 to 97) | not measured |
 <!-- end -->
 
-- **Training is what helps.** Allowing only valid calls changes little by itself, before training and
-  after it. It is there for safety and speed: no answer is ever broken, and where only one token is
-  possible, the model does not run.
+- **Training is what helps.** Where a call is needed, the share of right answers goes from
+  51%<!-- people_call base_grammar --> to 74%<!-- people_call tinycall --> for real people, and from 19%<!-- author_call base_grammar --> to
+  87%<!-- author_call tinycall --> for the requests written one by one. Where none of the functions fits, it goes down, from
+  87%<!-- people_none base_grammar --> to 74%<!-- people_none tinycall --> for real people, because the untrained
+  model often calls nothing at all.
+- **The rules are for safety and speed.** Allowing only valid calls adds a point or two. But no answer is ever
+  broken, and where only one token is possible, the model does not run.
 - **It knows when it is unsure.** With `--min-confidence 0.9` it answers 66%<!-- answered people --> of the
   requests by real people itself, and 91%<!-- trusted people --> of these answers are right. The rest can go to a
   bigger model (`--fallback`) or back to the user.
@@ -142,11 +161,15 @@ Exactly right means the right function and all arguments. In brackets the 95 % i
   turn on my balcony lights" lights the bathroom, because this home has no balcony.
 - **A large model is better,** if you can use one.
 
-How many sentences does it take? This was only measured for the smart home:
+How many sentences does it take? More than a few hundred. With 200 of them the smart home is no better at
+understanding real people than the untrained model. (Only measured for this set of functions.)
 
 <!-- table: curve -->
-| training sentences | 50 | 200 | 800 | all (about 1,770) |
-| --- | ---: | ---: | ---: | ---: |
+| training sentences | 200 | all (about 1,770) |
+| --- | ---: | ---: |
+| home, real people | 61% (53 to 68) | 74% (67 to 80) |
+| home, written one by one | 66% (56 to 75) | 86% (77 to 92) |
+| home, written by another prompt | 55% (49 to 61) | 68% (62 to 74) |
 <!-- end -->
 
 One request takes 731<!-- cuda tinycall --> ms on the GPU of a laptop (RTX 4060, 8 GB) and

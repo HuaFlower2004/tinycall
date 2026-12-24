@@ -72,6 +72,21 @@ result changes from one training to the next was not measured.
 "Untrained" is Qwen3-0.6B with the functions in its prompt, in the format it was made for. "Grammar"
 means that only valid calls are allowed. "Trained" is our model without the grammar, "tinycall" with it.
 
+Many requests ask for something that no function can do, and the right answer is to call nothing. A
+model that often calls nothing looks good there, and the untrained one is like that. So here are the
+two kinds on their own:
+
+<!-- table: parts -->
+|  | requests | untrained | untrained, grammar | trained | tinycall | Haiku |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| real people, a call is right | 90 | 49% (39 to 59) | 51% (41 to 61) | 73% (63 to 81) | 74% (65 to 82) | 98% (92 to 99) |
+| real people, no call is right | 68 | 87% (77 to 93) | 87% (77 to 93) | 74% (62 to 83) | 74% (62 to 83) | 96% (88 to 98) |
+| written one by one, a call is right | 206 | 19% (15 to 25) | 19% (15 to 25) | 86% (81 to 90) | 87% (82 to 91) | 100% (97 to 100) |
+| written one by one, no call is right | 42 | 95% (84 to 99) | 95% (84 to 99) | 81% (67 to 90) | 86% (72 to 93) | 100% (92 to 100) |
+| written by another prompt, a call is right | 581 | 32% (29 to 36) | 31% (28 to 35) | 67% (64 to 71) | 70% (66 to 74) | 96% (94 to 97) |
+| written by another prompt, no call is right | 174 | 87% (82 to 92) | 87% (82 to 92) | 77% (70 to 83) | 78% (71 to 83) | 98% (94 to 99) |
+<!-- end -->
+
 The right functions, whatever the arguments:
 
 <!-- table: names -->
@@ -86,7 +101,7 @@ The right functions, whatever the arguments:
 | support, written by another prompt | 252 | 46% (40 to 53) | 42% (37 to 49) | 87% (82 to 90) | 85% (80 to 89) | 99% (97 to 100) |
 <!-- end -->
 
-Calls although no function fits (lower is better):
+Calls although no function fits (lower is better, without the requests where a call can be defended):
 
 <!-- table: false calls -->
 |  | requests | untrained | untrained, grammar | trained | tinycall | Haiku |
@@ -102,22 +117,31 @@ Calls although no function fits (lower is better):
 
 ## How many sentences does it take?
 
-One training each, and only for the smart home. With few sentences the model reads each of them more often, so that every training
-has at least 200 steps.
+One training each, and only for the smart home. With few sentences the model reads each of them more
+often, so that every training has at least 200 steps. `run.py curve` also takes the sizes 50 and 800;
+they were not measured.
 
 <!-- table: curve -->
-| training sentences | 50 | 200 | 800 | all (about 1,770) |
-| --- | ---: | ---: | ---: | ---: |
+| training sentences | 200 | all (about 1,770) |
+| --- | ---: | ---: |
+| home, real people | 61% (53 to 68) | 74% (67 to 80) |
+| home, written one by one | 66% (56 to 75) | 86% (77 to 92) |
+| home, written by another prompt | 55% (49 to 61) | 68% (62 to 74) |
 <!-- end -->
 
 ## Without a teacher
 
 `--teacher templates` sticks the names of functions and arguments together. It needs no model, and
-this is what the home model learns from 2,000 of such sentences:
+this is what the home model learns from 2,000 of such sentences. Real people seem to get along with it,
+but only because it calls nothing so often: where a call is right, it finds
+54%<!-- people_call templates --> of them, and 7%<!-- author_call templates --> of those that were written one by one.
 
 <!-- table: templates -->
 |  | templates | Claude Haiku as teacher |
 | --- | ---: | ---: |
+| home, real people | 71% (63 to 77) | 74% (67 to 80) |
+| home, written one by one | 23% (16 to 33) | 86% (77 to 92) |
+| home, written by another prompt | 35% (30 to 42) | 68% (62 to 74) |
 <!-- end -->
 
 ## What goes wrong
@@ -161,6 +185,7 @@ is what it still answers, and how much of that is right:
 <!-- table: training -->
 | set | training sentences | epochs | seconds | memory |
 | --- | ---: | ---: | ---: | ---: |
+| home | 200 | 32 | 163 | 6.4 GB |
 | home | 1779 | 8 | 348 | 6.3 GB |
 | git | 1758 | 8 | 311 | 6.2 GB |
 | support | 1761 | 8 | 450 | 6.3 GB |
