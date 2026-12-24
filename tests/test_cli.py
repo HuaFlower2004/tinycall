@@ -4,6 +4,7 @@ import subprocess
 import sys
 
 import pytest
+import torch
 
 from tinycall.cli import main
 
@@ -16,7 +17,7 @@ def test_train_says_what_it_does(project, tmp_path, capsys):
     options = ["--model", project / "base", "--device", "cpu", "--epochs", 1, "--examples", 10]
     assert tinycall("train", project / "toy.py", *options, "--output", tmp_path / "out") == 0
     said = capsys.readouterr().err.splitlines()
-    assert said[0] == "10 sentences to learn from, 0 to decide when to stop"
+    assert said[0] == "10 sentences, 1 epoch"
     assert said[1].startswith("epoch 1  loss ")
     assert said[2].startswith(f"{tmp_path / 'out'} is ready after ")
     info = json.loads((tmp_path / "out" / "tinycall.json").read_text(encoding="utf-8"))
@@ -80,7 +81,8 @@ def test_export_is_an_ordinary_model(project, caller, capsys):
     text = tokenizer.apply_chat_template(chat, add_generation_prompt=True, tokenize=False)
     ids = tokenizer(text, add_special_tokens=False, return_tensors="pt")
     ours = caller._run.model(input_ids=ids["input_ids"]).logits
-    assert (model(**ids).logits - ours).abs().max() < 0.05
+    difference = (model(**ids).logits - ours).abs().max()
+    assert difference < 0.05 * ours.abs().max()  # it is saved in half precision
     assert [t["function"]["name"] for t in json.loads((folder / "tools.json").read_text())] == [
         "set_light",
         "play",
@@ -126,6 +128,18 @@ def test_ctrl_c_is_not_a_crash(monkeypatch, capsys):
     monkeypatch.setattr("tinycall.schema.load_functions", interrupted)
     assert tinycall("eval", "app.py") == 130
     assert capsys.readouterr().err.strip() == "stopped"
+
+
+def test_a_full_gpu_is_explained(monkeypatch, capsys):
+    def too_much(*args, **kwargs):
+        raise torch.OutOfMemoryError("CUDA out of memory. Tried to allocate 2.00 GiB")
+
+    monkeypatch.setattr("tinycall.schema.load_functions", too_much)
+    assert tinycall("train", "app.py") == 1
+    said = capsys.readouterr().err.strip().splitlines()
+    assert len(said) == 1
+    assert "not enough free memory" in said[0]
+    assert "--device cpu" in said[0]
 
 
 def test_help_does_not_load_torch():

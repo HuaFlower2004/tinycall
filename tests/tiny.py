@@ -61,5 +61,6 @@ def make_model(tokenizer) -> Qwen3ForCausalLM:
         pad_token_id=tokenizer.pad_token_id,
         eos_token_id=tokenizer.eos_token_id,
         tie_word_embeddings=True,
+        initializer_range=0.1,  # with tiny weights, a frozen model cannot be sure of anything
     )
     return Qwen3ForCausalLM(config).eval().requires_grad_(False)

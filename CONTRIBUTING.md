@@ -28,12 +28,13 @@ what the saved answers say.
 |---|---|
 | `schema.py` | reads functions from Python signatures or from OpenAI's JSON |
 | `calls.py`, `dates.py` | calls as values: write, read, check, compare, run; what "friday" means |
+| `words.py` | which part of a request may be copied as an argument |
 | `sample.py` | draws random calls, also incomplete ones and several at once |
 | `data.py` | what the teacher is told, the check of every sentence, the split by wording |
 | `teachers.py`, `templates.py` | the models that can be a teacher; sentences without any model |
 | `grammar.py` | all valid answers as an automaton over tokens |
 | `model.py` | the base model, its chat format, the adapter |
-| `train.py` | the training, from rows to a saved adapter |
+| `train.py`, `vary.py` | the training, from rows to a saved adapter; new sentences out of known ones |
 | `decode.py` | asking the model wherever the automaton leaves a choice |
 | `caller.py`, `server.py`, `cli.py` | the Python API, the HTTP server, the commands |
 | `evaluate.py` | counting and sorting mistakes |

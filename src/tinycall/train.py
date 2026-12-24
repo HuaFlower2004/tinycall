@@ -1,4 +1,4 @@
-"""Fine-tune a small model on requests and their calls. The whole recipe is in this file.
+"""Fine-tune a small model on requests and their calls. The whole recipe is here and in vary.py.
 
 The model sees a request without any description of the functions and learns to write the call. The
 descriptions would cost a thousand tokens per request, and after training it does not need them.
@@ -11,7 +11,7 @@ import math
 import random
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -19,30 +19,29 @@ import torch
 from torch.nn import functional
 
 from tinycall import __version__
-from tinycall.calls import Call, write
-from tinycall.data import Row, without_twins
+from tinycall.calls import write
+from tinycall.data import Row
 from tinycall.grammar import Grammar, follow
 from tinycall.model import BASE, Prompt, add_lora, load_base, lora_layers, pick_device, save_lora
-from tinycall.schema import Function, ListOf, Text
-from tinycall.words import stands_in
+from tinycall.schema import Function
+from tinycall.vary import Swapper, vary
 
 IGNORE = -100  # the label of tokens that are not part of the loss
 MOST_TOKENS = 1024  # in one batch; this bounds the memory
 FEWEST_STEPS = 200  # with few sentences, 8 epochs are over before anything is learned
-FEWEST_DEV = 20  # with fewer held-out sentences the best epoch is a matter of luck
 
 
 @dataclass(frozen=True)
 class Settings:
     model: str = BASE
-    epochs: int | None = None  # at most; None means 8, or more if there are few sentences
-    patience: int = 2  # epochs without progress before it stops
-    learning_rate: float = 5e-4
+    epochs: int | None = None  # None means 8, or more if there are few sentences
+    learning_rate: float = 1e-3
     batch: int = 32  # sentences, or fewer if they are long
     rank: int = 16
     alpha: int = 32
-    dev_share: float = 0.1
-    swap: float = 0.5  # how often a free text is replaced by another one, new in every epoch
+    swap: float = 0.5  # share of sentences that get other names in them, see vary.py
+    join: float = 0.1  # share of sentences that are joined with a second one
+    keep: float = 0.8  # share of the learned change that is kept in the end
     seed: int = 0
 
 
@@ -81,81 +80,16 @@ def make_batch(examples: Sequence[Example], pad: int, device: torch.device) -> t
 
 
 def answer_loss(model: Any, ids: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
-    """Cross entropy, summed over the tokens of the answers.
+    """Minus the logarithm of the probability of the answers.
 
-    The scores for all 151,936 tokens of the vocabulary are only computed where they count.
+    The probability of an answer is the product over its tokens, hence the sum. It must not become
+    a mean: "no call" is a single token, and the first token of every other answer would count less.
     """
     hidden = model.model(input_ids=ids, use_cache=False).last_hidden_state
     wanted = labels[:, 1:] != IGNORE
+    # The scores for all 151,936 tokens of the vocabulary are only computed where they count.
     scores = model.lm_head(hidden[:, :-1][wanted]).float()
     return functional.cross_entropy(scores, labels[:, 1:][wanted], reduction="sum")
-
-
-class Swapper:
-    """Puts other names into known sentences: "play Queen" becomes "play Nina Simone".
-
-    A free text stands in the request word for word, so it can be exchanged in both places. This
-    teaches the model to copy what it reads instead of remembering what it has seen.
-    """
-
-    def __init__(self, rows: Sequence[Row], functions: Sequence[Function], rng: random.Random):
-        self.rng = rng
-        self.kinds = {
-            (function.name, param.name): param.name
-            for function in functions
-            for param in function.params
-            if param.type in (Text(), ListOf(Text()))
-        }
-        self.pools: dict[tuple[str, bool], list[str]] = {}
-        for row in rows:
-            for _, name, text in self._texts(row.calls):
-                pool = self.pools.setdefault((name, _is_latin(text)), [])
-                if text not in pool:
-                    pool.append(text)
-
-    def _texts(self, calls: Sequence[Call]) -> list[tuple[int, str, str]]:
-        found = []
-        for number, call in enumerate(calls):
-            for name, value in call.given.items():
-                if (call.name, name) in self.kinds and value is not ...:
-                    texts = value if isinstance(value, list) else [value]
-                    found += [(number, name, text) for text in texts]
-        return found
-
-    def __call__(self, row: Row, share: float) -> Row:
-        texts = self._texts(row.calls)
-        if not texts or self.rng.random() >= share:
-            return row
-        request, new = row.request, {}
-        for _, name, old in texts:
-            other = self.rng.choice(self.pools[name, _is_latin(old)])
-            swapped = request.replace(old, other)
-            if request.count(old) == 1 and other not in request and stands_in(other, swapped):
-                request, new[old] = swapped, other
-        calls = []
-        for call in row.calls:
-            given = dict(call.given)
-            for name, value in given.items():
-                if (call.name, name) in self.kinds and value is not ...:
-                    many = isinstance(value, list)
-                    given[name] = [new.get(v, v) for v in value] if many else new.get(value, value)
-            calls.append(Call(call.name, given, call.function))
-        return replace(row, request=request, calls=calls)
-
-
-def _is_latin(text: str) -> bool:
-    return all(ord(char) < 0x250 for char in text)
-
-
-def split_off_dev(rows: Sequence[Row], share: float, seed: int) -> tuple[list[Row], list[Row]]:
-    """Set rows aside that decide when to stop. None of them has the wording of a training row."""
-    chosen = set(random.Random(seed).sample(range(len(rows)), round(len(rows) * share)))
-    marked = [replace(row, split="test" if n in chosen else "train") for n, row in enumerate(rows)]
-    settled = without_twins(marked)
-    dev = [row for row in settled if row.split == "test"]
-    if len(dev) < FEWEST_DEV:
-        return list(rows), []
-    return [row for row in settled if row.split == "train"], dev
 
 
 def train(
@@ -168,64 +102,57 @@ def train(
     report: Callable[[str], None] = print,
     base: tuple[Any, Any] | None = None,
 ) -> dict[str, Any]:
-    """Train an adapter on `rows` and save the best state in `folder`."""
+    """Train an adapter on `rows` and save it in `folder`.
+
+    There is no early stopping. It was tried, and it did harm: a few held-out rows pick an epoch by
+    luck, and the last epochs with their small steps are the ones that settle things.
+    """
     if len(rows) < 2:
         raise ValueError(f"{len(rows)} training sentences are not enough")
     started = time.perf_counter()
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
+        # At this limit PyTorch reuses what it has. Without it, Windows would go on in main memory,
+        # which is many times slower.
+        torch.cuda.set_per_process_memory_fraction(0.8)
     torch.manual_seed(settings.seed)
     rng = random.Random(settings.seed)
     model, tokenizer = base or load_base(settings.model, pick_device(device))
     prompt, grammar = Prompt(tokenizer), Grammar(functions, tokenizer)
     for row in rows:
         check(row, grammar)
-    training, held_out = split_off_dev(rows, settings.dev_share, settings.seed)
-    dev = [make_example(row, prompt, grammar) for row in held_out]
-    swapper = Swapper(training, functions, rng)
+    swapper = Swapper(rows, functions, rng)
     pad = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else grammar.end
 
     add_lora(model, settings.rank, settings.alpha)
     weights = [matrix for layer in lora_layers(model).values() for matrix in (layer.down, layer.up)]
     optimizer = torch.optim.AdamW(weights, weight_decay=0.0)
-    steps = math.ceil(len(training) / settings.batch)  # in one epoch
-    epochs = settings.epochs or max(8, math.ceil(FEWEST_STEPS / steps))
-    report(f"{len(training)} sentences to learn from, {len(dev)} to decide when to stop")
-
-    best, history = math.inf, []
+    epochs = settings.epochs or max(8, math.ceil(FEWEST_STEPS * settings.batch / len(rows)))
+    report(f"{len(rows)} sentences, {epochs} epoch{'s' if epochs > 1 else ''}")
+    history = []
     for epoch in range(1, epochs + 1):
-        examples = [make_example(swapper(row, settings.swap), prompt, grammar) for row in training]
+        new = vary(rows, swapper, settings.swap, settings.join)
+        examples = [make_example(row, prompt, grammar) for row in new]
         batches = make_batches(examples, settings.batch, rng)
-        total = count = 0.0
+        total = 0.0
         for number, batch in enumerate(batches, 1):
             done = (epoch - 1 + number / len(batches)) / epochs
             for group in optimizer.param_groups:
                 group["lr"] = settings.learning_rate * pace(done)
-            ids, labels = make_batch(batch, pad, model.device)
-            loss = answer_loss(model, ids, labels)
-            tokens = int((labels != IGNORE).sum())
-            (loss / tokens).backward()
-            torch.nn.utils.clip_grad_norm_(weights, 1.0)
+            loss = answer_loss(model, *make_batch(batch, pad, model.device))
+            (loss / len(batch)).backward()
+            torch.nn.utils.clip_grad_norm_(weights, 10.0)
             optimizer.step()
             optimizer.zero_grad()
-            total, count = total + loss.item(), count + tokens
+            total += loss.item()
         seconds = time.perf_counter() - started
-        entry = {"epoch": epoch, "loss": total / count, "seconds": seconds}
-        if dev:
-            entry["held_out_loss"] = evaluate(model, dev, settings.batch, pad)
-        history.append({key: round(value, 4) for key, value in entry.items()})
-        report(
-            f"epoch {epoch}  loss {entry['loss']:.4f}"
-            + (f"  held out {entry['held_out_loss']:.4f}" if dev else "")
-            + f"  {seconds:.0f} s"
-        )
-        # Without held-out rows the last epoch is as good a guess as any.
-        if entry.get("held_out_loss", -epoch) < best:
-            best, best_epoch = entry.get("held_out_loss", -epoch), epoch
-            folder.mkdir(parents=True, exist_ok=True)
-            save_lora(model, folder, settings.model, settings.rank, settings.alpha)
-        elif epoch - best_epoch >= settings.patience:
-            break
+        history.append(round(total / len(rows), 4))
+        report(f"epoch {epoch}  loss {history[-1]:.4f}  {seconds:.0f} s")
+    with torch.no_grad():
+        # A small step back to the base model, which has seen far more ways to say something than
+        # our sentences show. It is known as WiSE-FT (Wortsman et al., 2021).
+        for layer in lora_layers(model).values():
+            layer.up *= settings.keep
 
     info = {
         "tinycall": __version__,
@@ -235,16 +162,17 @@ def train(
         "tools": [function.to_json() for function in functions],
         "training": {
             **asdict(settings),
-            "sentences": len(training),
-            "held_out": len(dev),
-            "best_epoch": best_epoch,
+            "epochs": epochs,
+            "sentences": len(rows),
             "seconds": round(time.perf_counter() - started, 1),
             "device": torch.cuda.get_device_name() if model.device.type == "cuda" else "cpu",
-            "history": history,
+            "loss": history,
         },
     }
     if model.device.type == "cuda":
         info["training"]["peak_memory_mb"] = torch.cuda.max_memory_reserved() // 2**20
+    folder.mkdir(parents=True, exist_ok=True)
+    save_lora(model, folder, settings.model, settings.rank, settings.alpha)
     text = json.dumps(info, indent=1, ensure_ascii=False) + "\n"
     (folder / "tinycall.json").write_text(text, encoding="utf-8")
     return info
@@ -264,16 +192,5 @@ def make_batches(examples: Sequence[Example], size: int, rng: random.Random) -> 
 
 
 def pace(done: float) -> float:
-    """The learning rate over the training: up during the first 5 %, then slowly down."""
-    return min(done / 0.05, 1 - 0.9 * done)
-
-
-@torch.no_grad()
-def evaluate(model: Any, examples: Sequence[Example], size: int, pad: int) -> float:
-    """The loss per token of the answers."""
-    total = count = 0.0
-    for start in range(0, len(examples), size):
-        ids, labels = make_batch(examples[start : start + size], pad, model.device)
-        total += answer_loss(model, ids, labels).item()
-        count += int((labels != IGNORE).sum())
-    return total / count
+    """The learning rate over the training: up during the first 5 %, then slowly down to nothing."""
+    return min(done / 0.05, 1 - done)

@@ -76,7 +76,7 @@ def project(tokenizer, tmp_path_factory):
     tiny.make_model(tokenizer).save_pretrained(folder / "base")
     tokenizer.save_pretrained(folder / "base")
     command = ["train", folder / "toy.py", "--model", folder / "base", "--device", "cpu"]
-    command += ["--epochs", 70, "--learning-rate", 0.005]
+    command += ["--epochs", 110, "--learning-rate", 0.005]
     assert main([str(word) for word in command]) == 0
     return folder
 

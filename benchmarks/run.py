@@ -95,7 +95,7 @@ def make_arm(tokenizer, functions, syntax: Syntax, constrained: bool, jump: bool
 
 
 def measure(model, prompt: Prompt, arm: Arm, tests: dict[str, list[Row]]) -> dict[str, list]:
-    batch = Batch(model, prompt.before, rows=8 if len(prompt.before) > 100 else 32)
+    batch = Batch(model, prompt.before, rows=16 if len(prompt.before) > 100 else 32)
     return {
         name: answer_all(batch, [arm(row.request) for row in rows]) for name, rows in tests.items()
     }

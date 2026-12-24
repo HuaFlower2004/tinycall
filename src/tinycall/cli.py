@@ -320,8 +320,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = command("train", train, "fine-tune a small model on the sentences")
     sub.add_argument("--data", type=Path, help="default: app.data.jsonl next to app.py")
     sub.add_argument("--model", default=BASE, help="base model from Hugging Face (%(default)s)")
-    sub.add_argument("--epochs", type=int, help="at most this many (8, or more for few sentences)")
-    sub.add_argument("--learning-rate", type=float, default=5e-4)
+    sub.add_argument("--epochs", type=int, help="default: 8, or more if there are few sentences")
+    sub.add_argument("--learning-rate", type=float, default=1e-3)
     sub.add_argument("--examples", type=int, help="use only the first N training sentences")
     sub.add_argument("--seed", type=int, default=0)
     sub.add_argument("--device", help="cuda or cpu (cuda if there is one)")
@@ -370,6 +370,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     except (ValueError, OSError, TeacherError) as error:
         say(f"tinycall: {error}")
+        return 1
+    except RuntimeError as error:
+        if type(error).__name__ != "OutOfMemoryError":  # torch may not even be loaded
+            raise
+        say(
+            "tinycall: the GPU has not enough free memory. "
+            "Close other programs that use it, or add --device cpu"
+        )
         return 1
     return 0
 
