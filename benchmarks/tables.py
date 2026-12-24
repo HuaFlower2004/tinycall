@@ -183,14 +183,11 @@ def every_test() -> list[tuple[str, str]]:
 
 
 def curve(words: dict[str, str]) -> str:
-    """Exact answers by the number of training sentences: the mean of the runs, and all of them."""
+    """Exact answers by the number of training sentences."""
     rows = []
     for name, test in every_test():
-        cells = []
-        for size in SIZES:
-            shares = [r.exact.share * 100 for r in runs(name, test, size)]
-            spread = ", ".join(f"{share:.0f}" for share in shares)
-            cells.append(f"{statistics.mean(shares):.0f}% ({spread})" if shares else words["none"])
+        rates = [[report.exact for report in runs(name, test, size)] for size in SIZES]
+        cells = [percent(mean(found) if found else None, words) for found in rates]
         rows.append([f"{name}, {words[test]}", *cells])
     return table([words["sentences"], *SIZES], rows)
 
@@ -210,28 +207,34 @@ def templates(words: dict[str, str]) -> str:
     return table(["", "templates", "Claude Haiku as teacher"], rows)
 
 
+@cache
+def judged(test: str) -> list[tuple[float, bool]]:
+    """The confidence of every answer of tinycall, and whether the answer was right."""
+    found = []
+    for name in SETS:
+        asked, arm = tests_of(name)[1].get(test), ARMS["tinycall"]
+        both = zip(answers(name, test, *arm), reports(name, test, *arm), strict=True)
+        for run, report in both:
+            wrong = {id(row) for _, row, _ in report.failures}
+            for row, answer in zip(asked, run, strict=True):
+                found.append((answer["confidence"], id(row) not in wrong))
+    return found
+
+
+def trusted(test: str, limit: float) -> tuple[str, str]:
+    """How many requests are answered at this limit, and how many of these answers are right."""
+    kept = [right for sure, right in judged(test) if sure >= limit]
+    if not kept:
+        return ENGLISH["none"], ENGLISH["none"]
+    return f"{len(kept) / len(judged(test)):.0%}", f"{statistics.mean(kept):.0%}"
+
+
 def confidence(words: dict[str, str]) -> str:
-    """How many requests are answered above a limit, and how many of these answers are right."""
     limits = [0, 0.5, 0.8, 0.9, 0.95, 0.99]
-    rows = []
-    for test in TESTS:
-        found = []  # confidence and correctness of every answer
-        for name in SETS:
-            asked = tests_of(name)[1].get(test)
-            for run, report in zip(
-                answers(name, test, *ARMS["tinycall"]),
-                reports(name, test, *ARMS["tinycall"]),
-                strict=True,
-            ):
-                wrong = {id(row) for _, row, _ in report.failures}
-                for row, answer in zip(asked, run, strict=True):
-                    found.append((answer["confidence"], id(row) not in wrong))
-        cells = []
-        for limit in limits:
-            kept = [right for sure, right in found if sure >= limit]
-            share = f"{len(kept) / len(found):.0%}" if found else "?"
-            cells.append(f"{share}, {statistics.mean(kept):.0%} right" if kept else "none")
-        rows.append([words[test], *cells])
+    rows = [
+        [words[test], *("{}, {} right".format(*trusted(test, limit)) for limit in limits)]
+        for test in TESTS
+    ]
     return table(["confidence at least", *(f"{limit:g}" for limit in limits)], rows)
 
 
@@ -252,19 +255,24 @@ def training(words: dict[str, str]) -> str:
 
 
 def mistakes(words: dict[str, str]) -> str:
-    """What goes wrong, by kind, in the first run."""
-    counts: dict[str, Counter[str]] = {}
+    """What goes wrong, by kind, with the shortest request of each kind as an example."""
+    found: dict[str, list[tuple[str, Row, list | None]]] = {}
     totals: Counter[str] = Counter()
     for test in TESTS:
         for name in SETS:
-            if test in tests_of(name)[1]:
-                for report in reports(name, test, "{set}-all-seed0.json", "grammar"):
-                    totals[test] += report.exact.total
-                    for kind, count in report.mistakes.items():
-                        counts.setdefault(kind, Counter())[test] += count
-    head = ["", *(f"{words[test]} ({totals[test]})" for test in TESTS)]
-    order = sorted(counts, key=lambda kind: -sum(counts[kind].values()))
-    return table(head, [[kind, *(str(counts[kind][test]) for test in TESTS)] for kind in order])
+            for report in reports(name, test, "{set}-all-seed0.json", "grammar"):
+                totals[test] += report.exact.total
+                for kind, row, answer in report.failures:
+                    found.setdefault(kind, []).append((test, row, answer))
+    rows = []
+    for kind, failures in sorted(found.items(), key=lambda item: -len(item[1])):
+        counts = Counter(test for test, _, _ in failures)
+        # An English one if there is one, because most readers know English.
+        order = [(not row.request.isascii(), len(row.request)) for _, row, _ in failures]
+        _, row, answer = failures[order.index(min(order))]
+        example = f'{kind}<br>"{cell(row.request)}" gave {code(answer)}'
+        rows.append([example, *(str(counts[test]) for test in TESTS)])
+    return table(["", *(f"{words[test]} ({totals[test]})" for test in TESTS)], rows)
 
 
 def speed(words: dict[str, str]) -> str:
@@ -335,6 +343,22 @@ def number(what: str, which: str) -> str:
     if what in TESTS:
         names = [name for name in SETS if what in tests_of(name)[1]]
         return percent(pooled(names, what, which), ENGLISH, interval=False)
+    if what == "false":
+        found = [pooled([name], test, which, "false_calls") for name, test in every_test()]
+        rates = [rate for rate in found if rate]
+        total = Rate(sum(rate.hits for rate in rates), sum(rate.total for rate in rates))
+        return percent(total, ENGLISH, interval=False)
+    if what in ("answered", "trusted"):  # with --min-confidence 0.9
+        return trusted(which, 0.9)[what == "trusted"]
+    if what == "tokens":
+        return tokens(which) or ENGLISH["none"]
+    if what in ("cuda", "cpu"):  # the median time for one request in milliseconds
+        found = json.loads((RESULTS / f"speed-home-{what}.json").read_text(encoding="utf-8"))
+        cold, warm = (
+            found["untrained, grammar" + more]["median_ms"] for more in (", nothing cached", "")
+        )
+        value = cold - warm if which == "descriptions" else found["trained, grammar"]["median_ms"]
+        return f"{value:,.0f}"
     if what == "training":
         infos = [
             json.loads(path.read_text(encoding="utf-8"))["training"]

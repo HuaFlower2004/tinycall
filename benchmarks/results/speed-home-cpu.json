@@ -1,0 +1,11 @@
+{
+"device": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+"threads": 8,
+"requests": 20,
+"untrained, grammar": {"median_ms": 1439.7, "p90_ms": 3184.7, "passes": 4.9, "tokens": 933.8},
+"untrained, free": {"median_ms": 6323.0, "p90_ms": 8433.9, "passes": 23.3, "tokens": 942.1},
+"untrained, grammar, nothing cached": {"median_ms": 7046.7, "p90_ms": 8272.2, "passes": 4.9, "tokens": 933.8},
+"trained, grammar": {"median_ms": 1571.2, "p90_ms": 2057.6, "passes": 7.7, "tokens": 33.4},
+"trained, grammar, no jumps": {"median_ms": 2600.8, "p90_ms": 3376.5, "passes": 12.8, "tokens": 33.4},
+"trained, free": {"median_ms": 2606.9, "p90_ms": 3295.2, "passes": 12.7, "tokens": 33.3}
+}

@@ -14,14 +14,18 @@ Many apps need a language model for one thing only: to find out which of a dozen
 sentence asks for. tinycall fine-tunes a model with 0.6 billion parameters on exactly your functions.
 It runs on your own machine without a network, and its answer is always a valid call.
 
-**How often is it the right call?** @HEADLINE@
+**How often is it the right call?** On 158 requests that real people once made to a voice assistant, it
+is right in 74%<!-- people tinycall --> of the cases. The same model before training is right in
+66%<!-- people base_grammar -->, and Claude Haiku in 97%<!-- people haiku -->; both need the descriptions of all functions in
+their prompt. On requests that were written to test these functions, training makes a larger difference:
+87%<!-- author tinycall --> instead of 32%<!-- author base_grammar -->. [All results](#results)
 
 ## Quick start
 
 ```sh
 pip install tinycall
 tinycall example               # writes home.py, a smart home, and 2,000 sentences for it
-tinycall train home.py         # @TRAIN_TIME@
+tinycall train home.py         # a few minutes on a GPU
 tinycall run home.py "it's pitch black in the kitchen"
 ```
 
@@ -81,6 +85,19 @@ answer.confidence      # 0 to 1
 An answer is a list, because "lights off and play some jazz" are two calls. It is empty if no function
 fits. If somebody leaves out something you need, the call says so: `answer[0].missing == ["at"]`.
 
+`tinycall export app.py` merges the adapter into the base model and saves an ordinary folder that
+transformers can load. The converter of [llama.cpp](https://github.com/ggml-org/llama.cpp) makes a GGUF
+file out of it, without a compiler:
+
+```sh
+pip install gguf sentencepiece
+python llama.cpp/convert_hf_to_gguf.py app.merged --outfile app.gguf --outtype q8_0    # 640 MB
+llama-server -m app.gguf       # and "chat_template_kwargs": {"enable_thinking": false} in each request
+```
+
+There the answer is plain text such as `set_light(room="hall", on=False)`, and nothing checks it. The part
+that allows only valid calls stays behind in tinycall.
+
 Supported types: `str`, `int`, `float`, `bool`, `Literal`, `Enum`, `date`, `time`, lists of these (without
 dates and times), optional arguments, and ranges as in `Annotated[int, range(0, 101)]`.
 
@@ -91,9 +108,9 @@ dates and times), optional arguments, and ranges as in `Annotated[int, range(0, 
    the teacher sees only the sentence and has to find the call. The sentence is kept if both calls are
    the same. Some requests leave out a required argument on purpose, and some ask for
    things that no function can do.
-2. **Training.** A LoRA adapter for Qwen3-0.6B, in [one readable file](src/tinycall/train.py). The
-   model sees the request alone and learns to write the call. It never needs the descriptions of the
-   functions in its prompt.
+2. **Training.** A LoRA adapter for Qwen3-0.6B, in two short files
+   ([train.py](src/tinycall/train.py), [vary.py](src/tinycall/vary.py)). The model sees the request alone
+   and learns to write the call. It never needs the descriptions of the functions in its prompt.
 3. **Decoding.** Your signatures become an automaton over the tokens of the model. At every step the
    model can only choose among tokens that lead to a valid call. Where there is only one, it does not
    run at all. Free text can only be copied from the request, so quotes and names arrive exactly, and
@@ -106,16 +123,37 @@ Three sets of functions: a smart home (8), git (12) and a support desk with many
 Exactly right means the right function and all arguments. In brackets the 95 % interval.
 
 <!-- table: arms -->
+|  | real people<br>(158 requests) | written one by one<br>(248 requests) | written by another prompt<br>(755 requests) | tokens per request |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3-0.6B, functions in the prompt | 65% (57 to 72) | 32% (27 to 38) | 45% (41 to 48) | 1,131 |
+| the same, only valid calls allowed | 66% (59 to 73) | 32% (27 to 38) | 44% (41 to 48) | 1,119 |
+| trained on your functions | 73% (66 to 80) | 85% (80 to 89) | 70% (66 to 73) | 29 |
+| **tinycall**: trained, only valid calls allowed | 74% (67 to 80) | 87% (82 to 91) | 72% (68 to 75) | 29 |
+| Claude Haiku, functions in the prompt | 97% (93 to 99) | 100% (98 to 100) | 96% (94 to 97) | not measured |
 <!-- end -->
 
-@READING@
+- **Training is what helps.** Allowing only valid calls changes little by itself, before training and
+  after it. It is there for safety and speed: no answer is ever broken, and where only one token is
+  possible, the model does not run.
+- **It knows when it is unsure.** With `--min-confidence 0.9` it answers 66%<!-- answered people --> of the
+  requests by real people itself, and 91%<!-- trusted people --> of these answers are right. The rest can go to a
+  bigger model (`--fallback`) or back to the user.
+- **Real people are harder than a teacher.** "Lower the intensity of light" switches the light off, and "please
+  turn on my balcony lights" lights the bathroom, because this home has no balcony.
+- **A large model is better,** if you can use one.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/curve-dark.svg">
   <img src="docs/assets/curve-light.svg" alt="Share of exactly right answers by the number of training sentences, for the three sets of functions" width="860">
 </picture>
 
-@COST@
+One request takes 780<!-- cuda tinycall --> ms on the GPU of a laptop (RTX 4060, 8 GB) and
+1,571<!-- cpu tinycall --> ms on 8 cores of its processor (Ryzen 9 7945HX). These are medians, and other programs
+were busy on that laptop, so expect less on yours. tinycall reads and writes 29<!-- tokens tinycall --> tokens per
+request instead of 1,119<!-- tokens base_grammar -->, because nobody has to tell it what the functions do. Reading the
+descriptions costs the untrained model 46<!-- cuda descriptions --> ms on the GPU, which hardly matters, and
+5,607<!-- cpu descriptions --> ms on the processor, which does. Training on the 2,000 sentences of a set took
+6<!-- training minutes --> minutes and 6.3<!-- training gigabytes --> GB of GPU memory.
 
 [benchmarks/README.md](benchmarks/README.md) tells how the requests were made, has all other numbers,
 and the commands to measure them again. [benchmarks/FAILURES.md](benchmarks/FAILURES.md) lists every
@@ -141,7 +179,20 @@ that only copies.
 
 ## Limitations
 
-@LIMITS@
+- **It has not met your users.** Its training sentences are written by a model, and real people put things
+  differently. That is the first number on this page, and it was only measured for the smart home. Add
+  what your users really say to the data file.
+- **It sometimes acts when it should not.** If no function fits, it still makes a call in
+  20%<!-- false tinycall --> of the cases, more often than before training (11%<!-- false base_grammar -->). Use
+  `--min-confidence`, and ask back before anything that cannot be undone.
+- **It copies text and never writes any.** An argument cannot be a summary, a translation or a corrected
+  spelling of what was said.
+- **It has no memory.** Every request is on its own, so "turn it off again" means nothing to it.
+- **It knows only the functions it was trained on.** After a change of a signature it has to be trained again.
+- **Most tests were not written by people.** 158 requests are from people; 1,003 were written by Claude, and
+  no second person has checked the labels.
+- **One base model, one laptop, one training per number.** Other base models with the same layers may
+  work (`--model`), but nobody has tried. The time to train without a GPU was not measured.
 
 ## Contributing
 

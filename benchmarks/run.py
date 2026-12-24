@@ -186,7 +186,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("what", choices=["curve", "base", "teacher"])
     parser.add_argument("--sets", default=",".join(SETS))
-    parser.add_argument("--seeds", default="0,1,2")
+    parser.add_argument("--seeds", default="0", help="for example 0,1,2")
     parser.add_argument("--sizes", default="all,50,200,800,templates")
     parser.add_argument("--minutes", type=float, default=1e6, help="start nothing new after this")
     args = parser.parse_args()

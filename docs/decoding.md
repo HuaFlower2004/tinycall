@@ -72,7 +72,7 @@ data, and the automaton allows nothing else. This also covers what the text itse
 - an argument that is needed but was not said is written as `...`;
 - if no function fits, the answer ends before it begins.
 
-Because of this, the probability of an answer is simply the product of the decisions on the way.
+Because of this, the probability of an answer is the product of the decisions on the way.
 Tokens that are not allowed are left out before the probabilities are computed, so the probabilities
 of all valid answers add up to one. That product is the `confidence` of an answer.
 

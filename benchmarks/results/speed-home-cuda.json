@@ -1,0 +1,11 @@
+{
+"device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+"threads": 16,
+"requests": 50,
+"untrained, grammar": {"median_ms": 563.4, "p90_ms": 1282.6, "passes": 4.9, "tokens": 933.8},
+"untrained, free": {"median_ms": 2826.9, "p90_ms": 3621.1, "passes": 23.3, "tokens": 942.1},
+"untrained, grammar, nothing cached": {"median_ms": 609.7, "p90_ms": 1313.1, "passes": 4.9, "tokens": 933.8},
+"trained, grammar": {"median_ms": 779.9, "p90_ms": 1131.8, "passes": 6.9, "tokens": 30.8},
+"trained, grammar, no jumps": {"median_ms": 1354.4, "p90_ms": 1949.9, "passes": 11.6, "tokens": 30.8},
+"trained, free": {"median_ms": 1123.4, "p90_ms": 1600.5, "passes": 11.5, "tokens": 30.8}
+}
