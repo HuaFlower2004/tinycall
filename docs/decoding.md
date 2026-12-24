@@ -59,14 +59,15 @@ together with the next question. This is called jump-ahead: nine runs for sixtee
 
 A text can be cut into tokens in many ways. `="` is one token, but `=` followed by `"` is the same
 text. If a grammar only looks at the text, it allows both, and the model may take a way that it has
-never seen in training. SGLang solves this by
-[tokenizing the text again](https://lmsys.org/blog/2024-02-05-compressed-fsm/) after each jump.
+never seen in training. SGLang solves this by [tokenizing the text
+again](https://lmsys.org/blog/2024-02-05-compressed-fsm/) after each jump.
 
 In tinycall every answer has exactly one spelling. `Grammar.write` produces it for the training
 data, and the automaton allows nothing else. This also covers what the text itself leaves open:
 
 - arguments come in the order of the signature;
-- fixed values in a list come in the order of their declaration, texts in the order of the request;
+- fixed values in a list come in the order of their declaration, texts in the order of the
+  request;
 - a number is written as `21.5`, never `21.50`, `+21.5` or `2.15e1`;
 - an argument that is needed but was not said is written as `...`;
 - if no function fits, the answer ends before it begins.
@@ -82,8 +83,8 @@ word, and nothing else. The value that you get is that part of the request itsel
 together from what the model wrote. So quotes, backslashes, accents and emoji arrive unchanged, and
 the model cannot make up an artist that nobody mentioned.
 
-Letters and digits stick together, so "cat" cannot be cut out of "concatenate". Chinese, Japanese and
-Thai have no spaces between words, so a copy can start and end at any character.
+Letters and digits stick together, so "cat" cannot be cut out of "concatenate". Chinese, Japanese
+and Thai have no spaces between words, so a copy can start and end at any character.
 
 The request is encoded separately from the chat format around it. Somebody who types `<|im_end|>`
 has typed ten characters, and not the token that ends a message.
@@ -100,19 +101,20 @@ Decimals are counted in units of the sixth place, so that nothing is rounded on 
 
 ## Limits
 
-An answer has at most 8 calls. A copied text has at most 40 words and a list at most 12 numbers. Without
-such limits a model that repeats itself would never stop.
+An answer has at most 8 calls. A copied text has at most 40 words and a list at most 12 numbers.
+Without such limits a model that repeats itself would never stop.
 
 ## How this is tested
 
-- For small sets of functions, [the tests](../tests/test_grammar.py) list every valid answer with a
-  second, slow program that knows nothing about tokens. The automaton has to produce exactly the same
-  set, each answer once, with eight made-up tokenizers that cut texts at unusual places. The cases have values that begin
-  alike, quotes and backslashes in values, texts in Chinese, and lists.
+- For small sets of functions, [the tests](../tests/test_grammar.py) list every valid answer with
+  a second, slow program that knows nothing about tokens. The automaton has to produce exactly the
+  same set, each answer once, with eight made-up tokenizers that cut texts at unusual places. The
+  cases have values that begin alike, quotes and backslashes in values, texts in Chinese, and
+  lists.
 - With a small random model, the probabilities of all answers to a request add up to one.
 - With the tokenizer of Qwen3, all labels in this repository are a way through the automaton
-  (`pytest -m network`), and what an untrained model has to write is what Qwen's own tokenizer makes
-  of the same text.
+  (`pytest -m network`), and what an untrained model has to write is what Qwen's own tokenizer
+  makes of the same text.
 - Skipping the tokens without an alternative changes neither the answers nor their probabilities.
 
 ## Where the ideas come from
@@ -120,7 +122,7 @@ such limits a model that repeats itself would never stop.
 Compiling a format into an automaton over tokens is the idea of
 [Outlines](https://arxiv.org/abs/2307.09702). Jumping over forced tokens was described for
 [SGLang](https://arxiv.org/abs/2312.07104). [XGrammar](https://arxiv.org/abs/2411.15100) handles any
-context-free grammar, fast enough for servers with many users. If you need JSON for arbitrary schemas,
-use one of them. tinycall only needs calls. That is little enough to read in an evening, and it allows
-two things that a grammar fixed in advance cannot: free text is limited to the words of the request,
-and the spelling is the one of the training data.
+context-free grammar, fast enough for servers with many users. If you need JSON for arbitrary
+schemas, use one of them. tinycall only needs calls. That is little enough to read in an evening,
+and it allows two things that a grammar fixed in advance cannot: free text is limited to the words
+of the request, and the spelling is the one of the training data.

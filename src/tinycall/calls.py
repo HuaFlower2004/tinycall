@@ -12,6 +12,7 @@ from typing import Any
 
 from tinycall import dates
 from tinycall.schema import Date, Function, ListOf, Text
+from tinycall.words import stands_in
 
 NO_CALL = "no_call"
 
@@ -126,8 +127,9 @@ def problem(
                 return f"{call.name}: {name} should be {param.type}, not {value!r}"
             elif isinstance(param.type, Text) or param.type == ListOf(Text()):
                 for text in value if isinstance(value, list) else [value]:
-                    if request is not None and text not in request:
-                        return f"{call.name}: {name} is {text!r}, which is not in the request"
+                    if request is not None and not stands_in(text, request):
+                        only = "only a part of a word" if text in request else "not"
+                        return f"{call.name}: {name} is {text!r}, which is {only} in the request"
         for param in function.params:
             if param.required and param.name not in call.given:
                 return f"{call.name} needs {param.name}; write {param.name}=... if nobody said it"

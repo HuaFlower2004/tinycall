@@ -4,6 +4,7 @@ import re
 
 import pytest
 import torch
+from conftest import EXAMPLES, ROOT
 from safetensors.torch import load_file
 from tiny import FUNCTIONS, make_model, make_rows
 
@@ -11,16 +12,18 @@ from tinycall import load
 from tinycall.caller import Caller
 from tinycall.calls import Call, read, write
 from tinycall.data import Row, wording
+from tinycall.data import load as load_rows
 from tinycall.decode import Runner, choose, choose_freely, decode
 from tinycall.evaluate import score
 from tinycall.grammar import Grammar
 from tinycall.model import Prompt, add_lora, lora_layers, merge_lora
-from tinycall.schema import SchemaError, from_python
+from tinycall.schema import SchemaError, from_python, load_functions
 from tinycall.train import (
     IGNORE,
     Settings,
     Swapper,
     answer_loss,
+    check,
     make_batch,
     make_example,
     split_off_dev,
@@ -200,7 +203,19 @@ def test_an_impossible_label_is_refused(tokenizer):
     with pytest.raises(
         ValueError, match=r"play\(music='Abba'\) is not a possible answer to 'play Queen'"
     ):
-        make_example(row, Prompt(tokenizer), Grammar(FUNCTIONS, tokenizer))
+        check(row, Grammar(FUNCTIONS, tokenizer))
+
+
+@pytest.mark.parametrize("name", EXAMPLES)
+def test_sentences_with_swapped_names_are_still_possible(name, tokenizer):
+    functions = load_functions(ROOT / "examples" / f"{name}.py")
+    rows = load_rows(ROOT / "examples" / f"{name}.data.jsonl", functions)
+    swap, grammar = Swapper(rows, functions, random.Random(0)), Grammar(functions, tokenizer)
+    new = [swap(row, 1.0) for row in rows]
+    changed = [row for row, before in zip(new, rows, strict=True) if row.request != before.request]
+    assert len(changed) > 300
+    for row in changed[:300]:
+        check(row, grammar)
 
 
 def test_swapped_names_change_request_and_call_together():

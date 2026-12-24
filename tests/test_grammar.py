@@ -239,8 +239,8 @@ def test_every_date_the_automaton_allows_exists(tokenizer):
 def test_a_copy_is_exact_even_if_the_tokenizer_is_not(tokenizer):
     decomposed = "play Beyonce\u0301 now"
     assert "Beyonce\u0301" not in tokenizer.decode(tokenizer.encode(decomposed))
-    rules = Grammar([Function("play", (Param("music", Text()),))], tokenizer)
-    answers = [answer for _, answer in paths(rules.start(decomposed)) if len(answer) == 1]
+    rules = Grammar([Function("play", (Param("music", Text()),))], tokenizer, max_calls=1)
+    answers = [answer for _, answer in paths(rules.start(decomposed)) if answer]
     assert "Beyonce\u0301" in [answer[0].given["music"] for answer in answers]
 
 

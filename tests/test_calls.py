@@ -6,7 +6,8 @@ from conftest import EXAMPLES, ROOT
 
 from tinycall import dates
 from tinycall.calls import Call, connect, problem, read, same, write
-from tinycall.schema import from_python, load_functions
+from tinycall.schema import Function, Param, Text, from_python, load_functions
+from tinycall.words import stands_in
 
 HOME = load_functions(ROOT / "examples" / "home.py")
 SUPPORT = load_functions(ROOT / "examples" / "support.py")
@@ -172,3 +173,22 @@ def test_labels_of_the_benchmarks_are_possible_answers(path):
 def test_every_example_has_tests():
     names = {path.name.split(".")[0] for path in (ROOT / "benchmarks" / "tests").glob("*.jsonl")}
     assert names == set(EXAMPLES)
+
+
+@pytest.mark.parametrize(
+    ("text", "request_text", "expected"),
+    [
+        ("cat", "a cat sat", True),
+        ("cat", "concatenate", False),
+        ("cat", "concatenate the cat", True),
+        ("o'clock", "five o'clock", True),
+        ("A-10", "order A-10293", False),
+        ("周杰伦", "播放周杰伦的歌", True),
+        ("Beyonce", "play Beyonce\u0301", False),
+        ("", "anything", False),
+    ],
+)
+def test_only_whole_words_can_be_copied(text, request_text, expected):
+    assert stands_in(text, request_text) is expected
+    rules = [Function("f", (Param("x", Text()),))]
+    assert (problem([Call("f", {"x": text})], rules, request_text) is None) is expected

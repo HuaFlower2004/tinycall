@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import math
 import random
-import re
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, replace
@@ -25,6 +24,7 @@ from tinycall.data import Row, without_twins
 from tinycall.grammar import Grammar, follow
 from tinycall.model import BASE, Prompt, add_lora, load_base, lora_layers, pick_device, save_lora
 from tinycall.schema import Function, ListOf, Text
+from tinycall.words import stands_in
 
 IGNORE = -100  # the label of tokens that are not part of the loss
 MOST_TOKENS = 1024  # in one batch; this bounds the memory
@@ -54,12 +54,14 @@ class Example:
         return len(self.prompt) + len(self.answer)
 
 
-def make_example(row: Row, prompt: Prompt, grammar: Grammar) -> Example:
-    """The tokens of one row. The answer has to be a way through the automaton."""
-    answer = grammar.write(row.calls)
-    if follow(grammar.start(row.request), answer) is None:
+def check(row: Row, grammar: Grammar) -> None:
+    """Every answer has to be a way through the automaton, or the model could never give it."""
+    if follow(grammar.start(row.request), grammar.write(row.calls)) is None:
         raise ValueError(f"{write(row.calls)} is not a possible answer to {row.request!r}")
-    return Example(prompt(row.request), answer)
+
+
+def make_example(row: Row, prompt: Prompt, grammar: Grammar) -> Example:
+    return Example(prompt(row.request), grammar.write(row.calls))
 
 
 def make_batch(examples: Sequence[Example], pad: int, device: torch.device) -> tuple[Any, Any]:
@@ -125,9 +127,9 @@ class Swapper:
         request, new = row.request, {}
         for _, name, old in texts:
             other = self.rng.choice(self.pools[name, _is_latin(old)])
-            alone = len(re.findall(re.escape(old), request)) == 1
-            if alone and other not in request and other not in new.values():
-                request, new[old] = request.replace(old, other), other
+            swapped = request.replace(old, other)
+            if request.count(old) == 1 and other not in request and stands_in(other, swapped):
+                request, new[old] = swapped, other
         calls = []
         for call in row.calls:
             given = dict(call.given)
@@ -174,6 +176,8 @@ def train(
     rng = random.Random(settings.seed)
     model, tokenizer = base or load_base(settings.model, pick_device(device))
     prompt, grammar = Prompt(tokenizer), Grammar(functions, tokenizer)
+    for row in rows:
+        check(row, grammar)
     training, held_out = split_off_dev(rows, settings.dev_share, settings.seed)
     dev = [make_example(row, prompt, grammar) for row in held_out]
     swapper = Swapper(training, functions, rng)

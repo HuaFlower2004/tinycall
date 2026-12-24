@@ -1,0 +1,800 @@
+{"request": "厨房的灯打开一下。", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Put on Ella... no wait, Ella Fitzgerald.", "calls": "play(music='Ella Fitzgerald')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "嗯，放那个白噪音，音量调到五吧。", "calls": "play(music='白噪音', volume=5)", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Hit me with some Adele.", "calls": "play(music='Adele')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "The party's dying down. Put on Adele, volume 65.", "calls": "play(music='Adele', volume=65)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "My cat keeps walking across the keyboard. Hall light on please, and kitchen off.", "calls": "set_light(room='hall', on=True); set_light(room='kitchen', on=False)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "Set the brightness to 35 percent.", "calls": "set_light(room=..., on=..., brightness=35)", "split": "test", "note": "English; plain and direct, like most people"}
+{"request": "Um, remind me to pick up prescription at CVS at five in the evening on Monday.", "calls": "remind(what='pick up prescription at CVS', at='17:00', day='monday')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "请播放凤凰传奇 最炫民族风，谢谢。", "calls": "play(music='凤凰传奇 最炫民族风')", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "Mozart, volume 5.", "calls": "play(music='Mozart', volume=5)", "split": "train", "note": "English; as few words as possible"}
+{"request": "Bluegrass, volume 5.", "calls": "play(music='Bluegrass', volume=5)", "split": "train", "note": "English; as few words as possible"}
+{"request": "Can you put something on? The dog has been barking at the mailman all afternoon.", "calls": "play(music=...)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "Way too quiet in here. Nirvana would fix that.", "calls": "play(music='Nirvana')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Seriously, the hall is still dark. Turn the light on!", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "提醒功能怎么用呀？我就问问，先不用设置。", "calls": "no_call", "split": "test", "note": "Chinese; plain and direct, like most people"}
+{"request": "The kitchen light is blinding me. Switch it off and set it to 80 percent.", "calls": "set_light(room='kitchen', on=False, brightness=80)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Ping me at 07:30 to turn off the oven, don't let me burn the house down.", "calls": "remind(what='turn off the oven', at='07:30')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "Um, remind me to renew gym membership at one thirty in the afternoon on friday.", "calls": "remind(what='renew gym membership', at='13:30', day='friday')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "放点，不对，放粤语经典吧。", "calls": "play(music='粤语经典')", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "Could you nudge me about the dinner with the Nguyens on the 20th of May, around quarter to twelve in the morning?", "calls": "remind(what='dinner with the Nguyens', at='11:45', day='05-20')", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "pls paly Tchaikovsky at volume 5", "calls": "play(music='Tchaikovsky', volume=5)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Please play music by The Beatles.", "calls": "play(music='The Beatles')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "The kids are finally asleep, so please play Miles Davis at volume 85.", "calls": "play(music='Miles Davis', volume=85)", "split": "test", "note": "English; first the reason, then the wish"}
+{"request": "厨房的灯太黄了，我想要白色的光。", "calls": "no_call", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "我进厨房就黑漆漆的，什么也看不见。", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "厨房灯又忘关了，烦死了，关掉行不行！", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "卧室的灯是开着的吗？", "calls": "no_call", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Extension! Remind me at 8:30am to email professor re: extension.", "calls": "remind(what='email professor re: extension', at='08:30')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "The lights in the hall have been flickering all morning, ugh.", "calls": "no_call", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Um, could you turn the hall light on, uh, twenty-five percent, and the kitchen light on at eighty percent?", "calls": "set_light(room='hall', on=True, brightness=25); set_light(room='kitchen', on=True, brightness=80)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Hit me with some techno, keep it at volume 25.", "calls": "play(music='techno', volume=25)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "帮我定明天中午的外卖", "calls": "no_call", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "走廊的灯又开着！谁开的啊，关掉！", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "The bedroom is way too dark. Also, Monday at 3:46pm, sunscreen. Don't let me forget.", "calls": "set_light(room='bedroom', on=True); remind(what='sunscreen', at='15:46', day='monday')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "reminde me to renew passport at 1030", "calls": "remind(what='renew passport', at='10:30')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "请问能在晚上九点提醒我看医生复查吗？", "calls": "remind(what='看医生复查', at='21:00')", "split": "train", "note": "Chinese; a polite question"}
+{"request": "放点蓝调，音量调到60", "calls": "play(music='蓝调', volume=60)", "split": "test", "note": "Chinese; plain and direct, like most people"}
+{"request": "Printer's out of ink again. order ink cartridges, 12:30am", "calls": "remind(what='order ink cartridges', at='00:30')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Dinner with the Nguyens, October 4th at 7pm", "calls": "remind(what='Dinner with the Nguyens', at='19:00', day='10-04')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Play Bohemian Rhapsody", "calls": "play(music='Bohemian Rhapsody')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Fridge is empty again, so on Wednesday at 6:35am tell me to buy milk", "calls": "remind(what='buy milk', at='06:35', day='wednesday')", "split": "test", "note": "English; says it in a roundabout way"}
+{"request": "Long day at work. Pink Floyd would fix that.", "calls": "play(music='Pink Floyd')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "能不能帮我开下空跳", "calls": "no_call", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "请问提醒可以设置每周重复吗？", "calls": "no_call", "split": "train", "note": "Chinese; a polite question"}
+{"request": "帮我把等开一下快点", "calls": "set_light(room=..., on=True)", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Thanks, that worked well.", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Remind me to call Dad back at 8am.", "calls": "remind(what='call Dad back', at='08:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "提醒我交物业费，哦不，凌晨两点十五分提醒我", "calls": "remind(what='交物业费', at='02:15')", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "Please remind me to gas up the car on 19 September at 6:30 pm.", "calls": "remind(what='gas up the car', at='18:30', day='09-19')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Can you check my email for anything from Sarah?", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "请问可以放一下张学友的歌吗？音量调到65", "calls": "play(music='张学友', volume=65)", "split": "train", "note": "Chinese; a polite question"}
+{"request": "The bedroom is pitch black. Can't see a thing.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Turn off the oven, at 12:45am.", "calls": "remind(what='Turn off the oven', at='00:45')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Rainy day and the house is too quiet, can we get some Ella Fitzgerald?", "calls": "play(music='Ella Fitzgerald')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "打开走廊的灯", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "嗯，提醒我早上八点四十五还书", "calls": "remind(what='还书', at='08:45')", "split": "test", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Remind me to cancel Netflix trial at 7:45am", "calls": "remind(what='cancel Netflix trial', at='07:45')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Play Stevie Wonder at volume 25", "calls": "play(music='Stevie Wonder', volume=25)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "快放古风 音量调倒40", "calls": "play(music='古风', volume=40)", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "remnid me to return library books in a week", "calls": "remind(what='return library books', at=..., day='+7')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "no reminder needed, already did it", "calls": "no_call", "split": "train", "note": "English; as few words as possible"}
+{"request": "放一下 哦不是 放台湾校园民歌吧", "calls": "play(music='台湾校园民歌')", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "I keep forgetting to ask Dr. Patel about the rash. 9:15pm is when I'd want to be reminded.", "calls": "remind(what='ask Dr. Patel about the rash', at='21:15')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "凌晨4点半 看牙医", "calls": "remind(what='看牙医', at='04:30')", "split": "test", "note": "Chinese; as few words as possible"}
+{"request": "remind me textbook due at 10:30am, my cat is sleeping on the keyboard lol", "calls": "remind(what='textbook due', at='10:30')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "bedroom lights off, play Shake It Off, then Bach", "calls": "set_light(room='bedroom', on=False); play(music='Shake It Off'); play(music='Bach')", "split": "test", "note": "English; as few words as possible"}
+{"request": "um so remind me at seven fifteen in the morning on december sixteenth", "calls": "remind(what=..., at='07:15', day='12-16')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "帮我订个外买 快点", "calls": "no_call", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "I wonder if the hall lights could be a nice shade of purple, like a club vibe.", "calls": "no_call", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "can you turn the heating up to 22?", "calls": "no_call", "split": "test", "note": "English; plain and direct, like most people"}
+{"request": "请将卧室的灯打开，亮度调至百分之四十。", "calls": "set_light(room='bedroom', on=True, brightness=40)", "split": "test", "note": "Chinese; a complete, formal sentence"}
+{"request": "pick up prescription at CVS, 12:15am July 16", "calls": "remind(what='pick up prescription at CVS', at='00:15', day='07-16')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Play Stevie Wonder.", "calls": "play(music='Stevie Wonder')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Good afternoon. Could you please book a table for two at an Italian restaurant for Saturday evening?", "calls": "no_call", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Would you mind putting on some bluegrass for me?", "calls": "play(music='bluegrass')", "split": "train", "note": "English; a polite question"}
+{"request": "厨房的灯还亮着呢。", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "放一下我昨天录的那段语音备忘。", "calls": "no_call", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Smells Like Teen Spirit, please, the Nirvana one.", "calls": "play(music='Smells Like Teen Spirit')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "请问可以把厨房的灯关掉吗？", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "Chinese; a polite question"}
+{"request": "Can you turn the heating up, no wait, down to nineteen degrees in the bedroom?", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "It's freezing in here and I can't read my book. Could you turn the bedroom light on?", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "The kitchen light went off by itself again, I didn't ask for that.", "calls": "no_call", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "我老是忘了看看那个视频，下午两点四十五。", "calls": "remind(what='看看那个视频', at='14:45')", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "My Friday playlist disappeared from my account again.", "calls": "no_call", "split": "test", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "I've had a cold since Tuesday. Could you turn the heating down a bit?", "calls": "no_call", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "玄关那边黑漆漆的，我都不敢进去了。", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "卧室的灯一直亮着，晃得我睡不着。", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Ugh, kitchen light off. And death metal, now.", "calls": "set_light(room='kitchen', on=False); play(music='death metal')", "split": "test", "note": "English; annoyed or impatient"}
+{"request": "It's so dark in the kitchen I can barely see the counter. Is there a way to get some light in there?", "calls": "set_light(room='kitchen', on=True)", "split": "test", "note": "English; says it in a roundabout way"}
+{"request": "The basement drain's looking dry again. Can you remind me to water the basement drain?", "calls": "remind(what='water the basement drain', at=...)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Would you please switch off the kitchen lights?", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Um, can you play some Nirvana?", "calls": "play(music='Nirvana')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Remind me renew passport 04:00 and 14:15.", "calls": "remind(what='renew passport', at='04:00'); remind(what='renew passport', at='14:15')", "split": "test", "note": "English; as few words as possible"}
+{"request": "嗯，五天后早上七点提醒我续租。", "calls": "remind(what='续租', at='07:00', day='+5')", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Um, could you put on some lo-fi?", "calls": "play(music='lo-fi')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Um, thanks, that's all I needed, you're really helpful.", "calls": "no_call", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Turn the kitchen light on.", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Kitchen lights on.", "calls": "set_light(room='kitchen', on=True)", "split": "test", "note": "English; the most important word comes first"}
+{"request": "我刚买了双新鞋子，放点京剧吧。", "calls": "play(music='京剧')", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "嗯，十一月二十号下午两点半提醒我换机油吧。", "calls": "remind(what='换机油', at='14:30', day='11-20')", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Bedroom light off.", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; as few words as possible"}
+{"request": "My cat knocked over the plant again. Play Beyoncé at volume 65, and remind me to order ink cartridges at 2pm.", "calls": "play(music='Beyoncé', volume=65); remind(what='order ink cartridges', at='14:00')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "家里有点冷清，放一下Coldplay Yellow，音量55。然后再放晴天。", "calls": "play(music='Coldplay Yellow', volume=55); play(music='晴天')", "split": "test", "note": "Chinese; first the reason, then the wish"}
+{"request": "我老是忘记打卡，提醒我一下吧。", "calls": "remind(what='打卡', at=...)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "奶奶好几天没听到我的声音了。晚上八点提醒我给奶奶打电话吧。", "calls": "remind(what='给奶奶打电话', at='20:00')", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "Could you please turn the thermostat up a little? It's freezing in here.", "calls": "no_call", "split": "test", "note": "English; a polite question"}
+{"request": "remind me to pick up dry cleaning at 5pm... no wait, 6 in the morning", "calls": "remind(what='pick up dry cleaning', at='06:00')", "split": "test", "note": "English; corrects themselves halfway through"}
+{"request": "hey can you play some joni mitchell, I'm wearing my green socks today", "calls": "play(music='joni mitchell')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "谢谢你啊，昨天很好用。", "calls": "no_call", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "可以放一下 Metal 吗？音量开到10，谢谢。", "calls": "play(music='Metal', volume=10)", "split": "train", "note": "Chinese; a polite question"}
+{"request": "嗯，十一月二十三号早上十点提醒我发工资条", "calls": "remind(what='发工资条', at='10:00', day='11-23')", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "turn on the hall light", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "走廊的灯是不是还亮着呢？", "calls": "no_call", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Volume 80.", "calls": "play(music=..., volume=80)", "split": "train", "note": "English; as few words as possible"}
+{"request": "bedrom lights off", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "do I have a reminder set for tomorrow? my cat is named Biscuit btw", "calls": "no_call", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "remind me to return library books at 4 am... no 3:40 am", "calls": "remind(what='return library books', at='03:40')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "能不能放一下朴树 平凡之路啊", "calls": "play(music='朴树 平凡之路')", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "I've been up since five with a headache so forgive me, but thanks for yesterday", "calls": "no_call", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "my sister is visiting and her shoes are muddy, anyway put on some k-pop", "calls": "play(music='k-pop')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "Kitchen light off.", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; as few words as possible"}
+{"request": "wondering why the kitchen is still lit, is that normal?", "calls": "no_call", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "提醒 之前我定的那个还在不在？", "calls": "no_call", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "it's pitch black in the hall right now, could you do something about that?", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "I keep forgetting things at the shop, so could you remind me to buy milk at 11:00?", "calls": "remind(what='buy milk', at='11:00')", "split": "test", "note": "English; first the reason, then the wish"}
+{"request": "My presentation is tomorrow morning and I still haven't looked at the deck, so please remind me to review Q3 slides at 06:50 tomorrow. Also, turn off the kitchen light.", "calls": "remind(what='review Q3 slides', at='06:50', day='+1'); set_light(room='kitchen', on=False)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Play something, please.", "calls": "play(music=...)", "split": "test", "note": "English; the most important word comes first"}
+{"request": "The house is really quiet. Could you play some classical piano?", "calls": "play(music='classical piano')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Play Radiohead.", "calls": "play(music='Radiohead')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Nudge me to hydrate at 16:00 on Wednesday, I'm gonna be parched by then.", "calls": "remind(what='hydrate', at='16:00', day='wednesday')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "把厨房灯关掉……哦不对，开着吧，亮度调到80%。", "calls": "set_light(room='kitchen', on=True, brightness=80)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "玄关那边的灯好像没必要一直亮着，是不是可以关了？", "calls": "set_light(room='hall', on=False)", "split": "test", "note": "Chinese; says it in a roundabout way"}
+{"request": "饿得前胸贴后背了，帮我点份外卖呗。", "calls": "no_call", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "Um, can you play some polka, and then, um, rain sounds after that?", "calls": "play(music='polka'); play(music='rain sounds')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Bedroom light on please.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "客厅窗帘老是开着，我想让它闭合起来。", "calls": "no_call", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Um, can you remind me to vote early at ten in the morning, and also at five to nine at night?", "calls": "remind(what='vote early', at='10:00'); remind(what='vote early', at='20:55')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Remind me to chill out at 09:10.", "calls": "remind(what='chill out', at='09:10')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "It's getting dark and I can't see the counter. Kitchen light on, please.", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "黑灯瞎火的，赶紧给我把灯打开吧。", "calls": "set_light(room=..., on=True)", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "打开厨房的灯。", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Can you remind me to text Mark about Saturday at 5am in five days? The weather has been awful.", "calls": "remind(what='text Mark about Saturday', at='05:00', day='+5')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "我总是忘了给妈妈打电话，凌晨三点能提醒我一下吗", "calls": "remind(what='给妈妈打电话', at='03:00')", "split": "test", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "email professor re: extension, 7am please", "calls": "remind(what='email professor re: extension', at='07:00')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "今天已经去过超市了，所以别再提醒我买菜了。", "calls": "no_call", "split": "test", "note": "Chinese; first the reason, then the wish"}
+{"request": "hit me with some Mozart, volume at like a quarter", "calls": "play(music='Mozart', volume=25)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "晚8点，面试", "calls": "remind(what='面试', at='20:00')", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "走廊太亮了，把走廊的灯关掉吧", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "Quarter to eleven, ping me.", "calls": "remind(what=..., at='10:45')", "split": "test", "note": "English; the most important word comes first"}
+{"request": "走廊灯开着吗？", "calls": "no_call", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "我总是忘了吃维生素，你能提醒我吗", "calls": "remind(what='吃维生素', at=...)", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "今天天气真好，能不能到了公司门口的时候提醒我？", "calls": "no_call", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "yo can u nudge me at 6am to lock the back door", "calls": "remind(what='lock the back door', at='06:00')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "my gym card is about to lapse, could you poke me at 10:45 on January 28 2027 to renew gym membership?", "calls": "remind(what='renew gym membership', at='10:45', day='2027-01-28')", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "怎么又不能开空调，真烦！", "calls": "no_call", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "remidn me to gas up the car at 735am", "calls": "remind(what='gas up the car', at='07:35')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Could you please remind me to renew gym membership at 00:28?", "calls": "remind(what='renew gym membership', at='00:28')", "split": "train", "note": "English; a polite question"}
+{"request": "play Bohemian Rhapsody at volume 15", "calls": "play(music='Bohemian Rhapsody', volume=15)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "My playlist got wiped, so could you play Thriller and then some Queen?", "calls": "play(music='Thriller'); play(music='Queen')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Defrost chicken, remind me at 22:10.", "calls": "remind(what='Defrost chicken', at='22:10')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Volume 50. Start playing.", "calls": "play(music=..., volume=50)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Feeling like a party from the Caribbean coast. Get some cumbia going at 70 volume.", "calls": "play(music='cumbia', volume=70)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "The bedroom light is blinding. Set it to 25 percent and switch it off.", "calls": "set_light(room='bedroom', on=False, brightness=25)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Nudge me at quarter past seven in the morning so I don't sleep on it: book flights to Denver.", "calls": "remind(what='book flights to Denver', at='07:15')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "I haven't eaten since this morning and I'm starving, can you tell me how to make pancakes?", "calls": "no_call", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "我刚才好像忘了看卧室的灯，现在是亮着的吗？", "calls": "no_call", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "bedroom light off and dim it to 35 pecent", "calls": "set_light(room='bedroom', on=False, brightness=35)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "I'm finally going to read in bed. Bedroom light on and the hall light off please.", "calls": "set_light(room='bedroom', on=True); set_light(room='hall', on=False)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "It's way too quiet in here. I want lo-fi, loud, like 90.", "calls": "play(music='lo-fi', volume=90)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Apple stock price?", "calls": "no_call", "split": "train", "note": "English; as few words as possible"}
+{"request": "关掉卧室的灯，播放许巍 蓝莲花，音量10。厨房的灯打开。", "calls": "set_light(room='bedroom', on=False); play(music='许巍 蓝莲花', volume=10); set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Remind me about Grandma's medication refill at 9pm, wait, no, make that 23:14.", "calls": "remind(what=\"Grandma's medication refill\", at='23:14')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "It's pitch black in the bedroom.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Ugh, why can't I just make the kitchen light blue already? Seriously, change it.", "calls": "no_call", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Stairway to Heaven at 25. Then Nirvana.", "calls": "play(music='Stairway to Heaven', volume=25); play(music='Nirvana')", "split": "train", "note": "English; as few words as possible"}
+{"request": "Could you turn on the hall light at 67 percent, please?", "calls": "set_light(room='hall', on=True, brightness=67)", "split": "train", "note": "English; a polite question"}
+{"request": "I'd like the bedroom dark, but leave it at seventy percent.", "calls": "set_light(room='bedroom', on=False, brightness=70)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "Grandma's medication refill, remind me at 20:30.", "calls": "remind(what=\"Grandma's medication refill\", at='20:30')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Um, yeah, thanks, that's all, bye.", "calls": "no_call", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Please switch on the bedroom light and set its brightness to twenty percent.", "calls": "set_light(room='bedroom', on=True, brightness=20)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Just play Fela Kuti already, come on.", "calls": "play(music='Fela Kuti')", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "I keep forgetting everything lately, so please remind me at 10 pm: Mom's birthday, get card.", "calls": "remind(what=\"Mom's birthday, get card\", at='22:00')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "I keep stubbing my toe in the hall every night, it's pitch black out there.", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "请播放陶喆 普通朋友这首歌，谢谢。", "calls": "play(music='陶喆 普通朋友')", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "I missed my dentist last month, so I'm wondering how the reminders work when I set one a few weeks out?", "calls": "no_call", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "The hallway's a total cave right now, any chance you could get some light going out there?", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "Can you switch on the fan in the bedroom, no, sorry, the heater, the bedroom heater?", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Remind me at 9 am to take out chicken for dinner.", "calls": "remind(what='take out chicken for dinner', at='09:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Remind me at 7 am to bring snacks for soccer, the weather's supposed to be nice too.", "calls": "remind(what='bring snacks for soccer', at='07:00')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "Turn on the porch light please.", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Would you mind switching on the garage light for me?", "calls": "no_call", "split": "train", "note": "English; a polite question"}
+{"request": "Hall on. Bedroom on, 67 percent.", "calls": "set_light(room='hall', on=True); set_light(room='bedroom', on=True, brightness=67)", "split": "train", "note": "English; as few words as possible"}
+{"request": "别把厨房的灯关了，我还要用。", "calls": "no_call", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "最近有点累，想听点温柔的，比如孙燕姿 遇见。", "calls": "play(music='孙燕姿 遇见')", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Thanks.", "calls": "no_call", "split": "test", "note": "English; as few words as possible"}
+{"request": "谢谢你昨天……哦不对，是前天那个事，真的谢谢啊。", "calls": "no_call", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "放点……不对，放Lo-fi吧。", "calls": "play(music='Lo-fi')", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "my cat knocked a mug off the counter again lol, can u put on some reggae", "calls": "play(music='reggae')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "turn on the hall light please", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "My teacher says I'm falling behind. Remind me to practice piano 20 min at 10:00.", "calls": "remind(what='practice piano 20 min', at='10:00')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "remidn me dentist appointment at 515pm", "calls": "remind(what='dentist appointment', at='17:15')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "ugh i literally just need a reminder for july 9th, why is this so hard", "calls": "remind(what=..., at=..., day='07-09')", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "嗯……后天早上七点四十五提醒我交物业费。", "calls": "remind(what='交物业费', at='07:45', day='+2')", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "I keep forgetting about rent, could you ping me to pay rent at quarter to 8 in the morning?", "calls": "remind(what='pay rent', at='07:45')", "split": "test", "note": "English; says it in a roundabout way"}
+{"request": "remidn me lock the back door at 1045 on june 24 2027", "calls": "remind(what='lock the back door', at='10:45', day='2027-06-24')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "kitchen light is blinding me. make it off, and set it to 67 percent so it's nice when it comes back on.", "calls": "set_light(room='kitchen', on=False, brightness=67)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "厨房灯关一下……哦不对，关完再开。", "calls": "set_light(room='kitchen', on=False); set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "麻烦把卧室灯打开。", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "How do I make sourdough bread at home?", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "The hall's really dark and I keep bumping into things. Can you put it on at 15 percent?", "calls": "set_light(room='hall', on=True, brightness=15)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Could you remind me to book flights to Denver at 3pm, and also to vote early at 5:45pm?", "calls": "remind(what='book flights to Denver', at='15:00'); remind(what='vote early', at='17:45')", "split": "train", "note": "English; a polite question"}
+{"request": "Is the kitchen light on right now... wait, the hall one. Never mind, just curious.", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "switch on the bedroom light, thanks", "calls": "set_light(room='bedroom', on=True)", "split": "test", "note": "English; plain and direct, like most people"}
+{"request": "有件事你帮我记着，和女朋友吃饭。", "calls": "remind(what='和女朋友吃饭', at=...)", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Um, can you, like, text my mom at seven thirty tomorrow?", "calls": "no_call", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Ugh, the kitchen light is already off. It should never have gone off like that.", "calls": "no_call", "split": "test", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "我的提醒已经响过了，我昨天就收到了。", "calls": "no_call", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "请问能把厨房的灯关掉吗？", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "Chinese; a polite question"}
+{"request": "Off, please. The lights.", "calls": "set_light(room=..., on=False)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Put on, uh, jazz, no, sorry, reggae.", "calls": "play(music='reggae')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "I always forget to email professor re: extension, Sunday at 08:45 would be better.", "calls": "remind(what='email professor re: extension', at='08:45', day='sunday')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Play Johnny Cash.", "calls": "play(music='Johnny Cash')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "It's way too quiet in here. Hans Zimmer, please.", "calls": "play(music='Hans Zimmer')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Daft Punk is way too quiet for this party, 85 would be better.", "calls": "play(music='Daft Punk', volume=85)", "split": "test", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "The glare is killing my eyes. Kitchen light off, please.", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Kitchen light on, 75 percent.", "calls": "set_light(room='kitchen', on=True, brightness=75)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "I keep meaning to cancel Netflix trial before I get charged, so Tuesday at 01:05.", "calls": "remind(what='cancel Netflix trial', at='01:05', day='tuesday')", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "The guitar in my head is stuck. Stairway to Heaven, please.", "calls": "play(music='Stairway to Heaven')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Please remind me to pick up Jake from practice in three days.", "calls": "remind(what='pick up Jake from practice', at=..., day='+3')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "帮我写一首关于春天的诗。", "calls": "no_call", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Um, thanks so much for, like, helping me yesterday, you're the best.", "calls": "no_call", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "厨房的灯现在是开着的吗？", "calls": "no_call", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Put on some country, the boot-scootin' kind", "calls": "play(music='country')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "um, kitchen light off, brightness one hundred, and remind me toddler nap check at one fifteen in the afternoon", "calls": "set_light(room='kitchen', on=False, brightness=100); remind(what='toddler nap check', at='13:15')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Fela Kuti", "calls": "play(music='Fela Kuti')", "split": "train", "note": "English; as few words as possible"}
+{"request": "请问能放一下薛之谦 演员吗？", "calls": "play(music='薛之谦 演员')", "split": "train", "note": "Chinese; a polite question"}
+{"request": "Don't let me forget to sign the permission slip, four thirty pm, no cap", "calls": "remind(what='sign the permission slip', at='16:30')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "提醒我洗车，凌晨三点，别又忘了", "calls": "remind(what='洗车', at='03:00')", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "把灯关了，哦不，卧室的灯关掉", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "can you just put on Sigur Rós already, I'm so done with this playlist", "calls": "play(music='Sigur Rós')", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "the weather's been awful all week lol anyway can you send my sister a text tomorrow at 9 saying I'm running late", "calls": "no_call", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "put on Beat It, no wait, Thriller", "calls": "play(music='Thriller')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "porch light off", "calls": "no_call", "split": "test", "note": "English; as few words as possible"}
+{"request": "polka please", "calls": "play(music='polka')", "split": "train", "note": "English; as few words as possible"}
+{"request": "今天工作好累，放一首BTS 春日吧", "calls": "play(music='BTS 春日')", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "走廊的灯一直亮着，晚上睡不着", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Bag-free day at the market on February 14th, so remind me to bring the reusable bags at 2:45 pm", "calls": "remind(what='bring the reusable bags', at='14:45', day='02-14')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "um, can you book a table for two at seven thirty tonight", "calls": "no_call", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Ugh, switch it off already, I can't take this", "calls": "set_light(room=..., on=False)", "split": "test", "note": "English; annoyed or impatient"}
+{"request": "外面吵死了，放点雨声吧", "calls": "play(music='雨声')", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "ping me at 5:25 am to practice piano 20 min, and on friday at 1:45 am remind me to stretch before bed. i'm burning the midnight oil like it's my job", "calls": "remind(what='practice piano 20 min', at='05:25'); remind(what='stretch before bed', at='01:45', day='friday')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "Shake It Off, play it now", "calls": "play(music='Shake It Off')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "ugh just put on some heavy metal already, turn it up to 65", "calls": "play(music='heavy metal', volume=65)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "the kitchen is so dark i can't even see the counter", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "我今天穿的袜子是蓝色的，凌晨4点51提醒我浇花", "calls": "remind(what='浇花', at='04:51')", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "玄关太黑了，我都摸不到钥匙，开一下玄关的灯吧", "calls": "set_light(room='hall', on=True)", "split": "test", "note": "Chinese; first the reason, then the wish"}
+{"request": "my cat keeps sitting on the rug lol, can you turn the bedroom light on", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "ugh just put on rain sounds already, i can't sleep", "calls": "play(music='rain sounds')", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "seriously it's pitch black in the bedroom, turn the light on already", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "turn on the hall light... no wait, bedroom, at 70%. oh and the hall one too", "calls": "set_light(room='bedroom', on=True, brightness=70); set_light(room='hall', on=True)", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Could you play The Blue Danube, please?", "calls": "play(music='The Blue Danube')", "split": "train", "note": "English; a polite question"}
+{"request": "09:40提醒我充电宝别落下，关掉走廊灯", "calls": "remind(what='充电宝别落下', at='09:40'); set_light(room='hall', on=False)", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "ugh i keep forgetting. remind me to call mom at 8:45 on november 9", "calls": "remind(what='call mom', at='08:45', day='11-09')", "split": "test", "note": "English; annoyed or impatient"}
+{"request": "i just got back from the gym and my shoes smell, anyway turn on the bedroom light", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "thanks, that was really helpful yesterday", "calls": "no_call", "split": "test", "note": "English; plain and direct, like most people"}
+{"request": "play Stairway to Heaven", "calls": "play(music='Stairway to Heaven')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "remnid me to hand in lab report at 8pm on november 29", "calls": "remind(what='hand in lab report', at='20:00', day='11-29')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "can you play something", "calls": "play(music=...)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Thank you very much for your assistance today; I appreciate it.", "calls": "no_call", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Please set the bedroom light to 67%, and turn it on.", "calls": "set_light(room='bedroom', on=True, brightness=67)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "12月28号凌晨4点提醒我换机油，车都快跑干了嘛", "calls": "remind(what='换机油', at='04:00', day='12-28')", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "water the basement drain at 05:35 on Jan 16. also order ink cartridges at 23:02 in 10 days", "calls": "remind(what='water the basement drain', at='05:35', day='01-16'); remind(what='order ink cartridges', at='23:02', day='+10')", "split": "train", "note": "English; as few words as possible"}
+{"request": "I keep forgetting things in the middle of the night, so could you remind me at 01:15 on Thursday?", "calls": "remind(what=..., at='01:15', day='thursday')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "hey remnid me to send birthday card to Aunt Linda at 7:34pm and defrost chicken at 9pm and cancel Netflix trial at 12:45pm", "calls": "remind(what='send birthday card to Aunt Linda', at='19:34'); remind(what='defrost chicken', at='21:00'); remind(what='cancel Netflix trial', at='12:45')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "remidn me to pick up dry cleaning at 9:15am in 2 days", "calls": "remind(what='pick up dry cleaning', at='09:15', day='+2')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "帮我放点钢琴曲吧 想安精会儿", "calls": "play(music='钢琴曲')", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "两点半叫我一下，看看那个视频，别让我忘了", "calls": "remind(what='看看那个视频', at='14:30')", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "It's been a long day and I can't focus. Could you play some smooth jazz?", "calls": "play(music='smooth jazz')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "The kitchen light is still on and the dishwasher is humming. Can you turn it off?", "calls": "set_light(room='kitchen', on=False)", "split": "test", "note": "English; mentions a detail that does not matter"}
+{"request": "孙燕姿 遇见 音量15", "calls": "play(music='孙燕姿 遇见', volume=15)", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "The hall is pitch dark. Please turn the light on.", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "I keep putting off job applications, so can you remind me to update résumé?", "calls": "remind(what='update résumé', at=...)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "the music alredy played earlier dont play it again", "calls": "no_call", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "之前的提醒已经设置过了，请不要再重复设置。", "calls": "no_call", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "放说唱", "calls": "play(music='说唱')", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "It's really dark right now. Can you switch the light on?", "calls": "set_light(room=..., on=True)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "请问提醒功能可以设置重复提醒吗？我现在不需要设置，只是想了解一下。", "calls": "no_call", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "最近家里闷得很，能不能想想办法让空调凉快点？", "calls": "no_call", "split": "test", "note": "Chinese; says it in a roundabout way"}
+{"request": "我还没给老板发报告，能提醒我给老板发报告吗？", "calls": "remind(what='给老板发报告', at=...)", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "Could you play some Fela Kuti, please?", "calls": "play(music='Fela Kuti')", "split": "train", "note": "English; a polite question"}
+{"request": "Remind me on thursday to grab my meds, sorry, I mean pick up prescription at CVS.", "calls": "remind(what='pick up prescription at CVS', at=..., day='thursday')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "厨房的灯能开一下吗？我刚买了一袋米，有点重。", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "Kindly remind me to pay parking ticket tomorrow at 7:50 a.m.", "calls": "remind(what='pay parking ticket', at='07:50', day='+1')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Cat knocked over my water glass again, remind me to hydrate at 1am.", "calls": "remind(what='hydrate', at='01:00')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "Monday's going to be a total mess, can you remind me at 3:30pm on monday?", "calls": "remind(what=..., at='15:30', day='monday')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "提醒我一下，哦不对，是提醒我预约理发，时间是下午五点。", "calls": "remind(what='预约理发', at='17:00')", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "我这屋子闷得要命，能帮我开一下空调吗？", "calls": "no_call", "split": "test", "note": "Chinese; first the reason, then the wish"}
+{"request": "lol you're the best. my cat knocked a mug off the table again", "calls": "no_call", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "今天好累啊，放点Lo-fi吧。", "calls": "play(music='Lo-fi')", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "请您晚上九点提醒我取西装。", "calls": "remind(what='取西装', at='21:00')", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "can u txt me the weather at 6pm tomorow", "calls": "no_call", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Hit me with some Gorillaz at volume 30, nothing too loud.", "calls": "play(music='Gorillaz', volume=30)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "刚才那首歌把邻居都吵来敲门了，下次可别这样。", "calls": "no_call", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Please remind me to hand in lab report at 4:17 PM.", "calls": "remind(what='hand in lab report', at='16:17')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "卧室灯和厨房灯都关掉吧，我刚吃完饭，肚子好饱", "calls": "set_light(room='bedroom', on=False); set_light(room='kitchen', on=False)", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "放孙燕姿 遇见", "calls": "play(music='孙燕姿 遇见')", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "我正在写一篇关于华语流行乐的论文，想知道周杰伦的第一张专辑是哪一年发行的，你直接告诉我就行，不用播放。", "calls": "no_call", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "好久没听赵雷的歌了，想听点有成都味道的，赵雷 成都 那首就行。", "calls": "play(music='赵雷 成都')", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Remind me the day after tomorrow.", "calls": "remind(what=..., at=..., day='+2')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Ugh, bedroom light's still off, turn it on already.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "放吉他独奏 音量掉到30", "calls": "play(music='吉他独奏', volume=30)", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "我的包裹在上海已经停了三天了，你能帮我查一下要多久才到吗。", "calls": "no_call", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "Seriously, the bedroom light is still off. Turn it on.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Play Adele, but with the volume at zero.", "calls": "play(music='Adele', volume=0)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Can you book a table for two at 7 tonight?", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "走廊的灯太刺眼了，希望它灭掉，亮度调成40。", "calls": "set_light(room='hall', on=False, brightness=40)", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "请打开卧室的灯，并播放 黄家驹 海阔天空，音量调至65。", "calls": "set_light(room='bedroom', on=True); play(music='黄家驹 海阔天空', volume=65)", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "Refund. My order never arrived.", "calls": "no_call", "split": "train", "note": "English; the most important word comes first"}
+{"request": "feed the cat, 4pm", "calls": "remind(what='feed the cat', at='16:00')", "split": "train", "note": "English; as few words as possible"}
+{"request": "Um, can you, uh, turn on the bedroom light.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "今天天气真不错。", "calls": "no_call", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Please turn the kitchen light on and set it to 42 percent.", "calls": "set_light(room='kitchen', on=True, brightness=42)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "I still have to take out the trash on March 31st at 10:00, and call Dad back at 3 in the afternoon.", "calls": "remind(what='take out the trash', at='10:00', day='03-31'); remind(what='call Dad back', at='15:00')", "split": "test", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "我老是忘了吃药，早上六点半左右。", "calls": "remind(what='吃药', at='06:30')", "split": "test", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Hall light off.", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "English; as few words as possible"}
+{"request": "The kitchen light is still on.", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Country.", "calls": "play(music='Country')", "split": "train", "note": "English; as few words as possible"}
+{"request": "Thank you very much for your help yesterday.", "calls": "no_call", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "You already reminded me about this earlier, so I don't need another reminder.", "calls": "no_call", "split": "test", "note": "English; first the reason, then the wish"}
+{"request": "Could you remind me to ask Dr. Patel about the rash at 8:16 pm?", "calls": "remind(what='ask Dr. Patel about the rash', at='20:16')", "split": "train", "note": "English; a polite question"}
+{"request": "请问你今天过得怎么样？", "calls": "no_call", "split": "train", "note": "Chinese; a polite question"}
+{"request": "Please remind me at 9:45 am to pay parking ticket. Please also remind me at 7:15 pm on Wednesday to water the tomatoes, and at 10:00 am to pick up cake from Costco.", "calls": "remind(what='pay parking ticket', at='09:45'); remind(what='water the tomatoes', at='19:15', day='wednesday'); remind(what='pick up cake from Costco', at='10:00')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Please don't start any music, it has been playing all morning and that's enough.", "calls": "no_call", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "放黄家驹 海阔天空，音量75。", "calls": "play(music='黄家驹 海阔天空', volume=75)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "remid me at 12 to feed the cat", "calls": "remind(what='feed the cat', at='12:00')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Turn off the kitchen light, I just put up new curtains and they look great.", "calls": "set_light(room='kitchen', on=False)", "split": "test", "note": "English; mentions a detail that does not matter"}
+{"request": "厨房的灯关掉", "calls": "set_light(room='kitchen', on=False)", "split": "test", "note": "Chinese; plain and direct, like most people"}
+{"request": "厨房太暗了，把灯打开吧", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "我想听点音乐，但是音箱好像没连上", "calls": "no_call", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "remind me at 2pm to take out chicken for dinner", "calls": "remind(what='take out chicken for dinner', at='14:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Kitchen lights off please", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "下午5点敲我一下，做核酸这事别让我又拖了", "calls": "remind(what='做核酸', at='17:00')", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "pls put on Smells Like Teen Spirit volme 45", "calls": "play(music='Smells Like Teen Spirit', volume=45)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "嗯，谢谢啊，你刚才弄得挺好的", "calls": "no_call", "split": "test", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "turn on the kitchen light no wait bedroom light at 80 percent", "calls": "set_light(room='bedroom', on=True, brightness=80)", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "我之钱设的那个提醒还在不在", "calls": "no_call", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "the music is way too loud, lets do some reggae around 20 and then hans zimmer", "calls": "play(music='reggae', volume=20); play(music='hans zimmer')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Could you please turn on the hall light?", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "2027年5月28号下午3点半提醒我bro别忘了打球，然后放点钢琴曲，音量15", "calls": "remind(what='bro别忘了打球', at='15:30', day='2027-05-28'); play(music='钢琴曲', volume=15)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Could you please play some bossa nova?", "calls": "play(music='bossa nova')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Bedroom lights on, but dim them to 15 percent.", "calls": "set_light(room='bedroom', on=True, brightness=15)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Dentist appointment, 3:05pm, in 2 days.", "calls": "remind(what='Dentist appointment', at='15:05', day='+2')", "split": "test", "note": "English; as few words as possible"}
+{"request": "Play Netflix on the TV", "calls": "no_call", "split": "train", "note": "English; as few words as possible"}
+{"request": "I'm going to sleep, the bedroom light is hurting my eyes.", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "The hallway light is glowing like a lighthouse and I'm trying to sleep.", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "请在零点提醒我续费会员。", "calls": "remind(what='续费会员', at='00:00')", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "The current music is nothing like what I'm in the mood for. Something k-pop would be better, and ambient for later.", "calls": "play(music='k-pop'); play(music='ambient')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "来点说唱，音量开到八……不，五就行。", "calls": "play(music='说唱', volume=5)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "周五三点一刻提醒我喂猫，今天刚买了新的猫罐头。", "calls": "remind(what='喂猫', at='15:15', day='friday')", "split": "test", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "My neighbors have been quiet all day and I've been stuck at home with nothing to do. Put on Kendrick Lamar, pretty loud, maybe 80.", "calls": "play(music='Kendrick Lamar', volume=80)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "reminde me sunscreen at 223pm", "calls": "remind(what='sunscreen', at='14:23')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Lights in the bedroom please, the cat knocked over my water glass again.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "remind me dinner with the Nguyens on jan 11 no sorry jan 12 at 7:45am", "calls": "remind(what='dinner with the Nguyens', at='07:45', day='01-12')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Refund on my cancelled flight, how do I get it back?", "calls": "no_call", "split": "train", "note": "English; the most important word comes first"}
+{"request": "remind me to feed the sourdough starter at 22:00 in two weeks", "calls": "remind(what='feed the sourdough starter', at='22:00', day='+14')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "That kitchen light is kinda hurting my eyes right now.", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "Bohemian Rhapsody", "calls": "play(music='Bohemian Rhapsody')", "split": "train", "note": "English; as few words as possible"}
+{"request": "周杰伦最火的哥是哪首啊 有没有人知道", "calls": "no_call", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "卧室灯开一下，我刚从楼下拿快递上来，腿有点酸。", "calls": "set_light(room='bedroom', on=True)", "split": "test", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "Can we get the kitchen lit up? It's dark as a coal mine in here.", "calls": "set_light(room='kitchen', on=True)", "split": "test", "note": "English; everyday slang or a figure of speech"}
+{"request": "The silence in here is making me nuts. Bohemian Rhapsody would fix that.", "calls": "play(music='Bohemian Rhapsody')", "split": "test", "note": "English; first the reason, then the wish"}
+{"request": "关走廊灯", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "put on some reggae, my neighbor's dog keeps barking lol", "calls": "play(music='reggae')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "走廊的灯打开，亮度调到15%。", "calls": "set_light(room='hall', on=True, brightness=15)", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "I'll forget the Costco cake for sure, pick up cake from Costco is due day after tomorrow at 10:00", "calls": "remind(what='pick up cake from Costco', at='10:00', day='+2')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "call the plumber, a week from today at 18:00", "calls": "remind(what='call the plumber', at='18:00', day='+7')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "厨房灯打开，亮度10%。", "calls": "set_light(room='kitchen', on=True, brightness=10)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "I'm wondering whether I left the kitchen light on when I went out, any idea?", "calls": "no_call", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "I keep forgetting my mom's birthday every single year, wish something would nag me about it each year", "calls": "no_call", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "给小王回微信，7点提醒我。", "calls": "remind(what='给小王回微信', at='07:00')", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "Propane tank's almost empty. Remind me at 22:14 to refill propane tank.", "calls": "remind(what='refill propane tank', at='22:14')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "我昨天刚买了一个新台灯，能不能把卧室的灯调成暖黄色？", "calls": "no_call", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "把走廊那灯给我干掉吧，亮得晃眼。", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "It's so dark in here I can't find my glasses, bedroom light on at 80 please.", "calls": "set_light(room='bedroom', on=True, brightness=80)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "放首摇篮曲，音量调到5。", "calls": "play(music='摇篮曲', volume=5)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Is the hall light on right now?", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "关掉卧室的灯。", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "The kitchen light already went off on its own, so leave it alone.", "calls": "no_call", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Um, hey, could you switch on the hall light, thanks.", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "我想听K-pop，我今天穿了一件红色的外套，你放点K-pop吧。", "calls": "play(music='K-pop')", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "Turn off the kitchen light.", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "pick up Jake from practice, 8:15 please", "calls": "remind(what='pick up Jake from practice', at='08:15')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "stand up and stretch, 11pm, four days from now", "calls": "remind(what='stand up and stretch', at='23:00', day='+4')", "split": "test", "note": "English; the most important word comes first"}
+{"request": "bedroom light's too bright, switch it off, and set it to 60 percent.", "calls": "set_light(room='bedroom', on=False, brightness=60)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "卧室的灯太亮，晃得我睡不着，把它关掉，亮度设到40。", "calls": "set_light(room='bedroom', on=False, brightness=40)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "I didn't ask for anything to be played. Why did it start playing? That shouldn't have happened, stop it.", "calls": "no_call", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "I'm trying to fall asleep and the bedroom light is still glaring. Can you turn it off and set it to 15 percent?", "calls": "set_light(room='bedroom', on=False, brightness=15)", "split": "test", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "play Beat It... no wait, play Thriller at volume 70", "calls": "play(music='Thriller', volume=70)", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "这歌是不是烂大街了？你知道是谁唱的吗？", "calls": "no_call", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "帮我把客厅空凋调到26度 快点", "calls": "no_call", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "The hall light is making my cat stare at me. Can you turn it off and set it to 25 percent?", "calls": "set_light(room='hall', on=False, brightness=25)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "I think I'm done for the night, the bedroom can go dark now.", "calls": "set_light(room='bedroom', on=False)", "split": "test", "note": "English; says it in a roundabout way"}
+{"request": "开灯，不对，是把灯打开，就这样吧。", "calls": "set_light(room=..., on=True)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "My bedroom doesn't need to be lit up anymore, I'm heading to bed.", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "Turn the bedroom light on... actually, set the bedroom light to 70 percent.", "calls": "set_light(room='bedroom', on=True, brightness=70)", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "张学友", "calls": "play(music='张学友')", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "dont let me forget, ask Dr. Patel about the rash at 9:40pm, vote early at 9:30am, and tomorrow at noon email professor re: extension", "calls": "remind(what='ask Dr. Patel about the rash', at='21:40'); remind(what='vote early', at='09:30'); remind(what='email professor re: extension', at='12:00', day='+1')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "嗯那个，就是把书房的灯换成蓝色的吧，晚上八点那种感觉", "calls": "no_call", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "hit the hall lights, its pitch black out there", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "turn on the kitchen lihgts", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "the hall is totally dark, a 1 percent glow is all i need", "calls": "set_light(room='hall', on=True, brightness=1)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Off, lights please.", "calls": "set_light(room=..., on=False)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "the bedroom light keeps flickering and its driving me nuts", "calls": "no_call", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "提醒功能怎么设直", "calls": "no_call", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "its way too quiet in here. tchaikovsky at volume 45 would fix that", "calls": "play(music='tchaikovsky', volume=45)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "后夭凌晨零点十分提醒我交作业", "calls": "remind(what='交作业', at='00:10', day='+2')", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "plya smooth jazz", "calls": "play(music='smooth jazz')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "嗯，把卧室的灯打开，亮度调到百分之七十", "calls": "set_light(room='bedroom', on=True, brightness=70)", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "would it be possible to not have the kitchen be so dark right now", "calls": "set_light(room='kitchen', on=True)", "split": "test", "note": "English; says it in a roundabout way"}
+{"request": "Could you possibly remind me to order ink cartridges at 1:30am?", "calls": "remind(what='order ink cartridges', at='01:30')", "split": "train", "note": "English; a polite question"}
+{"request": "ugh just play some heavy metal already", "calls": "play(music='heavy metal')", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Feels so quiet in here, can you turn it up to 85?", "calls": "play(music=..., volume=85)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Please switch on the bedroom light and set it to 25 percent. Also, switch on the kitchen light.", "calls": "set_light(room='bedroom', on=True, brightness=25); set_light(room='kitchen', on=True)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "I keep stubbing my toe on the bench and the whole week has been rough. Thanks for listening.", "calls": "no_call", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Mom's coming over tonight and I want bluegrass on in the background.", "calls": "play(music='bluegrass')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Crank it to 80 and let's get this party started.", "calls": "play(music=..., volume=80)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "Gotta light a fire under me: practice piano 20 min.", "calls": "remind(what='practice piano 20 min', at=...)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "It's pitch black in here and I just tripped over the cat, can you turn the kitchen light on?", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Would you mind switching off the bedroom light, please?", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; a polite question"}
+{"request": "天黑了，灯开到亮度20就行。", "calls": "set_light(room=..., on=True, brightness=20)", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "刚才已经提醒过我了，不用再提醒了。", "calls": "no_call", "split": "test", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "Can you put on reggae, volume 30? Also my neighbor's dog got out again.", "calls": "play(music='reggae', volume=30)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "怎么又问这个，卧室灯现在是开着的还是关着的？别去动它，我就问问。", "calls": "no_call", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "Bedroom light on, 40 percent.", "calls": "set_light(room='bedroom', on=True, brightness=40)", "split": "test", "note": "English; the most important word comes first"}
+{"request": "走廊的灯关掉。对了，我今天买了一条新裤子。", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "play Thriller", "calls": "play(music='Thriller')", "split": "train", "note": "English; as few words as possible"}
+{"request": "Looks like the tunes are already rolling, so you can leave it alone.", "calls": "no_call", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "放Taylor Swift吧，哦不对，音量5就够了。", "calls": "play(music='Taylor Swift', volume=5)", "split": "test", "note": "Chinese; corrects themselves halfway through"}
+{"request": "Could you order me a pizza, no wait, I meant tell me what the weather's like tomorrow?", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Thanks, you're a lifesaver, seriously, you really nailed it.", "calls": "no_call", "split": "test", "note": "English; everyday slang or a figure of speech"}
+{"request": "The hall is pitch black, I can't see a thing.", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Already played that one twice today, please don't put it on again.", "calls": "no_call", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Out of curiosity, how much Miles Davis do you have in your library?", "calls": "no_call", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "提醒我学英语口语，十点，不对，是下午一点。", "calls": "remind(what='学英语口语', at='13:00')", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "开下那个，哦不对，是厨房的灯，开一下。", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "Ugh, why is my phone still on 2%? Just tell me how to fix it already.", "calls": "no_call", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "今天好冷。厨房的灯打开，亮度75%。", "calls": "set_light(room='kitchen', on=True, brightness=75)", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "Walking into the hall at night feels a bit dim, so I think it'd be nice to have it lit up at around 88 percent.", "calls": "set_light(room='hall', on=True, brightness=88)", "split": "test", "note": "English; says it in a roundabout way"}
+{"request": "放点Hip-hop吧。", "calls": "play(music='Hip-hop')", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "卧室的灯怎么还没开！快开灯！", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "周三11:04要学英语口语。", "calls": "remind(what='学英语口语', at='11:04', day='wednesday')", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "Ugh, just put on some techno already, at volume 45.", "calls": "play(music='techno', volume=45)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "请问能不能帮我把音乐慢慢调小声，然后自动停止呢？", "calls": "no_call", "split": "train", "note": "Chinese; a polite question"}
+{"request": "The plants look thirsty. I want to water the plants at 7:30 the day after tomorrow.", "calls": "remind(what='water the plants', at='07:30', day='+2')", "split": "test", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "turn off the kithen light", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Hall light on.", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; as few words as possible"}
+{"request": "Yo, can you light up the bedroom?", "calls": "set_light(room='bedroom', on=True)", "split": "test", "note": "English; everyday slang or a figure of speech"}
+{"request": "嗯，后天早上八点提醒我续租。", "calls": "remind(what='续租', at='08:00', day='+2')", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "3:15pm, thank Sarah for the flowers", "calls": "remind(what='thank Sarah for the flowers', at='15:15')", "split": "train", "note": "English; as few words as possible"}
+{"request": "remind me at 8am to email professor re: extension", "calls": "remind(what='email professor re: extension', at='08:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Seriously, why are the lights still on? Turn them off already!", "calls": "set_light(room=..., on=False)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "The kitchen light is already off.", "calls": "no_call", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "放点纯音乐吧，就是那种没人唱歌的。", "calls": "play(music='纯音乐')", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "请将走廊的灯打开，并调至百分之五的亮度。", "calls": "set_light(room='hall', on=True, brightness=5)", "split": "test", "note": "Chinese; a complete, formal sentence"}
+{"request": "Lovely day today, isn't it.", "calls": "no_call", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Hit the hall lights, dial 'em to 35%.", "calls": "set_light(room='hall', on=True, brightness=35)", "split": "test", "note": "English; everyday slang or a figure of speech"}
+{"request": "因为今天太累了，能帮我订一份外卖吗？", "calls": "no_call", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "I'd love some Mozart on, cranked up to about 85.", "calls": "play(music='Mozart', volume=85)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "Remind me at 10:15 to water the tomatoes, the green ones by the window are looking thirsty.", "calls": "remind(what='water the tomatoes', at='10:15')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "Traffic's a total nightmare today, man.", "calls": "no_call", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "I'm stuck at the airport with 3% on my phone.", "calls": "no_call", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "The bedroom light is still on.", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Since I'm trying to sleep, is the hall light on?", "calls": "no_call", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Could you make the hall light blue? My cat is sleeping right there in the hall.", "calls": "no_call", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "帮我订一张明天去上海的机票，越早越好。", "calls": "no_call", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Can you put on the football match that's live on the TV right now?", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Grandma's medication refill, 7:30pm, Jan 2", "calls": "remind(what=\"Grandma's medication refill\", at='19:30', day='01-02')", "split": "train", "note": "English; as few words as possible"}
+{"request": "My résumé is still from 2019. Remind me at 8:30pm to update résumé.", "calls": "remind(what='update résumé', at='20:30')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Can you make the bedroom light red, no wait, pink, actually make it a warm white.", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "The bedroom is way too bright for sleeping. Can you dim the bedroom light to 15% and play Ella Fitzgerald?", "calls": "set_light(room='bedroom', on=True, brightness=15); play(music='Ella Fitzgerald')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "走廊太黑了，看不清东西。", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Hit me with some Nirvana, I'm in my grunge phase tonight.", "calls": "play(music='Nirvana')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "请问可以把卧室的灯关掉吗？", "calls": "set_light(room='bedroom', on=False)", "split": "test", "note": "Chinese; a polite question"}
+{"request": "turn teh bedroom light off and set brightness to 1 percent", "calls": "set_light(room='bedroom', on=False, brightness=1)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "嗯，我就想问问，走廊的灯现在亮到百分之多少啦。", "calls": "no_call", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Sarah dropped off flowers today, the blue ones. Remind me at 10:25pm the day after tomorrow to thank Sarah for the flowers.", "calls": "remind(what='thank Sarah for the flowers', at='22:25', day='+2')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "嗯……把走廊的灯打开，调到百分之六十七吧。", "calls": "set_light(room='hall', on=True, brightness=67)", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "把卧室的灯关了吧。", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "We're out of milk. Remind me at 7:00am to buy milk.", "calls": "remind(what='buy milk', at='07:00')", "split": "test", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "嗯……我想问一下，明天早上七点有没有设置提醒来着？", "calls": "no_call", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Put on Bohemian Rhapsody already, I've been waiting ages.", "calls": "play(music='Bohemian Rhapsody')", "split": "test", "note": "English; annoyed or impatient"}
+{"request": "Remind me about sunscreen at 2:30 am? Seriously?", "calls": "remind(what='sunscreen', at='02:30')", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Remind me to call Dad back at midnight.", "calls": "remind(what='call Dad back', at='00:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "厨房的灯是不是已经开了——不对，我记错了，是卧室的灯已经关了。", "calls": "no_call", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "嗯，能不能把厨房的灯换成二十三度的暖黄色呀？", "calls": "no_call", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "因为明天要开会，想知道你能放哪些类型的音乐吗？不用现在放。", "calls": "no_call", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "I keep forgetting stuff. Remind me to pay rent at 5:30 am and to pick up dry cleaning at 8:15 pm, and play Hotel California at volume 50.", "calls": "remind(what='pay rent', at='05:30'); remind(what='pick up dry cleaning', at='20:15'); play(music='Hotel California', volume=50)", "split": "test", "note": "English; first the reason, then the wish"}
+{"request": "播放Adele Hello，音量45。", "calls": "play(music='Adele Hello', volume=45)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "嗯，明天早上七点，提醒我取快递。", "calls": "remind(what='取快递', at='07:00', day='+1')", "split": "test", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Play Ella Fitzgerald.", "calls": "play(music='Ella Fitzgerald')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "I've got a rash that won't go away. Remind me at 11:15 to ask Dr. Patel about the rash.", "calls": "remind(what='ask Dr. Patel about the rash', at='11:15')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Play Frank Lloyd... no, Frank Ocean.", "calls": "play(music='Frank Ocean')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "The hall is too dark, I want the light on at 40 percent. And remind me at 5 pm: practice piano 20 min.", "calls": "set_light(room='hall', on=True, brightness=40); remind(what='practice piano 20 min', at='17:00')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Play Lana Del Rey. Remind me review Q3 slides 1:30 pm.", "calls": "play(music='Lana Del Rey'); remind(what='review Q3 slides', at='13:30')", "split": "train", "note": "English; as few words as possible"}
+{"request": "Call me at 6 pm to talk about the lease.", "calls": "no_call", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Order me a pizza, I'm starving, this is ridiculous.", "calls": "no_call", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Bedroom light off, please.", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Play Gregorian chants.", "calls": "play(music='Gregorian chants')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Bedroom light, turn it on already, it's dark in here.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Set it to 10 and switch it off, my tea went cold while I was waiting, the wifi has been slow all day.", "calls": "set_light(room=..., on=False, brightness=10)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "I keep forgetting to lock the back door at night, 20:27 would be a good time to be reminded.", "calls": "remind(what='lock the back door', at='20:27')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Friday I have dinner with the Nguyens, half past nine at night.", "calls": "remind(what='dinner with the Nguyens', at='21:30', day='friday')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Hall, on, 75.", "calls": "set_light(room='hall', on=True, brightness=75)", "split": "train", "note": "English; as few words as possible"}
+{"request": "The kids are being loud again. Play some classical piano.", "calls": "play(music='classical piano')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "谢啦，你真是我的小棉袄。", "calls": "no_call", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "请把厨房的灯打开。", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "Play something chill, no wait, bossa nova, volume 100.", "calls": "play(music='bossa nova', volume=100)", "split": "test", "note": "English; corrects themselves halfway through"}
+{"request": "Um, can you play Gorillaz.", "calls": "play(music='Gorillaz')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "请问能帮我把卧室的灯调成暖黄色吗？谢谢。", "calls": "no_call", "split": "train", "note": "Chinese; a polite question"}
+{"request": "remidn me at 11 to bring snacks for soccer", "calls": "remind(what='bring snacks for soccer', at='11:00')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "请在周一早上六点零三分提醒我拔火罐。", "calls": "remind(what='拔火罐', at='06:03', day='monday')", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "yo ping me in ten days at half four, take out chicken for dinner, dont let me chicken out lol", "calls": "remind(what='take out chicken for dinner', at='16:30', day='+10')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "The kitchen light is still on and nobody's in there.", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Um, can you do the, uh, light thing for me?", "calls": "set_light(room=..., on=...)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "你这破东西到底能不能帮我查一下今天的股票行情？", "calls": "no_call", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "Turn the hallway light off.", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Textbook due. Remind me at 12:00.", "calls": "remind(what='Textbook due', at='12:00')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "嗯，提醒我下午两点四十五分接孩子放学。", "calls": "remind(what='接孩子放学', at='14:45')", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Ugh, the dishes are driving me nuts, play Johnny Cash.", "calls": "play(music='Johnny Cash')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Hydrate at 08:15.", "calls": "remind(what='Hydrate', at='08:15')", "split": "train", "note": "English; as few words as possible"}
+{"request": "Hallway light on, make it 50, no wait, 75 percent.", "calls": "set_light(room='hall', on=True, brightness=75)", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "提醒我明天早上六点洗车。对了，我家猫昨天终于不挑食了。", "calls": "remind(what='洗车', at='06:00', day='+1')", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "Put on some cumbia, volume 50, no, 0, zero.", "calls": "play(music='cumbia', volume=0)", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "请把卧室的灯光颜色调整为蓝色。", "calls": "no_call", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "五月天 倔强，给我放。", "calls": "play(music='五月天 倔强')", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "帮我设个提醒，就那个事。", "calls": "remind(what=..., at=...)", "split": "test", "note": "Chinese; plain and direct, like most people"}
+{"request": "Bedroom light, please.", "calls": "set_light(room='bedroom', on=...)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "卧室灯打开，亮度调到百分之三十，烦死了，快点！", "calls": "set_light(room='bedroom', on=True, brightness=30)", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "Can you... wait, forget it, what's the weather tomorrow?", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Please switch on the hallway light.", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Could you remind me to renew gym membership at 08:30 in ten days? Oh, and the weather's been awful, anyway, also remind me to rinse out the recycling at 06:00.", "calls": "remind(what='renew gym membership', at='08:30', day='+10'); remind(what='rinse out the recycling', at='06:00')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "Turn the kitchen light off, sorry, on.", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "It's so dark in here I can't see a thing, turn the kitchen light on.", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Please switch on the hall light and set its brightness to 100 percent.", "calls": "set_light(room='hall', on=True, brightness=100)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "晚上六点提醒我检查护照有效期", "calls": "remind(what='检查护照有效期', at='18:00')", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "this is so slow, why is nothing working", "calls": "no_call", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "客厅灯关", "calls": "no_call", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "晚六点提醒：发工资条", "calls": "remind(what='发工资条', at='18:00')", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "放点跑步 节奏", "calls": "play(music='跑步 节奏')", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "play some Led Zeppelin, uh, sorry, just Stairway to Heaven", "calls": "play(music='Stairway to Heaven')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Could you play \"Here Comes the Sun\" at volume 100?", "calls": "play(music='Here Comes the Sun', volume=100)", "split": "train", "note": "English; a polite question"}
+{"request": "Garage lights off please, thanks.", "calls": "no_call", "split": "train", "note": "English; the most important word comes first"}
+{"request": "remind me to stretch before bed at 3:30 pm on Monday, sorry, Tuesday", "calls": "remind(what='stretch before bed', at='15:30', day='tuesday')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "请为我播放二胡。", "calls": "play(music='二胡')", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "remind me at 6:28 pm to wind down, no screens", "calls": "remind(what='wind down, no screens', at='18:28')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "凌晨三点五十六体醒我给客户回邮件", "calls": "remind(what='给客户回邮件', at='03:56')", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "can u turn the porch lihgt off now", "calls": "no_call", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "走廊灯打开，不对，是关掉走廊灯", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "2月6号14:05提醒寄包裹", "calls": "remind(what='寄包裹', at='14:05', day='02-06')", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "嗯，把灯关了吧", "calls": "set_light(room=..., on=False)", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Those kitchen lights have been burning all evening and nobody's in there. Could you switch them off?", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "Nobody's dancing yet, not even the cat. Some cumbia?", "calls": "play(music='cumbia')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "06:45 还信用卡", "calls": "remind(what='还信用卡', at='06:45')", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "晚上六点五十提醒我检查护照有效期，最近总觉得快过期了，懒得自己想起来。", "calls": "remind(what='检查护照有效期', at='18:50')", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Play classical piano.", "calls": "play(music='classical piano')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "请关闭厨房的灯，并将亮度设为百分之四十二。", "calls": "set_light(room='kitchen', on=False, brightness=42)", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "凌晨2点提星我面试", "calls": "remind(what='面试', at='02:00')", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Could you play some k-pop, please?", "calls": "play(music='k-pop')", "split": "train", "note": "English; a polite question"}
+{"request": "晚上七点四十五，生日礼物别忘了买，我可不想又忘", "calls": "remind(what='生日礼物别忘了买', at='19:45')", "split": "test", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "因为厨房的灯刚才已经关过了，我希望你们别再去碰它。", "calls": "no_call", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "Can you make the bedroom lights blue, I mean, warm yellow instead?", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Could you please play some smooth jazz for the room?", "calls": "play(music='smooth jazz')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Um, can you remind me to charge the car at, uh, quarter past four in the afternoon?", "calls": "remind(what='charge the car', at='16:15')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Remind me to sign the permission slip at six twenty, sorry, six twenty-five in the evening.", "calls": "remind(what='sign the permission slip', at='18:25')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Put on some Fela. Fela Kuti, I mean.", "calls": "play(music='Fela Kuti')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "My bedroom is still pitch black and I can't find my socks. Could you get the bedroom lights going?", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "Thanks for earlier, it was great, no, honestly it was perfect. Thank you!", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "12:05提醒我，快一点，烦死了", "calls": "remind(what=..., at='12:05')", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "it's so dark in the bedroom i can't see anything", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "走廊的灯打开，不对，关掉吧", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "Could you please play the latest episode of my podcast?", "calls": "no_call", "split": "train", "note": "English; a polite question"}
+{"request": "请播放台湾校园民歌，音量调到35。", "calls": "play(music='台湾校园民歌', volume=35)", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "um, can you remind me to renew passport on monday at nine in the evening", "calls": "remind(what='renew passport', at='21:00', day='monday')", "split": "test", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "厨房等开亮度调到99", "calls": "set_light(room='kitchen', on=True, brightness=99)", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Beyoncé, volume 35 please", "calls": "play(music='Beyoncé', volume=35)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "bedroom off, brightness 75", "calls": "set_light(room='bedroom', on=False, brightness=75)", "split": "train", "note": "English; as few words as possible"}
+{"request": "remnd me to hand in lab report friday at 1615", "calls": "remind(what='hand in lab report', at='16:15', day='friday')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "空调怎么还不开！快帮我开一下，热死了", "calls": "no_call", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "country, volume 20 please", "calls": "play(music='country', volume=20)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "一周后06:30提醒我取快递", "calls": "remind(what='取快递', at='06:30', day='+7')", "split": "test", "note": "Chinese; plain and direct, like most people"}
+{"request": "放一下音量掉到20", "calls": "play(music=..., volume=20)", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "techno, play it", "calls": "play(music='techno')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "lok the frnt door pls", "calls": "no_call", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Seriously, remind me to prep for interview at 3pm, I keep forgetting", "calls": "remind(what='prep for interview', at='15:00')", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "I just got a recruiter email asking for my latest version, so could you remind me to update résumé at quarter past midnight on Wednesday?", "calls": "remind(what='update résumé', at='00:15', day='wednesday')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Put on Pink Floyd at volume 15, my cat is asleep on the couch and I don't want to wake her", "calls": "play(music='Pink Floyd', volume=15)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "um, can you, like, check if the transfer of two hundred dollars went through", "calls": "no_call", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "我的电脑昨天突然死机了，你能帮我把硬盘里的照片恢复出来吗？", "calls": "no_call", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "Please play music by Ella Fitzgerald.", "calls": "play(music='Ella Fitzgerald')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Remind me to pay the electric bill at 10:00.", "calls": "remind(what='pay the electric bill', at='10:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "九月十九号下午两点半提醒我一下，别让我掉链子啊。", "calls": "remind(what=..., at='14:30', day='09-19')", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "Could the house get a bit of Johnny Cash, cranked up to around 85, and could someone switch on the bedroom light while they're at it?", "calls": "play(music='Johnny Cash', volume=85); set_light(room='bedroom', on=True)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "turn th light off now", "calls": "set_light(room=..., on=False)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Sarah sent me flowers today and I feel bad that I haven't said anything, so remind me to thank Sarah for the flowers at 9:30pm.", "calls": "remind(what='thank Sarah for the flowers', at='21:30')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "给我整点儿带劲的歌下载到手机上呗", "calls": "no_call", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "plya taylor swift", "calls": "play(music='taylor swift')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "厨房灯都亮得跟白天一样了，就别再折腾开关了吧。", "calls": "no_call", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "请问你知道披头士乐队的《Yesterday》是哪一年发行的吗？", "calls": "no_call", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "我想听有声书，只是懒得找", "calls": "no_call", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "The early voting place closes soon, so remind me to vote early at 5:30pm.", "calls": "remind(what='vote early', at='17:30')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "今天天已经黑了，屋里的灯是黄色的，能换成蓝色的吗？", "calls": "no_call", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "厨房的光太刺眼了，把厨房的灯关掉吧。", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "Why can't you just turn on the porch light? I've asked three times now.", "calls": "no_call", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Bedroom light on.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; as few words as possible"}
+{"request": "I keep forgetting my prescription, so please remind me to pick up prescription at CVS at 10:45. Also, turn the kitchen light off and set its brightness to 50%.", "calls": "remind(what='pick up prescription at CVS', at='10:45'); set_light(room='kitchen', on=False, brightness=50)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Thanks so much for earlier, by the way. Do you ever get tired of doing this all day?", "calls": "no_call", "split": "train", "note": "English; a polite question"}
+{"request": "我昨天已经去取包裹了，不用再提醒我了。", "calls": "no_call", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "Um, yeah, could you, um, play some cumbia?", "calls": "play(music='cumbia')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "I wonder how many songs you actually have stored.", "calls": "no_call", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Please remind me to pick up cake from Costco at 14:45.", "calls": "remind(what='pick up cake from Costco', at='14:45')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Could you play something at volume 85, please?", "calls": "play(music=..., volume=85)", "split": "train", "note": "English; a polite question"}
+{"request": "Remind me to rinse out the recycling at 18:20 on friday.", "calls": "remind(what='rinse out the recycling', at='18:20', day='friday')", "split": "train", "note": "English; as few words as possible"}
+{"request": "My back has been really stiff lately, so remind me to stretch before bed at 23:00 on 08-21.", "calls": "remind(what='stretch before bed', at='23:00', day='08-21')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "走廊那盏灯就让它歇歇吧。", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "我刚吃完饭，外面下着小雨呢。走廊的灯打开吧。", "calls": "set_light(room='hall', on=True)", "split": "test", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "我老是忘记关火，七点半那会儿最好有个提醒。", "calls": "remind(what='关火', at='19:30')", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Play Here Comes the Sun at volume 100.", "calls": "play(music='Here Comes the Sun', volume=100)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "I keep forgetting to refill propane tank, so it would help to get a nudge at midnight.", "calls": "remind(what='refill propane tank', at='00:00')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "I wish the bedroom lights could go a soft red at night.", "calls": "no_call", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "今天心情不错，想听听周杰伦的歌吧", "calls": "play(music='周杰伦')", "split": "test", "note": "Chinese; says it in a roundabout way"}
+{"request": "厨房太亮了，晃得眼睛难受，关掉吧", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "请问可以放一点Jazz吗？音量调到50好吗？", "calls": "play(music='Jazz', volume=50)", "split": "test", "note": "Chinese; a polite question"}
+{"request": "The hallway light is really bothering me right now.", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Already played the music earlier, so please don't play it again.", "calls": "no_call", "split": "train", "note": "English; the most important word comes first"}
+{"request": "我这边网络很慢，你能帮我把这首歌下载到本地吗？", "calls": "no_call", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "remind me to refill propane tank at 16:00", "calls": "remind(what='refill propane tank', at='16:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Hey, how's your day going? Hope you're doing well.", "calls": "no_call", "split": "train", "note": "English; a polite question"}
+{"request": "刀郎 2002的第一场雪 这首歌，帮我放一下", "calls": "play(music='刀郎 2002的第一场雪')", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "Ugh, just tell me what the weather is going to be like tomorrow already.", "calls": "no_call", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Stairway to Heaven, play it please.", "calls": "play(music='Stairway to Heaven')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Could you remind me to buy milk at 5am?", "calls": "remind(what='buy milk', at='05:00')", "split": "train", "note": "English; a polite question"}
+{"request": "Bach, please, and set the volume to 50.", "calls": "play(music='Bach', volume=50)", "split": "test", "note": "English; the most important word comes first"}
+{"request": "The printer is almost out of ink. Remind me to order ink cartridges at 3:30pm.", "calls": "remind(what='order ink cartridges', at='15:30')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "卧室灯打开，亮度15%", "calls": "set_light(room='bedroom', on=True, brightness=15)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Turn off the bedroom light already!", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "Kitchen light on, please.", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "提醒功能 可已设定周期吗 ok 我就问问 不用设", "calls": "no_call", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "走廊的灯一直亮着，关掉吧", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "how does reminder wrok if i dont pick a day does it repeat", "calls": "no_call", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "今天天气太差了，一直在下雨。", "calls": "no_call", "split": "train", "note": "Chinese; just states a fact, and the wish follows from it"}
+{"request": "play death metal", "calls": "play(music='death metal')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "帮我方昆曲吧", "calls": "play(music='昆曲')", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "remind me to defrost chicken at 3am in two weeks, my cat keeps knocking stuff off the counter lol", "calls": "remind(what='defrost chicken', at='03:00', day='+14')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "cancel Netflix trial - remind me at 21:25", "calls": "remind(what='cancel Netflix trial', at='21:25')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Could you please start playing music for me, thank you.", "calls": "play(music=...)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "把空调温度调到26度", "calls": "no_call", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "放点古风吧，音量调到50。我今天穿的新鞋有点磨脚。", "calls": "play(music='古风', volume=50)", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "ugh the hall light again, can you just deal with it already", "calls": "set_light(room='hall', on=...)", "split": "test", "note": "English; annoyed or impatient"}
+{"request": "turn on kitchen lihgt now", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "烦死了，同事又迟到，真受不了。", "calls": "no_call", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "请您打开走廊的灯。", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "remind me to return library books at 17:15 in 5 days", "calls": "remind(what='return library books', at='17:15', day='+5')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "um, remind me to call mom at ten in the morning", "calls": "remind(what='call mom', at='10:00')", "split": "test", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "凌晨一点题醒洗车", "calls": "remind(what='洗车', at='01:00')", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "请把卧室的灯打开。", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "remind me to refill propane tank at 1:45am in 3 days", "calls": "remind(what='refill propane tank', at='01:45', day='+3')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "我看卧室的灯好像已经亮着呢，那就不用管它了。", "calls": "no_call", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Could you play some Mozart at volume 45, please?", "calls": "play(music='Mozart', volume=45)", "split": "train", "note": "English; a polite question"}
+{"request": "Please play some classical piano.", "calls": "play(music='classical piano')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Put on some jazz... no, Gregorian chants, please.", "calls": "play(music='Gregorian chants')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "It's really quiet in here. Volume 55, please.", "calls": "play(music=..., volume=55)", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "This is way too quiet for Pink Floyd. I want it at around 70.", "calls": "play(music='Pink Floyd', volume=70)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "I just got back from the gym and my shoes are soaked. Play Taylor Swift at 50.", "calls": "play(music='Taylor Swift', volume=50)", "split": "test", "note": "English; mentions a detail that does not matter"}
+{"request": "卧室黑灯瞎火的，给它整亮起来吧。", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "请问早上6点能提醒我带伞吗？", "calls": "remind(what='带伞', at='06:00')", "split": "train", "note": "Chinese; a polite question"}
+{"request": "把走廊的灯……不对，卧室的灯打开。", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "Tomorrow at five past noon, please give me a little nudge.", "calls": "remind(what=..., at='12:05', day='+1')", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "嗯……帮我把卧室的空调开到二十五度吧。", "calls": "no_call", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "play Imagine volumn 30", "calls": "play(music='Imagine', volume=30)", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "the kids are so loud, could you put the tv news on in the kitchen?", "calls": "no_call", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "放点……算了，放Ambient吧。", "calls": "play(music='Ambient')", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "Um, remind me at three twenty-five in the afternoon to charge the car.", "calls": "remind(what='charge the car', at='15:25')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Play Mozart.", "calls": "play(music='Mozart')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "18:45提醒给老板发报告", "calls": "remind(what='给老板发报告', at='18:45')", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "I already turned the kitchen light on myself, so please leave it alone.", "calls": "no_call", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "请在下午两点提醒我充电宝别落下。", "calls": "remind(what='充电宝别落下', at='14:00')", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "厨房灯开到67%", "calls": "set_light(room='kitchen', on=True, brightness=67)", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "20:00提醒我", "calls": "remind(what=..., at='20:00')", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "Hope you're doing well, how's your day going so far?", "calls": "no_call", "split": "train", "note": "English; a polite question"}
+{"request": "remidn me at 2pm to renew gym membership", "calls": "remind(what='renew gym membership', at='14:00')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Play The Beatles", "calls": "play(music='The Beatles')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Please play Stevie Wonder at a volume of 65.", "calls": "play(music='Stevie Wonder', volume=65)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "去菜市场买鸡蛋，1月13号15:00提醒我", "calls": "remind(what='去菜市场买鸡蛋', at='15:00', day='01-13')", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "Play Stevie Wonder, sorry, I meant Fleetwood Mac.", "calls": "play(music='Fleetwood Mac')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "Remind me to feed the cat at 7am.", "calls": "remind(what='feed the cat', at='07:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Um, could you turn the kitchen light on.", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "这个App真慢，每次都要等很久才有反应。", "calls": "no_call", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "I think the bedroom doesn't need the light anymore.", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "因为我在写歌词，想知道《晴天》是哪一年发行的？", "calls": "no_call", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "Remind me about Mom's birthday, get card, on 12-07 at 21:00. Also remind me to bring the reusable bags at 07:45.", "calls": "remind(what=\"Mom's birthday, get card\", at='21:00', day='12-07'); remind(what='bring the reusable bags', at='07:45')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Remind me to clean the fish tank at 13:26.", "calls": "remind(what='clean the fish tank', at='13:26')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "The tomatoes look really dry. I want to water the tomatoes friday at 07:30, can you remind me?", "calls": "remind(what='water the tomatoes', at='07:30', day='friday')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Remind me to text Mark about Saturday at 15:00 today.", "calls": "remind(what='text Mark about Saturday', at='15:00', day='+0')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "嗯，帮我放一下Reggae，音量调到八十。", "calls": "play(music='Reggae', volume=80)", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "I'm going to bed soon and I keep wondering whether the front door is locked. Could you take care of that for me?", "calls": "no_call", "split": "test", "note": "English; says it in a roundabout way"}
+{"request": "Um, can you switch the kitchen light off, and, uh, make it sixty percent.", "calls": "set_light(room='kitchen', on=False, brightness=60)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "I've been slacking on my music. I want to practice piano 20 min this sunday, so remind me at 15:49.", "calls": "remind(what='practice piano 20 min', at='15:49', day='sunday')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Since we talked about it at dinner, can you handle the hall light?", "calls": "set_light(room='hall', on=...)", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Hey, bedroom light, can you do that please?", "calls": "set_light(room='bedroom', on=...)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Please remind me to call the plumber at 04:30.", "calls": "remind(what='call the plumber', at='04:30')", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "帮我设个提醒。", "calls": "remind(what=..., at=...)", "split": "train", "note": "Chinese; as few words as possible"}
+{"request": "Um, can you turn the bedroom light on?", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "嗯，那个提醒我已经弄好了，不用再提醒我了。", "calls": "no_call", "split": "test", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Um, can you turn off the hall light and turn on the bedroom light, and, um, play Thriller.", "calls": "set_light(room='hall', on=False); set_light(room='bedroom', on=True); play(music='Thriller')", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "帮我放一下蓝调吧。", "calls": "play(music='蓝调')", "split": "test", "note": "Chinese; plain and direct, like most people"}
+{"request": "Can you turn the bedroom light off, sorry, I mean turn it on and dim it to 10 percent.", "calls": "set_light(room='bedroom', on=True, brightness=10)", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "把厨房灯打开，照得亮堂堂的，八成亮度就行。", "calls": "set_light(room='kitchen', on=True, brightness=80)", "split": "test", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "这道题我怎么算都不对，答案总是差一点，你帮我看看哪里错了。", "calls": "no_call", "split": "train", "note": "Chinese; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "卧室太亮了，睡不着，把卧室的灯关掉吧。", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "I've been stuck on work emails all day, so put on Johnny Cash.", "calls": "play(music='Johnny Cash')", "split": "train", "note": "English; first the reason, then the wish"}
+{"request": "Um, could you put on Ella Fitzgerald at volume thirty?", "calls": "play(music='Ella Fitzgerald', volume=30)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Remind me to check if the garage door closed at 8:30. Also turn the bedroom light on.", "calls": "remind(what='check if the garage door closed', at='08:30'); set_light(room='bedroom', on=True)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Honestly the kitchen's been lit up like a stadium all night and nobody's even in there.", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "Remind me to check tire pressure at 12:30 on the 14th of April... no wait, the 24th. April 24th.", "calls": "remind(what='check tire pressure', at='12:30', day='04-24')", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "um, turn the hall light off please", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "最近太忙了，客户的邮件一直没回，提醒我给客户回邮件。", "calls": "remind(what='给客户回邮件', at=...)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "Put on Adele.", "calls": "play(music='Adele')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "kitchn light off and play here comes the sun", "calls": "set_light(room='kitchen', on=False); play(music='here comes the sun')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "play rain sounds, volume 70", "calls": "play(music='rain sounds', volume=70)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "放点音乐，嗯，不对，放Funk吧，音量调到40。", "calls": "play(music='Funk', volume=40)", "split": "train", "note": "Chinese; corrects themselves halfway through"}
+{"request": "预约理发，下午两点一刻提醒我。锁门，晚上九点提醒我。", "calls": "remind(what='预约理发', at='14:15'); remind(what='锁门', at='21:00')", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "The house is finally empty. Put on Daft Punk, volume 75.", "calls": "play(music='Daft Punk', volume=75)", "split": "test", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Would you kindly start playing music for me, please.", "calls": "play(music=...)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "放ambient 音量调倒30", "calls": "play(music='ambient', volume=30)", "split": "train", "note": "Chinese; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "does the reminder wrok for weekends or only weekdays", "calls": "no_call", "split": "test", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "灯到底能不能调暗啊？问了半天都没人回答", "calls": "no_call", "split": "train", "note": "Chinese; annoyed or impatient"}
+{"request": "The hall glare is giving me a headache. Turn the hall light on at 88 percent, then switch it off again.", "calls": "set_light(room='hall', on=True, brightness=88); set_light(room='hall', on=False)", "split": "test", "note": "English; first the reason, then the wish"}
+{"request": "Please switch off the kitchen light.", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Please turn the kitchen light off and set its brightness to 30 percent.", "calls": "set_light(room='kitchen', on=False, brightness=30)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "Would it be possible to change the bedroom light to a warm orange colour?", "calls": "no_call", "split": "train", "note": "English; a polite question"}
+{"request": "Turn the hall light off, brightness 30.", "calls": "set_light(room='hall', on=False, brightness=30)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "can the bedroom light, no wait, the kitchen light be dimmed?", "calls": "no_call", "split": "test", "note": "English; corrects themselves halfway through"}
+{"request": "It's too quiet in here. Johnny Cash would fix that, around 75 percent loud.", "calls": "play(music='Johnny Cash', volume=75)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Um, could you make the hall light flicker, like, every two seconds?", "calls": "no_call", "split": "test", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Mozart.", "calls": "play(music='Mozart')", "split": "train", "note": "English; as few words as possible"}
+{"request": "走廊的灯太刺眼了，把它关掉。", "calls": "set_light(room='hall', on=False)", "split": "train", "note": "Chinese; first the reason, then the wish"}
+{"request": "放点 Lo-fi 吧", "calls": "play(music='Lo-fi')", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Please switch off the bedroom light.", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "雨声，音量调到15，放一下吧。", "calls": "play(music='雨声', volume=15)", "split": "train", "note": "Chinese; the most important word comes first"}
+{"request": "remind me to stand up and stretch at 07:15 on July 8th", "calls": "remind(what='stand up and stretch', at='07:15', day='07-08')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Please don't play anything, wait, the music's already on, never mind, it's fine.", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "yo ping me at five to seven am to call mom, don't let me forget lol", "calls": "remind(what='call mom', at='06:55')", "split": "test", "note": "English; everyday slang or a figure of speech"}
+{"request": "the kitchen and the hall are pretty dark right now, could you sort that out?", "calls": "set_light(room='kitchen', on=True); set_light(room='hall', on=True)", "split": "train", "note": "English; says it in a roundabout way"}
+{"request": "plya Fela Kuti rn", "calls": "play(music='Fela Kuti')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "请把走廊的灯打开。", "calls": "set_light(room='hall', on=True)", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "凌晨三点半提醒我倒垃圾吧，不然我又忘了", "calls": "remind(what='倒垃圾', at='03:30')", "split": "train", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "My cat is asleep on my laptop again, can you order me a pizza for tonight?", "calls": "no_call", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "hit the lights, keep it chill at like 40%", "calls": "set_light(room=..., on=True, brightness=40)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "The parking ticket is due March 14th and I keep forgetting. Remind me to pay parking ticket at 8am that day.", "calls": "remind(what='pay parking ticket', at='08:00', day='03-14')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Full volume, put something on please.", "calls": "play(music=..., volume=100)", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Automatically turn off the hall light every night at midnight.", "calls": "no_call", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Play Dolly Parton please.", "calls": "play(music='Dolly Parton')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "I'm in the mood for some Bach, the fugue kind.", "calls": "play(music='Bach')", "split": "test", "note": "English; says it in a roundabout way"}
+{"request": "Put on some Joni Mitchell and turn it down to 10.", "calls": "play(music='Joni Mitchell', volume=10)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "Wait, what genre is Radiohead... no, never mind, who sang that one... what is Radiohead?", "calls": "no_call", "split": "train", "note": "English; corrects themselves halfway through"}
+{"request": "the bedroom light is being a total diva, sort it out", "calls": "set_light(room='bedroom', on=...)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "remind me water the tomatoes at 10pm", "calls": "remind(what='water the tomatoes', at='22:00')", "split": "train", "note": "English; as few words as possible"}
+{"request": "我想问一下，卧室的灯现在是开着的吗？我昨天刚买了个新台灯，还没拆包装。", "calls": "no_call", "split": "test", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "嗯……晚上八点四十提醒我看医生复查。", "calls": "remind(what='看医生复查', at='20:40')", "split": "train", "note": "Chinese; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Turn on the kitchen light.", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Can you remind me whenever I walk into the kitchen?", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "hit me with some Taylor Swift", "calls": "play(music='Taylor Swift')", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "kill the bedroom lights, I'm out", "calls": "set_light(room='bedroom', on=False)", "split": "train", "note": "English; everyday slang or a figure of speech"}
+{"request": "the silence is killing me, I want Fela Kuti right now", "calls": "play(music='Fela Kuti')", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "Could you remind me to turn off the oven at 11:45 pm this Saturday, please?", "calls": "remind(what='turn off the oven', at='23:45', day='saturday')", "split": "train", "note": "English; a polite question"}
+{"request": "thanks for earlier that was gerat", "calls": "no_call", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "I trust the reminder for the dentist has already been set up, so please do not create another one.", "calls": "no_call", "split": "train", "note": "English; a complete, formal sentence"}
+{"request": "把厨房的灯关掉。", "calls": "set_light(room='kitchen', on=False)", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "最近耳朵有点腻了，换换口味，来点K-pop之类的吧，然后刀郎 2002的第一场雪也想听一下。", "calls": "play(music='K-pop'); play(music='刀郎 2002的第一场雪')", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Remind me to feed the plants, wait, I mean water the plants.", "calls": "remind(what='water the plants', at=...)", "split": "test", "note": "English; corrects themselves halfway through"}
+{"request": "um can you book a table for two at eight tonight", "calls": "no_call", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "Turn the bedroom lights on please.", "calls": "set_light(room='bedroom', on=True)", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Bring the reusable bags. Remind me at 21:00.", "calls": "remind(what='Bring the reusable bags', at='21:00')", "split": "train", "note": "English; the most important word comes first"}
+{"request": "Ugh, just put on Weezer already.", "calls": "play(music='Weezer')", "split": "train", "note": "English; annoyed or impatient"}
+{"request": "My textbook is due August 3rd, remind me textbook due at 8:17am.", "calls": "remind(what='textbook due', at='08:17', day='08-03')", "split": "train", "note": "English; just states a fact, and the wish follows from it"}
+{"request": "Play Tchaikovsky. Also remind me email professor re: extension at 06:00.", "calls": "play(music='Tchaikovsky'); remind(what='email professor re: extension', at='06:00')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "请在周四下午两点提醒我给小王回微信。", "calls": "remind(what='给小王回微信', at='14:00', day='thursday')", "split": "train", "note": "Chinese; a complete, formal sentence"}
+{"request": "remidn me to feed the sourdough starter at 2am", "calls": "remind(what='feed the sourdough starter', at='02:00')", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "两周后早上九点十五分提醒我给狗狗打疫苗，我家那只金毛最近胃口不太好。", "calls": "remind(what='给狗狗打疫苗', at='09:15', day='+14')", "split": "train", "note": "Chinese; mentions a detail that does not matter"}
+{"request": "过道的灯给我点起来，六成亮就够了，别整得跟白天似的。", "calls": "set_light(room='hall', on=True, brightness=60)", "split": "test", "note": "Chinese; everyday slang or a figure of speech"}
+{"request": "can u ordr me a pizza tonite", "calls": "no_call", "split": "train", "note": "English; typed in a hurry: small letters, no punctuation, one typo"}
+{"request": "Play Billie Eilish at volume 50, the neighbours' dog has been barking all morning anyway.", "calls": "play(music='Billie Eilish', volume=50)", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "Play lofi hip hop.", "calls": "play(music='lofi hip hop')", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "放一下薛之谦 演员", "calls": "play(music='薛之谦 演员')", "split": "train", "note": "Chinese; plain and direct, like most people"}
+{"request": "Um, can you make the bedroom light blue? Like the colour, not just brighter or dimmer.", "calls": "no_call", "split": "train", "note": "English; spoken: all numbers and times as words, maybe with an um"}
+{"request": "The kitchen is pitch black right now.", "calls": "set_light(room='kitchen', on=True)", "split": "train", "note": "English; a hint: says what is wrong or what they want to happen, not what to do"}
+{"request": "随口问一下，周杰伦的《晴天》是哪年出的来着？", "calls": "no_call", "split": "train", "note": "Chinese; says it in a roundabout way"}
+{"request": "Is the hall light on?", "calls": "no_call", "split": "train", "note": "English; plain and direct, like most people"}
+{"request": "Play Fleetwood Mac, I'm making tea and the kettle is almost done.", "calls": "play(music='Fleetwood Mac')", "split": "train", "note": "English; mentions a detail that does not matter"}
+{"request": "周一晚上八点提醒我给奶奶打电话。然后播放纯音乐，音量开到一百。", "calls": "remind(what='给奶奶打电话', at='20:00', day='monday'); play(music='纯音乐', volume=100)", "split": "train", "note": "Chinese; plain and direct, like most people"}
